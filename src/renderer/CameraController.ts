@@ -459,6 +459,10 @@ export class CameraController {
 
   /**
    * Write the computed Nil View matrix into Three.js camera internals.
+   *
+   * HyperRogue is Z-up with a left-handed view; three.js is Y-up. Upstream's
+   * View is converted by left-multiplying diag(1, -1, -1, 1) (see
+   * CameraController of the upstream pack / hypgraph.cpp view conventions).
    */
   private applyViewMatrix(V: transmatrix): void {
     const cam = this.camera;
@@ -466,8 +470,8 @@ export class CameraController {
 
     m.set(
       V[0][0], V[0][1], V[0][2], V[0][3],
-      V[1][0], V[1][1], V[1][2], V[1][3],
-      V[2][0], V[2][1], V[2][2], V[2][3],
+      -V[1][0], -V[1][1], -V[1][2], -V[1][3],
+      -V[2][0], -V[2][1], -V[2][2], -V[2][3],
       V[3][0], V[3][1], V[3][2], V[3][3],
     );
 
