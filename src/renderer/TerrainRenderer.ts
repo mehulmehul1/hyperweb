@@ -126,6 +126,10 @@ export class TerrainRenderer {
     // ─── 1. Generate texture from map tiles + submaps ────────────
     const texCanvas = this.generateTexture(level, tX, tY, ttX, ttY);
     const texture = new THREE.CanvasTexture(texCanvas);
+    // Upstream texture rows are top-down in map order: do not flip.
+    texture.flipY = false;
+    // CanvasTexture defaults to NoColorSpace (linear); the map colors are sRGB.
+    texture.colorSpace = THREE.SRGBColorSpace;
     texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping;
     texture.magFilter = THREE.NearestFilter;
     texture.minFilter = THREE.NearestFilter;

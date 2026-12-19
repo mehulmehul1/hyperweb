@@ -47,9 +47,11 @@ export class PlayerRenderer {
     group.add(pitchGroup);
 
     // Materials (unlit, flat color, with Nil geodesic vertex warp)
+    // Upstream colors are 0xRRGGBBAA (color_t): drop the alpha byte, do not
+    // mask the low 24 bits (that turned yellow into pink and red into blue).
     const mkMat = (hex: number) => {
       const m = new MeshBasicNodeMaterial({ side: THREE.DoubleSide });
-      m.colorNode = color(hex & 0xFFFFFF);
+      m.colorNode = color((hex >>> 8) & 0xFFFFFF);
       m.vertexNode = makeNilVertexNode();
       return m;
     };
