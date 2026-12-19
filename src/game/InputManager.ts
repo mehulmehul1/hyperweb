@@ -1,7 +1,14 @@
 /**
- * InputManager — keyboard input for Nil Rider.
+ * InputManager — keyboard input for Nil Rider aligned with upstream nilrider.cpp:620-626.
  *
- * Extended to handle camera, fine control, pause, and reverse time inputs.
+ * Upstream defaults:
+ *   ArrowLeft / ArrowRight : steer heading angle
+ *   PageUp / PageDown      : camera slope (min_gfx_slope)
+ *   Control                : fine control (1/5)
+ *   p                      : pause
+ *   b                      : reverse time (rewind)
+ *   r                      : view simulation / replay
+ *   v / Escape             : menu
  */
 
 import type { InputState } from './types';
@@ -10,6 +17,7 @@ export class InputManager {
   private keys: Set<string> = new Set();
   private anyKey = false;
   private prevAnyKey = false;
+  extrasEnabled = false;
 
   private state: InputState = {
     up: false,
@@ -28,24 +36,6 @@ export class InputManager {
     anyKey: false,
   };
 
-  private keyMap: Record<string, string> = {
-    'ArrowUp': 'up',
-    'ArrowDown': 'down',
-    'ArrowLeft': 'left',
-    'ArrowRight': 'right',
-    'w': 'up',
-    's': 'down',
-    'a': 'left',
-    'd': 'right',
-    'PageUp': 'cameraUp',
-    'PageDown': 'cameraDown',
-    'Control': 'fineControl',
-    'p': 'pause',
-    'b': 'reverseTime',
-    'Escape': 'menu',
-    'Enter': 'select',
-  };
-
   attach(element: EventTarget): void {
     element.addEventListener('keydown', (e) => {
       const ke = e as KeyboardEvent;
@@ -60,7 +50,6 @@ export class InputManager {
   }
 
   getState(): InputState {
-    // Build state from held keys
     this.state.up =
       this.keys.has('ArrowUp') || this.keys.has('w') || this.keys.has('W');
     this.state.down =
@@ -74,12 +63,12 @@ export class InputManager {
     this.state.fineControl = this.keys.has('Control') || this.keys.has('Shift');
     this.state.pause = this.keys.has('p') || this.keys.has('P');
     this.state.reverseTime = this.keys.has('b') || this.keys.has('B');
-    this.state.restart = this.keys.has('r') || this.keys.has('R');
-    this.state.menu = this.keys.has('Escape');
+    // Upstream binds 'r' to view simulation/replay; keep restart available via explicit menu/API
+    this.state.restart = false;
+    this.state.menu = this.keys.has('Escape') || this.keys.has('v') || this.keys.has('V');
     this.state.select = this.keys.has('Enter');
     this.state.jump = this.keys.has(' ');
 
-    // anyKey is true for one frame
     this.state.anyKey = this.anyKey && !this.prevAnyKey;
     this.prevAnyKey = this.anyKey;
     this.anyKey = false;
