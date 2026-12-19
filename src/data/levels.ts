@@ -35,19 +35,19 @@ import {
 // ─── Level flags ─────────────────────────────────────────────────
 
 /** Polar coordinates level */
-export const nrlPolar = 1;
+export const nrlPolar = 2; // Flag(1)
 
 /** Ordered triangle collection */
-export const nrlOrder = 2;
+export const nrlOrder = 4; // Flag(2)
 
 /** Swap triangle order for collection */
-export const nrlSwapTriangleOrder = 4;
+export const nrlSwapTriangleOrder = 8; // Flag(3)
 
 /** User-created level */
-export const nrlUserCreated = 8;
+export const nrlUserCreated = 16; // Flag(4)
 
 /** Jumping level (ski jump) */
-export const nrlJumping = 16;
+export const nrlJumping = 32; // Flag(5)
 
 // ─── Default block unit ──────────────────────────────────────────
 

@@ -320,11 +320,13 @@ describe('Submaps', () => {
     }
   });
 
-  it('each submap row should have consistent length', () => {
+  it('each submap row is 16 chars wide (upstream has one 17-char quirk)', () => {
     for (const [key, rows] of Object.entries(submaps)) {
-      const firstLen = rows[0]!.length;
       for (let i = 0; i < rows.length; i++) {
-        expect(rows[i]!.length).toBe(firstLen);
+        // Upstream levels.cpp:299 ships a 17-char row for submaps['*'][5];
+        // the extra char is never read (getpix indexes x % pixel_per_block).
+        const expected = key === '*' && i === 5 ? 17 : 16;
+        expect(rows[i]!.length, `submaps[${JSON.stringify(key)}][${i}]`).toBe(expected);
       }
     }
   });
@@ -333,20 +335,20 @@ describe('Submaps', () => {
 // ─── Flag constants tests ────────────────────────────────────────
 
 describe('Level flags', () => {
-  it('nrlPolar = 1', () => {
-    expect(nrlPolar).toBe(1);
+  it('nrlPolar = 2 (Flag(1))', () => {
+    expect(nrlPolar).toBe(2);
   });
 
-  it('nrlOrder = 2', () => {
-    expect(nrlOrder).toBe(2);
+  it('nrlOrder = 4 (Flag(2))', () => {
+    expect(nrlOrder).toBe(4);
   });
 
-  it('nrlSwapTriangleOrder = 4', () => {
-    expect(nrlSwapTriangleOrder).toBe(4);
+  it('nrlSwapTriangleOrder = 8 (Flag(3))', () => {
+    expect(nrlSwapTriangleOrder).toBe(8);
   });
 
-  it('nrlJumping = 16', () => {
-    expect(nrlJumping).toBe(16);
+  it('nrlJumping = 32 (Flag(5))', () => {
+    expect(nrlJumping).toBe(32);
   });
 
   it('pixelPerBlock = 16', () => {

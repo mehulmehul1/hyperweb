@@ -54,7 +54,7 @@ group('constants', () => {
 group('point constructors', () => {
   hpClose(point31(1, 2, 3), [1, 2, 3, 1], 'point31');
   hpClose(point30(4, 5, 6), [4, 5, 6, 0], 'point30');
-  hpClose(point3(7, 8, 9), [7, 8, 9, 1], 'point3');
+  hpClose(point3(7, 8, 9), [7, 8, 9, 0], 'point3 (w = 0, a tangent vector)');
   hpClose(C0, [0, 0, 0, 1], 'C0');
   hpClose(C02, [0, 0, 0, 0], 'C02');
 });
@@ -191,10 +191,10 @@ group('gmod', () => {
 
 group('cyclefix', () => {
   close(cyclefix(0.5, 0), 0.5, 'cyclefix(0.5,0)');
-  close(cyclefix(TAU - 0.1, 0), TAU - 0.1, 'cyclefix(TAU-0.1,0)');
+  close(cyclefix(TAU - 0.1, 0), -0.1, 'cyclefix(TAU-0.1,0) wraps to [-PI,PI]');
   // Normalizes to within one TAU of target
-  close(cyclefix(4 * Math.PI, 0), TAU, 'cyclefix(2*TAU,0) = TAU (within 1 TAU)');
-  close(cyclefix(-2 * Math.PI, 0), -TAU, 'cyclefix(-TAU,0) = -TAU (within 1 TAU)');
+  close(cyclefix(4 * Math.PI, 0), 0, 'cyclefix(2*TAU,0) = 0');
+  close(cyclefix(-2 * Math.PI, 0), 0, 'cyclefix(-TAU,0) = 0');
   close(cyclefix(TAU + 0.5, 0), 0.5, 'cyclefix(TAU+0.5,0) = 0.5');
   close(cyclefix(-0.5, 0), -0.5, 'cyclefix(-0.5,0) = -0.5 (within TAU of 0)');
 });

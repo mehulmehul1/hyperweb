@@ -203,7 +203,7 @@ export const submaps: Record<string, string[]> = {
     "W              W",
     "W              W",
     "W              W",
-    "W      rr      W",
+    "W      rr       W",
     "       rr       ",
     "W     r  r     W",
     "W     r  r     W",

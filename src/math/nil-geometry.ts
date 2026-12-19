@@ -1,97 +1,119 @@
 /**
- * Nil geometry model conversion and geodesic stepping.
+ * Nil geometry model conversion, geodesic stepping, exponential and
+ * inverse exponential maps.
  *
- * Ported from HyperRogue's nonisotropic.cpp (nilv and nisot namespaces)
- * and rogueviz/nilrider/timestamp.cpp (sym_to_used).
+ * Ported verbatim from HyperRogue 13.1l:
+ *   - nonisotropic.cpp (namespace nilv, lines 753-887; nisot::geodesic_step)
+ *   - rogueviz/nilrider/timestamp.cpp (sym_to_used)
  *
- * Three coordinate models are supported:
- *   nmSym (0) — rotationally symmetric model of Nil
- *   nmHeis (1) — Heisenberg model
+ * Coordinate models:
+ *   nmSym (0)   — rotationally symmetric model of Nil (active default)
+ *   nmHeis (1)  — Heisenberg model
  *   nmHeis2 (2) — alternate Heisenberg model
- *
- * Model conversions are performed via a linear delta formula:
- *   z' = z + (x * y / 2) × (to - from)
- *
- * Geodesic stepping uses the left-multiplication formula of the Nil Lie group.
  */
 
-import type { hyperpoint } from './hyperpoint';
+import type { hyperpoint, transmatrix } from './hyperpoint';
+import { TAU, degree, hypot_d, point3, point31 } from './operations';
 
 // ─── Model constants ────────────────────────────────────────────────
 
-/** Rotationally symmetric model of Nil. */
+/** Rotationally symmetric model of Nil (nonisotropic.cpp:757). */
 export const nmSym = 0;
 
-/** Heisenberg model. */
+/** Heisenberg model (nonisotropic.cpp:757). */
 export const nmHeis = 1;
 
 /** Alternate Heisenberg model. */
 export const nmHeis2 = 2;
 
-/** The model currently in use (nmSym by default). */
+/** Active model in HyperRogue / Nil Rider (nonisotropic.cpp:761). */
 export const model_used = nmSym;
+
+// ─── inverse_exp precision flags ────────────────────────────────────
+
+/** Default precision flag for get_inverse_exp (20 bisection iterations). */
+export const pNORMAL = 0;
+
+/** Low binary-search iteration flag for get_inverse_exp (5 iterations). */
+export const pfLOW_BS_ITER = 1 << 2;
 
 // ─── Internal helpers ───────────────────────────────────────────────
 
 /**
- * sym_to_heis_bonus — the z-correction between symmetric and Heisenberg models.
+ * sym_to_heis_bonus — z-correction between symmetric and Heisenberg models.
  * Ported from nilv::sym_to_heis_bonus (nonisotropic.cpp:764).
  */
 function sym_to_heis_bonus(H: hyperpoint): number {
-  return H[0] * H[1] / 2;
+  return (H[0] * H[1]) / 2;
 }
 
 // ─── Exported conversion functions ───────────────────────────────────
 
 /**
- * convert_bonus — returns the delta to add to z when converting models.
+ * convert_bonus — z delta when converting models.
  * Ported from nilv::convert_bonus (nonisotropic.cpp:768).
- *
- * @param H   The point being converted (x, y used for bonus calculation).
- * @param from  Source model (nmSym / nmHeis / nmHeis2).
- * @param to    Target model (nmSym / nmHeis / nmHeis2).
- * @returns The adjustment to apply to H[2].
  */
 export function convert_bonus(H: hyperpoint, from: number, to: number): number {
   return sym_to_heis_bonus(H) * (to - from);
 }
 
 /**
- * convert — converts a point between Nil models, returning a new point.
+ * convert — convert a point between Nil models, returning a new hyperpoint.
  * Ported from nilv::convert (nonisotropic.cpp:772).
- *
- * @param H     The point in source-model coordinates.
- * @param from  Source model constant.
- * @param to    Target model constant.
- * @returns     A new hyperpoint in target-model coordinates.
  */
 export function convert(H: hyperpoint, from: number, to: number): hyperpoint {
-  const result: hyperpoint = [
-    H[0],
-    H[1],
-    H[2] + convert_bonus(H, from, to),
-    H[3],
-  ];
-  return result;
+  return [H[0], H[1], H[2] + convert_bonus(H, from, to), H[3]];
 }
 
 /**
- * convert_ref — converts a point between Nil models in place.
+ * convert_ref — convert a point between Nil models in place.
  * Ported from nilv::convert_ref (nonisotropic.cpp:777).
- *
- * @param H     The point to convert (mutated in place).
- * @param from  Source model constant.
- * @param to    Target model constant.
  */
 export function convert_ref(H: hyperpoint, from: number, to: number): void {
   H[2] += sym_to_heis_bonus(H) * (to - from);
+}
+
+/**
+ * convert_tangent_ref — convert a tangent vector `v` at point `at` between Nil models in place.
+ * Ported from nilv::convert_tangent_ref (nonisotropic.cpp:781).
+ */
+export function convert_tangent_ref(
+  at: hyperpoint,
+  v: hyperpoint,
+  from: number,
+  to: number,
+): void {
+  v[2] += ((at[0] * v[1] + at[1] * v[0]) * (to - from)) / 2;
+}
+
+/**
+ * convert_matrix_ref — convert a 4x4 transmatrix between Nil models in place.
+ * Ported from nilv::convert_ref(transmatrix&, ld, ld) (nonisotropic.cpp:785).
+ */
+export function convert_matrix_ref(T: transmatrix, from: number, to: number): void {
+  const at: hyperpoint = [T[0][3], T[1][3], T[2][3], T[3][3]];
+  convert_ref(at, from, to);
+  T[2][3] = at[2];
+  for (let col = 0; col < 3; col++) {
+    const v: hyperpoint = [T[0][col], T[1][col], T[2][col], T[3][col]];
+    convert_tangent_ref(at, v, from, to);
+    T[2][col] = v[2];
+  }
+}
+
+/**
+ * checked_convert — Nil-guarded convert (in Nil geometry, identical to convert).
+ * Ported from nilv::checked_convert (nonisotropic.cpp:793).
+ */
+export function checked_convert(H: hyperpoint, from: number, to: number): hyperpoint {
+  return convert(H, from, to);
 }
 
 // ─── Geodesic stepping (RK4 with Nil Christoffel Symbols) ───────────
 
 /**
  * Nil Christoffel symbols calculation.
- * Ported from nilv::christoffel (nonisotropic.cpp:798) with model_used = nmSym (0).
+ * Ported verbatim from nilv::christoffel (nonisotropic.cpp:798).
  */
 export function christoffel(
   pos: hyperpoint,
@@ -153,7 +175,7 @@ export function get_acceleration(at: hyperpoint, vel: hyperpoint): hyperpoint {
 
 /**
  * geodesic_step — 4th-order Runge-Kutta (RK4) step along a Nil geodesic.
- * Ported from nisot::geodesic_step (nonisotropic.cpp:3115).
+ * Ported from nisot::geodesic_step (nonisotropic.cpp).
  *
  * Mutates BOTH position `at` and velocity `vel` in place.
  */
@@ -196,88 +218,95 @@ export function geodesic_step(at: hyperpoint, vel: hyperpoint): void {
 /**
  * sym_to_used — converts from the symmetric model (nmSym) to the active model.
  * Ported from sym_to_used (rogueviz/nilrider/timestamp.cpp:11).
- *
- * Since model_used === nmSym by default, this is effectively a no-op
- * (convert_ref with from=nmSym, to=nmSym adds zero).
- *
- * @param H  Point in symmetric-model coordinates (mutated in place).
- * @returns  The same hyperpoint reference (after in-place conversion).
  */
 export function sym_to_used(H: hyperpoint): hyperpoint {
   convert_ref(H, nmSym, model_used);
   return H;
 }
 
+// ─── formula_exp ─────────────────────────────────────────────────────
+
+/**
+ * formula_exp — Nil exponential map (tangent vector at origin -> point in Nil).
+ * Ported verbatim from nilv::formula_exp (nonisotropic.cpp:825-845).
+ */
+export function formula_exp(v: hyperpoint): hyperpoint {
+  if (v[0] === 0 && v[1] === 0) return point31(v[0], v[1], v[2]);
+
+  if (v[2] === 0) return convert(point31(v[0], v[1], 0), nmSym, model_used);
+
+  const alpha = Math.atan2(v[1], v[0]);
+  const w = v[2];
+  const c = Math.hypot(v[0], v[1]) / v[2];
+
+  return convert(
+    point31(
+      2 * c * Math.sin(w / 2) * Math.cos(w / 2 + alpha),
+      2 * c * Math.sin(w / 2) * Math.sin(w / 2 + alpha),
+      w *
+        (1 +
+          ((c * c) / 2) *
+            (1 - Math.sin(w) / w + ((1 - Math.cos(w)) / w) * Math.sin(w + 2 * alpha))),
+    ),
+    nmHeis,
+    model_used,
+  );
+}
+
 // ─── inverse_exp ─────────────────────────────────────────────────────
 
 /**
- * inverse_exp — Inverse of Nil exponential map (Fermat / geodesic perspective).
- * Ported from nilv::get_inverse_exp (nonisotropic.cpp:847).
+ * inverse_exp — CPU inverse of the Nil exponential map.
+ * Ported verbatim from nilv::get_inverse_exp (nonisotropic.cpp:847-887).
  *
- * Given a point H in Nil coordinates (camera local space), returns its
- * direction and distance vector (geodesic coordinates) for 3D perspective projection.
+ * Returns a tangent vector via point3(...) (w = 0).
+ * Precision flag: pNORMAL (20 bisection iterations) or pfLOW_BS_ITER (5 iterations).
  */
-export function inverse_exp(H_orig: hyperpoint): hyperpoint {
-  const h: hyperpoint = [...H_orig] as hyperpoint;
+export function inverse_exp(H_orig: hyperpoint, prec: number = pNORMAL): hyperpoint {
+  const h: hyperpoint = [H_orig[0], H_orig[1], H_orig[2], H_orig[3]];
 
-  // Convert to Heisenberg model for calculation
   const side = convert(h, model_used, nmSym)[2];
   convert_ref(h, model_used, nmHeis);
 
-  const hypXY = Math.hypot(h[0], h[1]);
-  if (hypXY < 1e-6) {
-    return [h[0], h[1], h[2], 1];
+  if (hypot_d(2, h) < 1e-6) {
+    return point3(h[0], h[1], h[2]);
   }
 
   let wmin: number;
   let wmax: number;
-
   if (side > 1e-6) {
     wmin = 0;
-    wmax = 2 * Math.PI;
+    wmax = TAU;
   } else if (side < -1e-6) {
-    wmin = -2 * Math.PI;
+    wmin = -TAU;
     wmax = 0;
   } else {
-    return [h[0], h[1], 0, 1];
+    return point3(h[0], h[1], 0);
   }
 
-  const alphaTotal = h[0] !== 0 ? Math.atan(h[1] / h[0]) : Math.PI / 2;
+  const alpha_total = h[0] !== 0 ? Math.atan(h[1] / h[0]) : 90 * degree;
 
   let b: number;
   if (Math.abs(h[0]) > Math.abs(h[1])) {
-    b = h[0] / (2 * Math.cos(alphaTotal));
+    b = h[0] / 2 / Math.cos(alpha_total);
   } else {
-    b = h[1] / (2 * Math.sin(alphaTotal));
+    b = h[1] / 2 / Math.sin(alpha_total);
   }
 
-  const s = Math.sin(2 * alphaTotal);
+  const s = Math.sin(2 * alpha_total);
 
-  let w = 0;
-  for (let it = 0; it < 30; it++) {
-    w = (wmin + wmax) / 2;
-    const absW = Math.abs(w);
-    const trigTerm = absW < 0.1
-      ? w / 3 + (w * w * w) / 90 + (w * w * w * w * w) / 2520
-      : (Math.sin(w) - w) / (Math.cos(w) - 1);
-    const z = b * b * (s + trigTerm) + w;
+  const max_iter = (prec & pfLOW_BS_ITER) !== 0 ? 5 : 20;
 
-    if (h[2] > z) {
-      wmin = w;
-    } else {
-      wmax = w;
+  for (let it = 0; ; it++) {
+    const w = (wmin + wmax) / 2;
+    const z = b * b * (s + (Math.sin(w) - w) / (Math.cos(w) - 1)) + w;
+
+    if (it === max_iter) {
+      const alpha = alpha_total - w / 2;
+      const c = b / Math.sin(w / 2);
+      return point3(c * w * Math.cos(alpha), c * w * Math.sin(alpha), w);
     }
+    if (h[2] > z) wmin = w;
+    else wmax = w;
   }
-
-  w = (wmin + wmax) / 2;
-  const alpha = alphaTotal - w / 2;
-  const c = b / Math.sin(w / 2);
-
-  return [
-    c * w * Math.cos(alpha),
-    c * w * Math.sin(alpha),
-    w,
-    1,
-  ];
 }
-

@@ -18,9 +18,19 @@ export {
   Inverse,
   lerp, ilerp,
   frac, gmod, cyclefix,
+  gradient,
   ztangent,
   binsearch,
   det2, det3, det,
   cross_product,
   View, setView, resetView,
 } from './operations';
+
+export {
+  nmSym, nmHeis, nmHeis2, model_used,
+  pNORMAL, pfLOW_BS_ITER,
+  convert_bonus, convert, convert_ref,
+  convert_tangent_ref, convert_matrix_ref, checked_convert,
+  christoffel, get_acceleration, geodesic_step,
+  sym_to_used, formula_exp, inverse_exp,
+} from './nil-geometry';

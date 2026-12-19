@@ -4,8 +4,8 @@
  * Core 3D homogeneous math for Nil geometry: hyperpoint construction,
  * matrix operations, rotations, Nil group push operations, utilities.
  *
- * Reference: HyperRogue C++ engine (hyperpoint.cpp, nonisotropic.cpp)
- * All operations are Nil-specific where applicable.
+ * Reference: HyperRogue 13.1l C++ engine (hyperpoint.cpp, nonisotropic.cpp, colors.cpp)
+ * All operations are Nil-specific where applicable (model_used = nmSym).
  */
 
 import type { hyperpoint, ld, transmatrix } from './hyperpoint';
@@ -18,16 +18,19 @@ export const degree: ld = Math.PI / 180;
 
 // ─── Point constructors ───────────────────────────────────────────
 
+/** Point in homogeneous 3D space (w = 1). Matches C++ point31(x, y, z). */
 export function point31(x: ld, y: ld, z: ld): hyperpoint {
   return [x, y, z, 1];
 }
 
+/** Tangent/offset vector in homogeneous 3D space (w = 0). Matches C++ point30(x, y, z). */
 export function point30(x: ld, y: ld, z: ld): hyperpoint {
   return [x, y, z, 0];
 }
 
+/** 3D vector constructor (w = 0). Matches C++ point3(x, y, z) in HyperRogue (MDIM=4). */
 export function point3(x: ld, y: ld, z: ld): hyperpoint {
-  return [x, y, z, 1];
+  return [x, y, z, 0];
 }
 
 // ─── Special points ───────────────────────────────────────────────
@@ -84,7 +87,12 @@ export function mat_mul(T: transmatrix, h: hyperpoint): hyperpoint {
 // ─── Matrix-matrix multiply ───────────────────────────────────────
 
 export function mat_mul_mm(T: transmatrix, U: transmatrix): transmatrix {
-  const r: transmatrix = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+  const r: transmatrix = [
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+  ];
   for (let i = 0; i < 4; i++) {
     for (let j = 0; j < 4; j++) {
       let s: ld = 0;
@@ -123,15 +131,15 @@ export function cspin(i: number, j: number, alpha: ld): transmatrix {
 // Ported from nisot::translate for nil with model_used = nmSym (0):
 //   T = Id
 //   T[0][LDIM] = h[0], T[1][LDIM] = h[1], T[2][LDIM] = h[2]
-//   T[2][1] = h[0] * (model_used+1)/2  (for model_used=0 => h[0]/2)
-//   T[2][0] = h[1] * (model_used-1)/2  (for model_used=0 => -h[1]/2)
+//   T[2][1] = h[0] * (model_used + 1) / 2  (for model_used=0 => h[0]/2)
+//   T[2][0] = h[1] * (model_used - 1) / 2  (for model_used=0 => -h[1]/2)
 //
 // In the symmetric model (nmSym), the push matrix is a faithful
 // representation of the Nil group, so the inverse is simply
 // gpushxto0(h) = rgpushxto0(-h).
 //
-// Ported from nisot::translate (nonisotropic.cpp:33-36)
-// and iso_inverse (nonisotropic.cpp:55-63) with model_used = nmSym.
+// Ported from nisot::translate (nonisotropic.cpp:17-41)
+// and iso_inverse with model_used = nmSym.
 // ──────────────────────────────────────────────────────────────────
 
 export function rgpushxto0(h: hyperpoint): transmatrix {
@@ -172,8 +180,12 @@ export function Inverse(T: transmatrix): transmatrix {
     }
     if (best !== a) {
       for (let c = 0; c < MDIM; c++) {
-        let tmp = T1[best][c]; T1[best][c] = T1[a][c]; T1[a][c] = tmp;
-        tmp = T2[best][c]; T2[best][c] = T2[a][c]; T2[a][c] = tmp;
+        let tmp = T1[best][c];
+        T1[best][c] = T1[a][c];
+        T1[a][c] = tmp;
+        tmp = T2[best][c];
+        T2[best][c] = T2[a][c];
+        T2[a][c] = tmp;
       }
     }
     if (T1[a][a] === 0) return copy_matrix(Id);
@@ -224,10 +236,37 @@ export function gmod(x: ld, m: ld): ld {
   return ((x % m) + m) % m;
 }
 
+/**
+ * Wrap angle `phi` into [target - M_PI, target + M_PI] by multiples of TAU.
+ * Ported from HyperRogue cyclefix(ld& a, ld b):
+ *   while(a > b + M_PI) a -= TAU;
+ *   while(a < b - M_PI) a += TAU;
+ */
 export function cyclefix(phi: ld, target: ld): ld {
-  while (phi + TAU < target) phi += TAU;
-  while (phi - TAU > target) phi -= TAU;
+  if (!Number.isFinite(phi) || !Number.isFinite(target)) return phi;
+  while (phi > target + M_PI) phi -= TAU;
+  while (phi < target - M_PI) phi += TAU;
   return phi;
+}
+
+// ─── Color interpolation (colors.cpp) ─────────────────────────────
+
+/**
+ * Per-byte fixed-point color interpolation.
+ * Ported from HyperRogue colors.cpp gradient(c0, c1, v0, v, v1):
+ *   int vv = int(256 * ((v - v0) / (v1 - v0)));
+ *   part(c, a) = (p0 * (256 - vv) + p1 * vv + 127) >> 8;
+ */
+export function gradient(c0: number, c1: number, v0: ld, v: ld, v1: ld): number {
+  const vv = Math.trunc(256 * ((v - v0) / (v1 - v0)));
+  let c = 0;
+  for (let a = 0; a < 4; a++) {
+    const p0 = (c0 >>> (8 * a)) & 0xff;
+    const p1 = (c1 >>> (8 * a)) & 0xff;
+    const part = (p0 * (256 - vv) + p1 * vv + 127) >> 8;
+    c |= (part & 0xff) << (8 * a);
+  }
+  return c >>> 0;
 }
 
 // ─── Tangent vectors ──────────────────────────────────────────────
@@ -239,7 +278,10 @@ export function ztangent(z: ld): hyperpoint {
 // ─── Binary search ────────────────────────────────────────────────
 
 export function binsearch(
-  lo: ld, hi: ld, fn: (x: ld) => boolean, iterations: number,
+  lo: ld,
+  hi: ld,
+  fn: (x: ld) => boolean,
+  iterations: number,
 ): ld {
   for (let i = 0; i < iterations; i++) {
     const d = (lo + hi) / 2;
@@ -269,8 +311,9 @@ export function det(T: transmatrix): ld {
   let d: ld = 1;
   for (let a = 0; a < 4; a++) {
     let maxAt = a;
-    for (let b = a; b < 4; b++)
+    for (let b = a; b < 4; b++) {
       if (Math.abs(M[b][a]) > Math.abs(M[maxAt][a])) maxAt = b;
+    }
     if (maxAt !== a) {
       for (let c = a; c < 4; c++) {
         const tmp = M[maxAt][c];

@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Upstream fixture oracle artifacts (mirrored source tree, objects, logs)
+tools/upstream-fixtures/build/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

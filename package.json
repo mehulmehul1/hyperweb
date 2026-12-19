@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:nilrider": "vitest run --exclude \"src/demos/**\" --exclude \"src/__tests__/upstream-parity/**\"",
+    "test:parity": "vitest run src/__tests__/upstream-parity"
   },
   "devDependencies": {
     "tsx": "^4.23.1",
