@@ -2,17 +2,23 @@
  * geodesic-projection.ts — Nil geometry geodesic (Fermat's principle) vertex shader.
  *
  * Implements the inverse exponential map of Nil geometry as a TSL (Three.js Shading Language)
- * node function. This exact math is ported from nonisotropic.cpp nilshader() (lines 889-915).
+ * node function ported from nonisotropic.cpp nilshader() (lines 889-915).
  *
- * In Nil geometry, light travels along helical geodesics rather than Euclidean straight lines.
- * To achieve the correct non-Euclidean perspective projection, every vertex in camera space
- * must be mapped through inverse_exp() before final perspective projection.
+ * View transform split (matches HyperRogue's Nil local-perspective pipeline):
+ *   1. worldPos  = modelWorldMatrix * positionLocal
+ *   2. localNil  = uNilShift * worldPos           (gpushxto0(p_cam) -> camera-centered unrotated Nil)
+ *   3. tangent   = inverseExpTSL(localNil)        (if uNilGeodesic > 0.5, else localNil)
+ *   4. viewPos   = uNilRot * tangent              (diag(1,-1,-1,1) * R_cam -> Three.js view space)
+ *   5. clipPos   = cameraProjectionMatrix * viewPos
  *
- * Usage:
- *   import { makeNilVertexNode } from './geodesic-projection';
- *   material.vertexNode = makeNilVertexNode();
+ * Splitting uNilShift and uNilRot ensures inverse_exp runs in unrotated Nil
+ * coordinates where +Z is the vertical Heisenberg fiber, regardless of camera pitch/roll.
+ * When OrbitControls debug mode is active (uNilUseCustomView == 0), falls back cleanly
+ * to standard cameraProjectionMatrix * modelViewMatrix * positionLocal.
  */
 
+import * as THREE from 'three/webgpu';
+import type { Node } from 'three/webgpu';
 import {
   Fn,
   float,
@@ -23,43 +29,57 @@ import {
   sin,
   cos,
   atan,
-  sqrt,
+  uniform,
+  modelWorldMatrix,
   modelViewMatrix,
   positionLocal,
   cameraProjectionMatrix,
 } from 'three/tsl';
-import type { Node } from 'three/webgpu';
+
+/** Camera-centered Nil shift: gpushxto0(p_cam) */
+export const uNilShift = uniform(new THREE.Matrix4());
+
+/** Camera rotation into Three.js view space: diag(1, -1, -1, 1) * R_cam */
+export const uNilRot = uniform(new THREE.Matrix4());
+
+/** 1.0 = geodesic projection (mdGeodesic), 0.0 = constant direction (mdPerspective) */
+export const uNilGeodesic = uniform(1);
+
+/** 1.0 = use Nil uNilShift/uNilRot pipeline, 0.0 = standard Three.js OrbitControls view */
+export const uNilUseCustomView = uniform(1);
+
+/** Update the shared Nil view uniforms (called once per frame by CameraController). */
+export function setNilViewUniforms(
+  shiftMat: THREE.Matrix4,
+  rotMat: THREE.Matrix4,
+  geodesic: boolean,
+  useCustomView = true,
+): void {
+  uNilShift.value.copy(shiftMat);
+  uNilRot.value.copy(rotMat);
+  uNilGeodesic.value = geodesic ? 1 : 0;
+  uNilUseCustomView.value = useCustomView ? 1 : 0;
+}
 
 /**
  * inverseExpTSL — GPU implementation of the Nil inverse exponential map.
  *
- * Mirrors the GLSL code in nonisotropic.cpp nilshader() with model_used=0 (nmSym):
- *   h[2] += h[0]*h[1]/2 * (1 - model_used)  // for model_used=0: adds hx*hy/2
- *   side = h[2] - h[0]*h[1]/2               // = original h[2] (symmetric)
- *
- * The input vertex is in symmetric model (nmSym). We convert to Heisenberg
- * for the geodesic computation, matching the C++ approach.
- *
- * Returns geodesic coordinates (cx*w, cy*w, w, 1) for proper perspective projection.
+ * Mirrors nonisotropic.cpp nilshader() with model_used = 0 (nmSym):
+ *   h[2] += h[0]*h[1]/2 * (1 - model_used)
+ *   side  = h[2] - h[0]*h[1]/2
  */
 export const inverseExpTSL = Fn(([h_in]: [Node<'vec4'>]) => {
   const hx = float(h_in.x).toVar('hx');
   const hy = float(h_in.y).toVar('hy');
 
-  // Convert from symmetric model (nmSym) to Heisenberg (nmHeis).
-  // h[2] += h[0]*h[1]/2 * (1 - model_used)  — for model_used=0: adds hx*hy/2
+  // Convert nmSym -> nmHeis
   const hz = float(h_in.z.add(h_in.x.mul(h_in.y).mul(0.5))).toVar('hz');
-
-  // side = hz_heis - hx*hy/2 = hz_sym (original symmetric z)
-  // Used for initial range determination.
   const side = float(hz.sub(hx.mul(hy).mul(0.5))).toVar('side');
 
-  // Early return: if xy is ~0, no warping needed
   const xyMagSq = float(hx.mul(hx).add(hy.mul(hy))).toVar('xyMagSq');
 
   const wmin = float(0).toVar('wmin');
   const wmax = float(0).toVar('wmax');
-
   const earlyReturn = float(0).toVar('earlyReturn');
 
   If(xyMagSq.lessThan(1e-12), () => {
@@ -74,7 +94,6 @@ export const inverseExpTSL = Fn(([h_in]: [Node<'vec4'>]) => {
     earlyReturn.assign(2);
   });
 
-  // atotal = atan(hy/hx) when hx != 0, else PI/2
   const at = float(0).toVar('at');
   If(abs(hx).greaterThan(1e-9), () => {
     at.assign(atan(hy.div(hx)));
@@ -82,7 +101,6 @@ export const inverseExpTSL = Fn(([h_in]: [Node<'vec4'>]) => {
     at.assign(Math.PI / 2);
   });
 
-  // b = hx/(2*cos(at)) if |hx|>|hy|, else hy/(2*sin(at))
   const b = float(0).toVar('b');
   If(abs(hx).greaterThan(abs(hy)), () => {
     b.assign(hx.div(float(2).mul(cos(at))));
@@ -92,16 +110,13 @@ export const inverseExpTSL = Fn(([h_in]: [Node<'vec4'>]) => {
 
   const s = float(sin(at.mul(2))).toVar('s');
 
-  // Binary search: 50 iterations (matches C++ GLSL exactly)
+  // 50 bisection iterations (matches nonisotropic.cpp nilshader() verbatim)
   Loop(50, () => {
     const w = float(wmin.add(wmax).mul(0.5)).toVar('w_iter');
     const absW = float(abs(w)).toVar('absW_iter');
 
-    // Numerical stability: Taylor series for w~0, trigonometric otherwise
-    // (sin(w) - w) / (cos(w) - 1)
     const trigTerm = float(0).toVar('trigTerm');
     If(absW.lessThan(0.1), () => {
-      // Taylor expansion: w/3 + w^3/90 + w^5/2520
       const w2 = float(w.mul(w)).toVar('w2_t');
       const w3 = float(w2.mul(w)).toVar('w3_t');
       const w5 = float(w3.mul(w2)).toVar('w5_t');
@@ -121,10 +136,6 @@ export const inverseExpTSL = Fn(([h_in]: [Node<'vec4'>]) => {
 
   const wFinal = float(wmin.add(wmax).mul(0.5)).toVar('wFinal');
 
-  // Build result: early return cases handled by outputting original h.
-  // alpha / c / cw are only valid when earlyReturn == 0 (wFinal != 0), so they
-  // live inside that branch: computing c = b / sin(0) and alpha * 0 on the
-  // passthrough paths would produce Inf/NaN that some GPU drivers propagate.
   const rx = float(0).toVar('rx');
   const ry = float(0).toVar('ry');
   const rz = float(0).toVar('rz');
@@ -141,7 +152,6 @@ export const inverseExpTSL = Fn(([h_in]: [Node<'vec4'>]) => {
     ry.assign(hy);
     rz.assign(float(0));
   }).Else(() => {
-    // earlyReturn == 1: passthrough with xyz of h
     rx.assign(hx);
     ry.assign(hy);
     rz.assign(hz);
@@ -151,18 +161,25 @@ export const inverseExpTSL = Fn(([h_in]: [Node<'vec4'>]) => {
 });
 
 /**
- * makeNilVertexNode — builds the complete vertex clip-position override.
+ * makeNilVertexNode — complete vertex clip-position override for Nil geometry.
  *
- * Replaces the standard Three.js vertex transform with:
- *   gl_Position = projectionMatrix * inverse_exp(modelViewMatrix * positionLocal)
- *
- * This matches the C++ Nil Rider camera projection model exactly.
+ * Wrapped in Fn(): TSL's `If` is a stack statement and only works inside a
+ * function scope (same reason inverseExpTSL is an Fn).
  */
-export function makeNilVertexNode() {
-  // Transform vertex to camera (view) space
-  const camSpacePos = modelViewMatrix.mul(vec4(positionLocal, 1.0));
-  // Apply geodesic inverse exponential map
-  const geodesicPos = inverseExpTSL(camSpacePos);
-  // Final clip-space position
-  return cameraProjectionMatrix.mul(geodesicPos);
-}
+export const makeNilVertexNode = Fn(() => {
+  const viewPos = vec4(0, 0, 0, 1).toVar('nilViewPos');
+
+  If(uNilUseCustomView.greaterThan(0.5), () => {
+    const worldPos = modelWorldMatrix.mul(vec4(positionLocal, 1.0));
+    const localNil = uNilShift.mul(worldPos);
+    If(uNilGeodesic.greaterThan(0.5), () => {
+      viewPos.assign(uNilRot.mul(inverseExpTSL(localNil)));
+    }).Else(() => {
+      viewPos.assign(uNilRot.mul(localNil));
+    });
+  }).Else(() => {
+    viewPos.assign(modelViewMatrix.mul(vec4(positionLocal, 1.0)));
+  });
+
+  return cameraProjectionMatrix.mul(viewPos);
+});

@@ -1,24 +1,17 @@
 /**
- * CameraController Ã¢â‚¬â€ exact 1-to-1 port of centerview() & set_view() from Nil Rider.
+ * CameraController — 1:1 port of HyperRogue 13.1l centerview(), set_view(),
+ * rotate_view(), and shift_view() (smGeodesic via parallel transport).
  *
  * References:
- *   - timestamp::centerview (timestamp.cpp lines 296-348)
- *   - set_view (hypgraph.cpp line 3788)
- *
- * Implements non-Euclidean perspective view matrix computation:
- *   1. w = where, w[2] += 0.2 * scale
- *   2. front = rgpushxto0(w) * point31(1e-3*cos(heading), 1e-3*sin(heading), 0)
- *   3. up = w + (0, 0, 1e-3)
- *   4. set_view(w, front, up) -> Nil rotator * gpushxto0(camera)
- *   5. Terrain collision binary search for gfx_slope (8-step ray march checking room < 0.1)
- *   6. rotate_view(cspin(1, 2, gfx_slope))
- *   7. shift_view(ztangent(whdist * scale))
- *   8. Direct assignment to camera.matrixWorldInverse
+ *   - timestamp::centerview (rogueviz/nilrider/timestamp.cpp:296-348)
+ *   - set_view / rotate_view / shift_view (hypgraph.cpp:3491-3838)
+ *   - nisot::parallel_transport (nonisotropic.cpp:3126, rk_steps = 20)
  */
 
 import * as THREE from 'three/webgpu';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { PlayerState } from '../game/types';
+import type { LevelInstance } from '../game/LevelInstance';
 import type { hyperpoint, transmatrix } from '../math/hyperpoint';
 import {
   gpushxto0,
@@ -37,7 +30,6 @@ import {
   lerp,
   degree,
   point31,
-  point30,
   point3,
   ilerp,
   cyclefix,
@@ -45,15 +37,34 @@ import {
 import { christoffel, inverse_exp, sym_to_used } from '../math/nil-geometry';
 import type { LevelData } from '../data/levels';
 import { nrlPolar } from '../data/levels';
+import { setNilViewUniforms } from './geodesic-projection';
 
-/** Camera distance parameter Ã¢â‚¬â€ matches C++ whdist = 0.5 */
-const WHDIST = 0.5;
-/**
- * Eye height above the surface while first-person walker mode is active.
- * World is toy-scale (unicycle wheel 0.05, default camera rides at +0.2):
- * 0.35 reads as a standing person just above the default seated view.
- */
+/** Camera distance parameter — matches C++ whdist = 0.5 */
+export const WHDIST = 0.5;
+
+/** Eye height above surface while first-person walker mode is active. */
 const EYE_HEIGHT = 0.35;
+
+/** RK4 substeps for Nil parallel_transport — matches nonisotropic.cpp:3126 rk_steps = 20 */
+export const PARALLEL_TRANSPORT_STEPS = 20;
+
+/** C++ point3(0.001, 0, 0) etc. (w = 0) — 5 probe offsets for wall collision (timestamp.cpp:324) */
+const WALL_PROBES: hyperpoint[] = [
+  point3(0, 0, 0),
+  point3(0.001, 0, 0),
+  point3(-0.001, 0, 0),
+  point3(0, -0.001, 0),
+  point3(0, 0.001, 0),
+];
+
+function isLevelInstance(x: LevelInstance | LevelData | undefined): x is LevelInstance {
+  return !!x && 'data' in x && 'triangles' in x && 'sublevels' in x;
+}
+
+function findLayerByName(inst: LevelInstance, name: string): LevelInstance | null {
+  return inst.genLayerList().find((l) => l.data.name === name) ?? null;
+}
+
 function normalize3(h: hyperpoint): hyperpoint {
   const len = hypot_d(3, h);
   if (len === 0) return [1, 0, 0, h[3]];
@@ -73,63 +84,19 @@ function add3(a: hyperpoint, b: hyperpoint, s: number): hyperpoint {
 }
 
 /**
- * set_view Ã¢â‚¬â€ port of hypgraph.cpp:3788-3837 set_view for Nil geometry.
- *
- * Upstream builds the rotator by ROWS (rotator[2] = forward, rotator[1] = -upward,
- * rotator[0] = -rightward) and left-multiplies the inverse camera push. The
- * `shiftless(...)` wrapper only carries a z-shift, which is 0 at this call site,
- * so it is the identity here.
- */
-export function set_view(
-  camera: hyperpoint,
-  forwardIn: hyperpoint,
-  upwardIn: hyperpoint,
-): transmatrix {
-  const V = gpushxto0(camera);
-
-  let fwd = mat_mul(V, forwardIn);
-  let up = mat_mul(V, upwardIn);
-
-  // pmodel == mdGeodesic for Nil
-  // pmodel == mdGeodesic; hr::inverse_exp dispatches to nilv::get_inverse_exp for Nil
-  fwd = inverse_exp(fwd);
-  if (hypot_d(3, fwd) === 0) fwd[0] = 1;
-  fwd = normalize3(fwd);
-
-  up = inverse_exp(up);
-  const dotVal = dot_d(3, fwd, up);
-  up = sub3(up, scale3(fwd, dotVal));
-  if (hypot_d(3, up) < 1e-9) return V;
-  up = normalize3(up);
-
-  const rightward = cross_product(fwd, up);
-
-  const rotator: transmatrix = copy_matrix(Id);
-  for (let k = 0; k < 3; k++) {
-    rotator[2][k] = fwd[k];
-    rotator[1][k] = -up[k];
-    rotator[0][k] = -rightward[k];
-  }
-
-  if (det(rotator) < 0) {
-    for (let k = 0; k < 3; k++) rotator[0][k] = -rotator[0][k];
-  }
-
-  return mat_mul_mm(rotator, Inverse(rgpushxto0(camera)));
-}
-
-/**
- * parallelTransport Ã¢â‚¬â€ RK4 parallel transport of a world frame `T` along the Nil
- * geodesic starting at `at = T * C0` with initial tangent `T * h`.
+ * parallelTransport — RK4 parallel transport of a world frame `T` along the
+ * Nil geodesic starting at `at = T * C0` with initial tangent `T * h`.
  *
  * Ports nisot::parallel_transport(transmatrix T, hyperpoint h) in Nil:
  *   d(at)/dt   = vel
  *   d(vel)/dt  = christoffel(at, vel, vel)
  *   d(colk)/dt = christoffel(at, vel, colk)   for k = 0, 1, 2
  */
-export const RK_STEPS = 20;
-
-export function parallelTransport(T: transmatrix, h: hyperpoint, steps = RK_STEPS): transmatrix {
+export function parallelTransport(
+  T: transmatrix,
+  h: hyperpoint,
+  steps = PARALLEL_TRANSPORT_STEPS,
+): transmatrix {
   const at: hyperpoint = [T[0][3], T[1][3], T[2][3], 1];
   const hVec: hyperpoint = [h[0], h[1], h[2], 0];
   let vel: hyperpoint = mat_mul(T, hVec);
@@ -200,24 +167,80 @@ export function parallelTransport(T: transmatrix, h: hyperpoint, steps = RK_STEP
 }
 
 /**
- * shift_view: shifts the view matrix along the view-space z-axis by dz.
- *
- * Upstream shift_view(ztangent(d)) routes to smGeodesic:
- *   V = iview_inverse(nisot::parallel_transport(view_inverse(V), -H))
- * which is not a plain translation in Nil.
+ * set_view — 1:1 port of hypgraph.cpp:3788-3838 set_view for Nil geometry.
  */
-function shift_view(V: transmatrix, dz: number): transmatrix {
-  if (dz === 0) return copy_matrix(V);
-  const invV = Inverse(V);
-  const transported = parallelTransport(invV, [0, 0, -dz, 0]);
-  return Inverse(transported);
+export function set_view(
+  camera: hyperpoint,
+  forward: hyperpoint,
+  upward: hyperpoint,
+  geodesic = true,
+): transmatrix {
+  const V = gpushxto0(camera);
+
+  let fwd = mat_mul(V, forward);
+  let up = mat_mul(V, upward);
+
+  if (geodesic) {
+    fwd = inverse_exp(fwd);
+  } else {
+    fwd = [fwd[0], fwd[1], fwd[2], 0];
+  }
+
+  if (hypot_d(3, fwd) === 0) fwd[0] = 1;
+  fwd = normalize3(fwd);
+
+  if (geodesic) {
+    up = inverse_exp(up);
+  } else {
+    up = [up[0], up[1], up[2], 0];
+  }
+
+  const dotVal = dot_d(3, fwd, up);
+  up = sub3(up, scale3(fwd, dotVal));
+  if (hypot_d(3, up) === 0) return V;
+  up = normalize3(up);
+
+  const rightward = cross_product(fwd, up);
+
+  const rotator: transmatrix = [
+    [-rightward[0], -rightward[1], -rightward[2], 0],
+    [-up[0], -up[1], -up[2], 0],
+    [fwd[0], fwd[1], fwd[2], 0],
+    [0, 0, 0, 1],
+  ];
+
+  if (det(rotator) < 0) {
+    rotator[0][0] = -rotator[0][0];
+    rotator[0][1] = -rotator[0][1];
+    rotator[0][2] = -rotator[0][2];
+  }
+
+  return mat_mul_mm(rotator, V);
 }
 
 /**
- * mapchar Ã¢â‚¬â€ port of level::mapchar (level.cpp:519-527) + get_xy_f
- * (level.cpp:510-518) used by the centerview wall-collision check.
- * Returns the ASCII map tile character at hyperpoint h ('r' = castle wall).
+ * shift_view — port of hypgraph.cpp:3703-3745 `get_shift_view_of(ztangent(dz), V)`.
+ *
+ * In geodesic mode (smGeodesic):
+ *   V' = Inverse(parallelTransport(Inverse(V), -ztangent(dz)))
+ * In constant-direction mode (mdPerspective / smLie):
+ *   left-multiplies V by Euclidean/Nil push along +Z in view space.
  */
+export function shift_view(V: transmatrix, dz: number, geodesic = true): transmatrix {
+  if (dz === 0) return copy_matrix(V);
+  if (geodesic) {
+    const invV = Inverse(V);
+    const transported = parallelTransport(invV, [0, 0, -dz, 0]);
+    return Inverse(transported);
+  }
+  const T = copy_matrix(V);
+  T[2][0] += dz * V[3][0];
+  T[2][1] += dz * V[3][1];
+  T[2][2] += dz * V[3][2];
+  T[2][3] += dz * V[3][3];
+  return T;
+}
+
 function mapchar(level: LevelData, h: hyperpoint): string {
   if (!level.mapTiles || level.mapTiles.length === 0) return '!';
 
@@ -238,15 +261,6 @@ function mapchar(level: LevelData, h: hyperpoint): string {
   return level.mapTiles[y][x];
 }
 
-/** C++ point3(0.001,0,0) etc. Ã¢â‚¬â€ the 5 probe offsets for wall collision */
-const WALL_PROBES: hyperpoint[] = [
-  [0, 0, 0, 1],
-  [0.001, 0, 0, 1],
-  [-0.001, 0, 0, 1],
-  [0, -0.001, 0, 1],
-  [0, 0.001, 0, 1],
-];
-
 export interface CenterviewResult {
   view: transmatrix;
   gfxSlope: number;
@@ -256,20 +270,35 @@ export interface CenterviewResult {
 
 /**
  * Pure port of timestamp::centerview (timestamp.cpp:309-348).
- *
- * Returns the exact upstream HyperRogue View matrix plus the updated slope
- * scalars, so the parity suite can compare against the C++ fixture directly.
+ * Signature preserves the 5-arg parity test contract:
+ *   computeCenterview(playerState, level, prevMinGfxSlope, prevGfxSlope, prevLastDraw)
  */
 export function computeCenterview(
   playerState: PlayerState,
-  level: LevelData | undefined,
+  levelOrInstance: LevelInstance | LevelData | undefined,
   prevMinGfxSlope: number,
   prevGfxSlope: number,
   prevLastDraw: number,
   whdist = WHDIST,
+  geodesic = true,
 ): CenterviewResult {
-  const scale = level?.scale ?? 1;
-  const surfaceFn = level?.surface ?? (() => 0);
+  const levInst = isLevelInstance(levelOrInstance) ? levelOrInstance : null;
+  const levData = levInst ? levInst.data : (levelOrInstance as LevelData | undefined);
+  const scale = levInst
+    ? levInst.scale
+    : levData
+      ? levData.flags & nrlPolar
+        ? 1
+        : levData.mapTiles.length > 0
+          ? Math.abs(levData.maxx - levData.minx) / levData.mapTiles[0].length
+          : (levData.scale ?? 1)
+      : 1;
+
+  let surfData: LevelData | undefined = levData;
+  if (levInst && playerState.onSurface && playerState.onSurfaceLevel) {
+    surfData = findLayerByName(levInst, playerState.onSurfaceLevel)?.data ?? levData;
+  }
+  const surfaceFn = surfData?.surface ?? (() => 0);
 
   const w: hyperpoint = [...playerState.position] as hyperpoint;
   w[2] += 0.2 * scale;
@@ -281,11 +310,9 @@ export function computeCenterview(
   const localFwd = sym_to_used(point31(eps * cosH, eps * sinH, 0));
   const front = mat_mul(rgpushxto0(w), localFwd);
 
-  const up: hyperpoint = [...w] as hyperpoint;
-  up[2] += eps;
+  const up: hyperpoint = [w[0], w[1], w[2] + eps, w[3]];
 
-  // Compute base View matrix
-  const T = set_view(w, front, up);
+  const T = set_view(w, front, up, geodesic);
 
   let minGfxSlope = prevMinGfxSlope;
   if (prevLastDraw <= playerState.sstime) {
@@ -294,21 +321,20 @@ export function computeCenterview(
 
   let gfxSlope = minGfxSlope;
 
-  if (playerState.onSurface && level) {
+  if (playerState.onSurface && levData) {
     gfxSlope = binsearch(
       -90 * degree,
       Math.min(playerState.slope, minGfxSlope),
       (s: number) => {
         let testView = mat_mul_mm(cspin(1, 2, s), T);
         for (let i = 0; i < 8; i++) {
-          testView = shift_view(testView, (whdist * scale) / 8);
+          testView = shift_view(testView, (whdist * scale) / 8, geodesic);
           const invView = Inverse(testView);
           const p = mat_mul(invView, [0, 0, 0, 1]);
           const room = p[2] - surfaceFn(p);
           if (room < 0.1 * scale) return true;
-          // C++ centerview wall check (timestamp.cpp): 5 probe points, hit on 'r'
           for (const h of WALL_PROBES) {
-            if (mapchar(level, [p[0] + h[0], p[1] + h[1], p[2] + h[2], p[3]]) === 'r') {
+            if (mapchar(levData, [p[0] + h[0], p[1] + h[1], p[2] + h[2], p[3] + h[3]]) === 'r') {
               return true;
             }
           }
@@ -325,23 +351,38 @@ export function computeCenterview(
     gfxSlope = lerp(playerState.chgSlope, gfxSlope, smoothT);
   }
 
-  // Final View matrix: T -> rotate_view(cspin(1, 2, gfxSlope)) -> shift_view(whdist * scale)
-  let view = mat_mul_mm(cspin(1, 2, gfxSlope), T);
-  view = shift_view(view, whdist * scale);
+  const lastDraw = playerState.timer;
 
-  return { view, gfxSlope, minGfxSlope, lastDraw: playerState.timer };
+  let currentView = mat_mul_mm(cspin(1, 2, gfxSlope), T);
+  currentView = shift_view(currentView, whdist * scale, geodesic);
+
+  return { view: currentView, gfxSlope, minGfxSlope, lastDraw };
+}
+
+function toThreeMatrix4(M: transmatrix, dst: THREE.Matrix4): THREE.Matrix4 {
+  return dst.set(
+    M[0][0], M[0][1], M[0][2], M[0][3],
+    M[1][0], M[1][1], M[1][2], M[1][3],
+    M[2][0], M[2][1], M[2][2], M[2][3],
+    M[3][0], M[3][1], M[3][2], M[3][3],
+  );
 }
 
 export class CameraController {
   private camera: THREE.PerspectiveCamera;
-  // C++ nilrider.h:278 inline ld min_gfx_slope = +90._deg;
-  private minGfxSlope = Math.PI / 2;
-  private gfxSlope = 0;
-  /** Last View matrix written to the camera (exposed for upstream-parity tests). */
-  viewMatrix: transmatrix | null = null;
-  private lastDraw = 0;
+  /** C++ nilrider.h:278 inline ld min_gfx_slope = +90._deg */
+  minGfxSlope = Math.PI / 2;
+  gfxSlope = 0;
+  lastDraw = 0;
+  whdist = WHDIST;
+  geodesicProjection = true;
+  /** Last computed upstream HyperRogue View matrix (for parity tests & debugging) */
+  lastViewMatrix: transmatrix = copy_matrix(Id);
+
   private orbitControls?: OrbitControls;
   private isOrbitMode = false;
+  private shiftMat = new THREE.Matrix4();
+  private rotMat = new THREE.Matrix4();
 
   constructor(camera: THREE.PerspectiveCamera) {
     this.camera = camera;
@@ -373,47 +414,14 @@ export class CameraController {
     return this.isOrbitMode;
   }
 
-
   /**
-   * centerview Ã¢â‚¬â€ exact port of timestamp::centerview (timestamp.cpp lines 296-348).
+   * centerview — exact port of timestamp::centerview (timestamp.cpp:296-348).
    */
-  update(playerState: PlayerState, dt: number, level?: LevelData): void {
-    if (this.isOrbitMode && this.orbitControls) {
-      this.camera.matrixAutoUpdate = true;
-      this.camera.updateMatrix();
-      const p = playerState.position;
-      this.orbitControls.target.set(p[0], p[1], p[2]);
-      this.orbitControls.update();
-      return;
-    }
-    this.camera.matrixAutoUpdate = false;
-
-    const res = computeCenterview(
-      playerState,
-      level,
-      this.minGfxSlope,
-      this.gfxSlope,
-      this.lastDraw,
-    );
-    this.minGfxSlope = res.minGfxSlope;
-    this.gfxSlope = res.gfxSlope;
-    this.lastDraw = res.lastDraw;
-    this.viewMatrix = res.view;
-    this.applyViewMatrix(res.view);
-  }
-
-  /**
-   * First-person walker camera: follow the FPS head position and mouse look.
-   * Mirror of update(), minus unicycle slope/rolling Ã¢â‚¬â€ the eye simply rides
-   * the walker's exact position (surface height + eye height), pitched by
-   * the current look direction. cspin(1,2,0): no unicycle gfxSlope roll.
-   */
-  updateFps(
+  update(
     playerState: PlayerState,
-    yaw: number,
-    pitch: number,
-    bob: number,
-    level?: LevelData,
+    _dt: number,
+    level?: LevelInstance | LevelData,
+    overrideMinGfxSlope?: number,
   ): void {
     if (this.isOrbitMode && this.orbitControls) {
       this.camera.matrixAutoUpdate = true;
@@ -421,10 +429,51 @@ export class CameraController {
       const p = playerState.position;
       this.orbitControls.target.set(p[0], p[1], p[2]);
       this.orbitControls.update();
+      setNilViewUniforms(this.shiftMat, this.rotMat, this.geodesicProjection, false);
       return;
     }
     this.camera.matrixAutoUpdate = false;
-    const scale = level?.scale ?? 1;
+
+    const minSlopeIn = overrideMinGfxSlope ?? this.minGfxSlope;
+    const res = computeCenterview(
+      playerState,
+      level,
+      minSlopeIn,
+      this.gfxSlope,
+      this.lastDraw,
+      this.whdist,
+      this.geodesicProjection,
+    );
+
+    this.minGfxSlope = res.minGfxSlope;
+    this.gfxSlope = res.gfxSlope;
+    this.lastDraw = res.lastDraw;
+    this.lastViewMatrix = res.view;
+
+    this.applyViewMatrix(res.view);
+  }
+
+  /**
+   * First-person walker camera (Extras/Debug mode).
+   */
+  updateFps(
+    playerState: PlayerState,
+    yaw: number,
+    pitch: number,
+    bob: number,
+    level?: LevelInstance | LevelData,
+  ): void {
+    if (this.isOrbitMode && this.orbitControls) {
+      this.camera.matrixAutoUpdate = true;
+      this.camera.updateMatrix();
+      const p = playerState.position;
+      this.orbitControls.target.set(p[0], p[1], p[2]);
+      this.orbitControls.update();
+      setNilViewUniforms(this.shiftMat, this.rotMat, this.geodesicProjection, false);
+      return;
+    }
+    this.camera.matrixAutoUpdate = false;
+    const scale = isLevelInstance(level) ? level.scale : (level?.scale ?? 1);
 
     const w: hyperpoint = [...playerState.position] as hyperpoint;
     w[2] += EYE_HEIGHT * scale + bob;
@@ -438,50 +487,56 @@ export class CameraController {
     const localFwd = sym_to_used(point31(eps * cosP * cosH, eps * cosP * sinH, eps * sinP));
     const front = mat_mul(rgpushxto0(w), localFwd);
 
-    const up: hyperpoint = [...w] as hyperpoint;
-    up[2] += eps;
+    const up: hyperpoint = [w[0], w[1], w[2] + eps, w[3]];
 
-    // Compute base View matrix
-    const T = set_view(w, front, up);
+    const T = set_view(w, front, up, this.geodesicProjection);
+    const currentView = shift_view(T, this.whdist * scale, this.geodesicProjection);
+    this.lastViewMatrix = currentView;
 
-    // Final View matrix: T -> rotate_view(cspin(1, 2, 0)) -> shift_view(whdist * scale)
-    let currentView = mat_mul_mm(cspin(1, 2, 0), T);
-    currentView = shift_view(currentView, WHDIST * scale);
-
-    this.viewMatrix = currentView;
     this.applyViewMatrix(currentView);
   }
 
-  /** Current smoothed slope used by the camera (C++ timestamp::gfx_slope). */
-  getGfxSlope(): number {
-    return this.gfxSlope;
-  }
-
   /**
-   * Write the computed Nil View matrix into Three.js camera internals.
-   *
-   * HyperRogue is Z-up with a left-handed view; three.js is Y-up. Upstream's
-   * View is converted by left-multiplying diag(1, -1, -1, 1) (see
-   * CameraController of the upstream pack / hypgraph.cpp view conventions).
+   * Decompose HyperRogue View into:
+   *   p_cam = Inverse(V) * C0
+   *   shift = gpushxto0(p_cam)            (applied BEFORE inverse_exp in shader)
+   *   R_cam = V * rgpushxto0(p_cam)       (orthonormal 3x3 rotation, applied AFTER inverse_exp)
+   * and convert R_cam from HyperRogue (+Z fwd, -Y up) to Three.js (-Z fwd, +Y up)
+   * via left-multiplying diag(1, -1, -1, 1).
    */
   private applyViewMatrix(V: transmatrix): void {
+    const invV = Inverse(V);
+    const pCam: hyperpoint = [invV[0][3], invV[1][3], invV[2][3], 1];
+    const shift = gpushxto0(pCam);
+    const R = mat_mul_mm(V, rgpushxto0(pCam));
+
+    const threeRot: transmatrix = [
+      [R[0][0], R[0][1], R[0][2], 0],
+      [-R[1][0], -R[1][1], -R[1][2], 0],
+      [-R[2][0], -R[2][1], -R[2][2], 0],
+      [0, 0, 0, 1],
+    ];
+
+    toThreeMatrix4(shift, this.shiftMat);
+    toThreeMatrix4(threeRot, this.rotMat);
+    setNilViewUniforms(this.shiftMat, this.rotMat, this.geodesicProjection, true);
+
+    // Keep Three.js camera matrices synchronized (helpers / OrbitControls handoff)
     const cam = this.camera;
     const m = cam.matrixWorldInverse;
-
     m.set(
       V[0][0], V[0][1], V[0][2], V[0][3],
       -V[1][0], -V[1][1], -V[1][2], -V[1][3],
       -V[2][0], -V[2][1], -V[2][2], -V[2][3],
       V[3][0], V[3][1], V[3][2], V[3][3],
     );
-
     cam.matrixWorld.copy(m).invert();
     cam.matrixAutoUpdate = false;
     cam.matrixWorldNeedsUpdate = false;
   }
 
-  setPosition(playerState: PlayerState, level?: LevelData): void {
-    this.minGfxSlope = playerState.slope;
+  setPosition(playerState: PlayerState, level?: LevelInstance | LevelData): void {
+    this.minGfxSlope = Math.PI / 2;
     this.gfxSlope = playerState.slope;
     this.lastDraw = playerState.timer;
     this.update(playerState, 0, level);
