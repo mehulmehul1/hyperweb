@@ -69,23 +69,30 @@ function scale3(a: hyperpoint, s: number): hyperpoint {
 }
 
 /**
- * set_view — port of hypgraph.cpp:3788 set_view for Nil geometry.
+ * set_view — port of hypgraph.cpp:3788-3837 set_view for Nil geometry.
+ *
+ * Upstream builds the rotator by ROWS (rotator[2] = forward, rotator[1] = -upward,
+ * rotator[0] = -rightward) and left-multiplies the inverse camera push. The
+ * `shiftless(...)` wrapper only carries a z-shift, which is 0 at this call site,
+ * so it is the identity here.
  */
-function set_view(
+export function set_view(
   camera: hyperpoint,
-  forward: hyperpoint,
-  upward: hyperpoint,
+  forwardIn: hyperpoint,
+  upwardIn: hyperpoint,
 ): transmatrix {
-  let V = gpushxto0(camera);
+  const V = gpushxto0(camera);
 
-  let fwd = mat_mul(V, forward);
-  let up = mat_mul(V, upward);
+  let fwd = mat_mul(V, forwardIn);
+  let up = mat_mul(V, upwardIn);
 
+  // pmodel == mdGeodesic for Nil
+  // pmodel == mdGeodesic; hr::inverse_exp dispatches to nilv::get_inverse_exp for Nil
   fwd = inverse_exp(fwd);
-  up = inverse_exp(up);
-
+  if (hypot_d(3, fwd) === 0) fwd[0] = 1;
   fwd = normalize3(fwd);
 
+  up = inverse_exp(up);
   const dotVal = dot_d(3, fwd, up);
   up = sub3(up, scale3(fwd, dotVal));
   if (hypot_d(3, up) < 1e-9) return V;
@@ -95,27 +102,32 @@ function set_view(
 
   const rotator: transmatrix = copy_matrix(Id);
   for (let k = 0; k < 3; k++) {
-    rotator[k][0] = -rightward[k];
-    rotator[k][1] = -up[k];
-    rotator[k][2] = fwd[k];
+    rotator[2][k] = fwd[k];
+    rotator[1][k] = -up[k];
+    rotator[0][k] = -rightward[k];
   }
 
   if (det(rotator) < 0) {
-    for (let k = 0; k < 3; k++) rotator[k][0] = -rotator[k][0];
+    for (let k = 0; k < 3; k++) rotator[0][k] = -rotator[0][k];
   }
 
-  return mat_mul_mm(rotator, V);
+  return mat_mul_mm(rotator, Inverse(rgpushxto0(camera)));
 }
 
 /**
  * shift_view: shifts the view matrix along the view-space z-axis by dz.
+ *
+ * Upstream shift_view(ztangent(d)) routes to smGeodesic:
+ *   V = iview_inverse(nisot::parallel_transport(view_inverse(V), -H))
+ * i.e. the camera moves forward, so the world shifts the other way:
+ * V * zpush(-d) (zpush(d) has T[2][3] = d).
  */
 function shift_view(V: transmatrix, dz: number): transmatrix {
   const T = copy_matrix(V);
-  T[0][3] += dz * T[0][2];
-  T[1][3] += dz * T[1][2];
-  T[2][3] += dz * T[2][2];
-  T[3][3] += dz * T[3][2];
+  T[0][3] -= dz * T[0][2];
+  T[1][3] -= dz * T[1][2];
+  T[2][3] -= dz * T[2][2];
+  T[3][3] -= dz * T[3][2];
   return T;
 }
 
@@ -158,6 +170,8 @@ export class CameraController {
   // C++ nilrider.h:278 inline ld min_gfx_slope = +90._deg;
   private minGfxSlope = Math.PI / 2;
   private gfxSlope = 0;
+  /** Last View matrix written to the camera (exposed for upstream-parity tests). */
+  viewMatrix: transmatrix | null = null;
   private lastDraw = 0;
   private orbitControls?: OrbitControls;
   private isOrbitMode = false;
@@ -268,6 +282,7 @@ export class CameraController {
     currentView = mat_mul_mm(cspin(1, 2, this.gfxSlope), T);
     currentView = shift_view(currentView, WHDIST * scale);
 
+    this.viewMatrix = currentView;
     this.applyViewMatrix(currentView);
   }
 
@@ -317,7 +332,13 @@ export class CameraController {
     let currentView = mat_mul_mm(cspin(1, 2, 0), T);
     currentView = shift_view(currentView, WHDIST * scale);
 
+    this.viewMatrix = currentView;
     this.applyViewMatrix(currentView);
+  }
+
+  /** Current smoothed slope used by the camera (C++ timestamp::gfx_slope). */
+  getGfxSlope(): number {
+    return this.gfxSlope;
   }
 
   /**

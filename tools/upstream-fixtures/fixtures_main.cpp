@@ -641,6 +641,29 @@ static nilrider::level* find_level_by_name(const string& name) {
   return nullptr;
 }
 
+/** Run timestamp::centerview on a copy of t and record what it produced. */
+static fx::Value* centerview_case(nilrider::level* l, nilrider::timestamp t) {
+  using namespace nilrider;
+  // centerview reads and writes these globals; reset them between cases.
+  View = Id;
+  NLP = Id;
+  gfx_slope = 0;
+  min_gfx_slope = 90._deg;
+  // centerview mutates the timestamp; the fixture must record the state it was
+  // called with, not the state it produced.
+  timestamp before = t;
+  t.centerview(l);
+  fx::Value* o = fx::obj();
+  o->set("level", fx::Value::of(l->name));
+  o->set("state", jts_ticked(before));
+  o->set("View", jmat(View));
+  o->set("NLP", jmat(NLP));
+  // gfx_slope is a timestamp member; min_gfx_slope is the nilrider global.
+  o->set("gfx_slope", fx::Value::of(double(t.gfx_slope)));
+  o->set("min_gfx_slope", fx::Value::of(double(min_gfx_slope)));
+  return o;
+}
+
 static fx::Value* section_simulation() {
   using namespace nilrider;
   fx::Value* root = fx::obj();
@@ -709,6 +732,43 @@ static fx::Value* section_simulation() {
   if (auto l = find_level_by_name("Trying to be horizontal")) {
     l->init();
     root->set("centerview", trace(l, fresh_start(l), 20, 0, 0, nullptr, true));
+
+    // Five camera states: flat at rest, sloped while moving, next to a castle
+    // wall, airborne, and just after takeoff (timer < sstime + 1).
+    fx::Value* cvs = fx::arr();
+    cvs->push(centerview_case(l, fresh_start(l)));
+    {
+      timestamp t = fresh_start(l); t.vel = 1;
+      dynamicval<bool> lop(loaded_or_planned, true);
+      for (int i = 0; i < 5; i++) t.tick(l);
+      cvs->push(centerview_case(l, t));
+    }
+    {
+      level* wl = nullptr; int wx = 0, wy = 0;
+      if (find_tile('r', wl, wx, wy)) {
+        wl->init();
+        timestamp t = fresh_start(wl);
+        t.where = wl->mappt(wx + .5, wy + .5, 1);
+        t.on_surface = wl;
+        cvs->push(centerview_case(wl, t));
+      }
+    }
+    {
+      timestamp t = fresh_start(l);
+      t.on_surface = nullptr;
+      t.where[2] = l->surface(t.where) + 0.5;
+      t.flyvel = point30(0.3, 0, 0);
+      cvs->push(centerview_case(l, t));
+    }
+    {
+      timestamp t = fresh_start(l);
+      t.timer = 10;
+      t.sstime = 9.5;
+      t.chg_slope = 0.3;
+      t.gfx_slope = 0.1;
+      cvs->push(centerview_case(l, t));
+    }
+    root->set("centerview_cases", cvs);
   }
 
   // 8. special landing surfaces, when a level has the tile

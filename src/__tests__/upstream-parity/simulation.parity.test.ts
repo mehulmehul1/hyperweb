@@ -10,10 +10,12 @@ import { describe, expect, it } from 'vitest';
 
 import simRaw from '../../__fixtures__/nilrider-upstream/simulation.json?raw';
 
-import { TOL, expectClose, expectHpClose, parseFixture } from './_helpers';
+import { TOL, expectClose, expectHpClose, expectMatClose, parseFixture } from './_helpers';
 import { allLevels } from '../../data/levels';
 import { Player } from '../../game/Player';
 import { LevelInstance } from '../../game/LevelInstance';
+import { CameraController } from '../../renderer/CameraController';
+import * as THREE from 'three/webgpu';
 import type { PlayerState } from '../../game/types';
 import type { hyperpoint } from '../../math/hyperpoint';
 
@@ -43,6 +45,15 @@ interface StateOut {
   failed: number;
 }
 
+interface CenterviewCase {
+  level: string;
+  state: StateOut;
+  View: number[][];
+  NLP: number[][];
+  gfx_slope: number;
+  min_gfx_slope: number;
+}
+
 interface Trace {
   level: string;
   steer: string;
@@ -66,6 +77,7 @@ interface SimFixture {
   multifloor_roll?: Trace;
   centerview?: Trace;
   special_landings?: Record<string, Trace & { present: boolean; level?: string; tile?: number[] }>;
+  centerview_cases?: CenterviewCase[];
 }
 
 const fx = parseFixture<SimFixture>(simRaw, 'simulation.json');
@@ -150,6 +162,32 @@ function replay(tr: Trace): { ts: Player; snaps: Map<number, PlayerState> } {
   return { ts: p, snaps };
 }
 
+/** Map an upstream timestamp dump onto the port's PlayerState. */
+function toPlayerState(u: StateOut): PlayerState {
+  return {
+    position: [...u.where] as hyperpoint,
+    headingAngle: u.heading_angle,
+    vel: u.vel,
+    circpos: u.circpos,
+    slope: u.slope,
+    chgSlope: u.chg_slope,
+    gfxSlope: u.gfx_slope,
+    onSurfaceLevel: u.on_surface,
+    sstime: u.sstime,
+    flyvel: [...u.flyvel] as hyperpoint,
+    circvel: u.circvel,
+    lastDraw: u.last_draw,
+    timer: u.timer,
+    collectedTriangles: u.collected_triangles,
+    goals: u.goals,
+    failed: u.failed,
+    t: u.t,
+    onSurface: u.on_surface !== '',
+    lastTramp: u.last_tramp,
+    trampHead: u.tramp_head,
+  };
+}
+
 // ─── Tests ─────────────────────────────────────────────────────────────────
 
 const scenarios: [string, Trace | undefined][] = [
@@ -205,6 +243,17 @@ describe('upstream parity: simulation', () => {
   });
 
   describe('centerview', () => {
-    it.todo('View matrix parity (needs CameraController to expose the view matrix; Unit 5)');
+    for (const [k, c] of (fx.centerview_cases ?? []).entries()) {
+      it(`case ${k} (${c.level}, ${c.state.on_surface || 'airborne'}): View and gfx_slope match upstream`, () => {
+        const data = allLevels.find((l) => l.name === c.level);
+        expect(data, `port has no level named ${c.level}`).toBeDefined();
+        const cam = new THREE.PerspectiveCamera();
+        const cc = new CameraController(cam);
+        cc.update(toPlayerState(c.state), 0, data);
+        expect(cc.viewMatrix, 'CameraController did not produce a view').not.toBeNull();
+        expectMatClose(cc.viewMatrix!, c.View, TOL.iterative, 'View');
+        expectClose(cc.getGfxSlope(), c.gfx_slope, TOL.iterative, 'gfx_slope');
+      });
+    }
   });
 });

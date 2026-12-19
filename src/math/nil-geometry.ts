@@ -253,6 +253,33 @@ export function formula_exp(v: hyperpoint): hyperpoint {
   );
 }
 
+// ─── nisot::inverse_exp (the generic one used by set_view) ───────────
+
+/**
+ * inverse_exp as defined by nisot::inverse_exp (nonisotropic.cpp:1971) —
+ * this is what hypgraph.cpp's set_view calls, NOT nilv::get_inverse_exp.
+ *
+ * For Nil, `translatable` is true (euclid || nonisotropic), so
+ * zlevel(h) = h[LDIM] = h[3].
+ */
+export function nisot_inverse_exp(h: hyperpoint): hyperpoint {
+  const res: hyperpoint = [0, 0, 0, 0];
+  res[2] = h[3];
+  const f = Math.exp(-res[2]);
+  const hh: hyperpoint = [h[0] * f, h[1] * f, h[2] * f, h[3] * f];
+  let r = Math.hypot(hh[0], hh[1]);
+  if (r < 1e-6) {
+    res[0] = hh[0];
+    res[1] = hh[1];
+  } else {
+    const c = Math.acos(Math.max(-1, Math.min(1, hh[2])));
+    r = c / r;
+    res[0] = hh[0] * r;
+    res[1] = hh[1] * r;
+  }
+  return res;
+}
+
 // ─── inverse_exp ─────────────────────────────────────────────────────
 
 /**
