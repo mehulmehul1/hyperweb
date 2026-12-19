@@ -74,29 +74,30 @@ export class HUD {
 
     // Controls & Physics Info Legend (Bottom Left)
     ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(15, h - 138, 330, 125);
+    ctx.fillRect(15, h - 153, 330, 140);
     ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-    ctx.strokeRect(15, h - 138, 330, 125);
+    ctx.strokeRect(15, h - 153, 330, 140);
 
     ctx.fillStyle = '#FFD500';
     ctx.font = 'bold 12px monospace';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText('NIL RIDER - CONTROLS & PHYSICS', 25, h - 130);
+    ctx.fillText('NIL RIDER - CONTROLS & PHYSICS', 25, h - 145);
 
     ctx.fillStyle = '#CCCCCC';
     ctx.font = '11px sans-serif';
-    ctx.fillText('Left / Right (A/D): Steer | PageUp / PageDown: Slope', 25, h - 113);
-    ctx.fillText('P: Pause | B: Rewind | R: Replay | V/Esc: Menu', 25, h - 98);
-    ctx.fillText('M: Planning (p/a/m/i/d/l) | S: Stepped | L: Levels', 25, h - 83);
-    ctx.fillText('G: Geodesic/Constant-Dir Toggle', 25, h - 68);
+    ctx.fillText('Left / Right (A/D): Steer | PageUp / PageDown: Slope', 25, h - 128);
+    ctx.fillText('P: Pause | B: Rewind | R: Replay | V/Esc: Menu', 25, h - 113);
+    ctx.fillText('M: Planning (p/a/m/i/d/l) | S: Stepped | L: Levels', 25, h - 98);
+    ctx.fillText('G: Geodesic/Constant-Dir Toggle', 25, h - 83);
     ctx.fillText(
       meta.extrasEnabled
         ? 'EXTRAS ON: C Orbit | F Walker'
         : 'EXTRAS OFF (toggle in Menu for C/F)',
       25,
-      h - 53,
+      h - 68,
     );
+    ctx.fillText('Z: Solver (auto-plan for selected goal)', 25, h - 53);
     ctx.fillStyle = '#88CCFF';
     ctx.fillText('Gravity powers the unicycle! Stay on the track.', 25, h - 36);
 

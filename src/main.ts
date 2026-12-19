@@ -3,7 +3,8 @@ import { allLevels } from './data/levels';
 import { GameStateManager } from './game/GameState';
 import { LevelInstance } from './game/LevelInstance';
 import { PlanningEngine } from './game/PlanningEngine';
-import type { PlanMode } from './game/PlanningEngine';
+import type { PlanMode, PlanPoint } from './game/PlanningEngine';
+import { solveLevel } from './game/solver';
 import { GamePhase } from './game/types';
 import { TerrainRenderer } from './renderer/TerrainRenderer';
 import { PlayerRenderer } from './renderer/PlayerRenderer';
@@ -11,6 +12,7 @@ import { TriangleRenderer } from './renderer/TriangleRenderer';
 import { CameraController } from './renderer/CameraController';
 import { StatueRenderer } from './renderer/StatueRenderer';
 import { HUD } from './ui/HUD';
+import type { HudMeta } from './ui/HUD';
 import { LevelSelect } from './ui/LevelSelect';
 import { SaveManager } from './save/SaveManager';
 import { loadPlanAsGhost, saveManualReplay } from './save/ghosts';
@@ -32,7 +34,7 @@ async function init() {
   renderer.domElement.addEventListener('click', () => {
     container.focus();
     if (currentPhase === GamePhase.Playing && game.fpsMode) {
-      renderer.domElement.requestPointerLock();
+      requestWalkerPointerLock();
     }
   });
 
@@ -63,6 +65,212 @@ async function init() {
     () => {},
   );
 
+  // ─── In-game menu (V / Esc) ──────────────────────────────────────
+  const menuEl = document.createElement('div');
+  Object.assign(menuEl.style, {
+    position: 'fixed',
+    inset: '0',
+    background: 'rgba(0,0,0,0.82)',
+    zIndex: '90',
+    display: 'none',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '14px',
+    fontFamily: "'Segoe UI', system-ui, -apple-system, sans-serif",
+    color: '#fff',
+  });
+
+  const menuTitle = document.createElement('h2');
+  menuTitle.textContent = 'MENU';
+  Object.assign(menuTitle.style, { fontSize: '22px', fontWeight: '700', marginBottom: '6px' });
+
+  const menuButton = (label: string): HTMLButtonElement => {
+    const btn = document.createElement('button');
+    btn.textContent = label;
+    Object.assign(btn.style, {
+      minWidth: '340px',
+      padding: '10px 18px',
+      fontSize: '14px',
+      cursor: 'pointer',
+      border: '1px solid #666',
+      borderRadius: '6px',
+      background: '#222',
+      color: '#fff',
+      textAlign: 'center',
+    });
+    return btn;
+  };
+
+  const extrasBtn = menuButton('Extras: OFF');
+  extrasBtn.addEventListener('click', () => setExtras(!extrasEnabled));
+
+  const goalLabel = document.createElement('span');
+  Object.assign(goalLabel.style, { fontSize: '13px', minWidth: '240px', textAlign: 'center' });
+  const goalPrev = menuButton('◀');
+  const goalNext = menuButton('▶');
+  goalPrev.style.minWidth = '48px';
+  goalNext.style.minWidth = '48px';
+  goalPrev.addEventListener('click', () => cycleGoal(-1));
+  goalNext.addEventListener('click', () => cycleGoal(1));
+  const goalRow = document.createElement('div');
+  Object.assign(goalRow.style, { display: 'flex', alignItems: 'center', gap: '10px' });
+  goalRow.append(goalPrev, goalLabel, goalNext);
+
+  const solveBtn = menuButton('Run Solver (Z)');
+  solveBtn.addEventListener('click', () => {
+    closeMenu();
+    runSolver();
+  });
+
+  const resumeBtn = menuButton('Resume');
+  resumeBtn.addEventListener('click', () => closeMenu());
+
+  const menuHint = document.createElement('div');
+  menuHint.textContent = 'C: orbit camera · F: first-person walker · Z: solver · V/Esc: close';
+  Object.assign(menuHint.style, { fontSize: '12px', color: '#999', marginTop: '6px' });
+
+  menuEl.append(menuTitle, extrasBtn, goalRow, solveBtn, resumeBtn, menuHint);
+  container.appendChild(menuEl);
+
+  // Solver timing/status toast (the synchronous solve can stall a frame).
+  const solverEl = document.createElement('div');
+  Object.assign(solverEl.style, {
+    position: 'fixed',
+    top: '12px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    zIndex: '20',
+    padding: '6px 12px',
+    borderRadius: '4px',
+    background: 'rgba(0,0,0,0.65)',
+    border: '1px solid rgba(255,255,255,0.2)',
+    color: '#FFD500',
+    font: 'bold 12px monospace',
+    pointerEvents: 'none',
+    display: 'none',
+    whiteSpace: 'pre',
+  });
+  container.appendChild(solverEl);
+
+  function setSolverStatus(text: string): void {
+    solverEl.textContent = text;
+    solverEl.style.display = text ? 'block' : 'none';
+  }
+
+  function hudMeta(inst?: LevelInstance): HudMeta {
+    return {
+      loadedOrPlanned: viewReplay || planningActive,
+      planningActive,
+      planMode: planning.mode,
+      layerName: (planning.layerEdited ?? inst)?.data.name,
+      geodesic: camCtrl.geodesicProjection,
+      extrasEnabled,
+    };
+  }
+
+  function refreshMenu(): void {
+    extrasBtn.textContent = extrasEnabled
+      ? 'Extras: ON  (C orbit · F walker)'
+      : 'Extras: OFF (C/F disabled)';
+    const goal = levelInstance?.data.goals[selectedGoalId];
+    goalLabel.textContent = goal
+      ? `Solver goal ${selectedGoalId}: ${goal.desc}`
+      : 'Solver goal: none (load a level)';
+    const disabled = !levelInstance;
+    goalPrev.disabled = disabled;
+    goalNext.disabled = disabled;
+    solveBtn.disabled = disabled;
+    solveBtn.style.opacity = disabled ? '0.5' : '1';
+  }
+
+  function setExtras(enabled: boolean): void {
+    extrasEnabled = enabled;
+    game.inputManager.extrasEnabled = enabled;
+    if (!enabled) {
+      if (camCtrl.getOrbitMode()) camCtrl.setOrbitMode(false);
+      exitFpsMode();
+    }
+    refreshMenu();
+  }
+
+  function cycleGoal(dir: number): void {
+    const count = levelInstance?.data.goals.length ?? 0;
+    if (count === 0) {
+      selectedGoalId = 0;
+    } else {
+      selectedGoalId = (selectedGoalId + dir + count) % count;
+    }
+    refreshMenu();
+  }
+
+  function openMenu(): void {
+    if (currentPhase !== GamePhase.Playing) return;
+    menuOpen = true;
+    menuEl.style.display = 'flex';
+    if (document.pointerLockElement === renderer.domElement) {
+      document.exitPointerLock();
+    }
+    refreshMenu();
+  }
+
+  function closeMenu(): void {
+    menuOpen = false;
+    menuEl.style.display = 'none';
+    container.focus();
+  }
+
+  function toggleMenu(): void {
+    if (menuOpen) closeMenu();
+    else openMenu();
+  }
+
+  /**
+   * Solve the current level for the selected goal and load the plan into the
+   * planning engine. solveLevel is synchronous, so the run is deferred one
+   * frame (status paints first) and the elapsed time is reported in the toast
+   * and the console.
+   */
+  function runSolver(): void {
+    if (solverBusy || !levelInstance) return;
+    const inst = levelInstance;
+    const goalId = selectedGoalId;
+    solverBusy = true;
+    setSolverStatus(`SOLVING goal ${goalId}…`);
+
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        const t0 = performance.now();
+        let plan: PlanPoint[] | null = null;
+        try {
+          plan = solveLevel(inst, { goalId, solverUnit: SOLVER_UNIT, nospeed: false });
+        } catch (err) {
+          console.error('[solver] failed', err);
+          setSolverStatus(`SOLVER: error (goal ${goalId})`);
+          solverBusy = false;
+          return;
+        }
+        const ms = performance.now() - t0;
+        solverBusy = false;
+
+        const summary = `SOLVER goal ${goalId}: ${plan ? `${plan.length} pts` : 'no plan'} in ${ms.toFixed(0)}ms`;
+        console.log(`[solver] ${summary}`);
+        setSolverStatus(summary);
+
+        if (!plan || plan.length < 2) return;
+
+        exitFpsMode();
+        planning.plan = plan;
+        planning.history = [];
+        planning.layerEdited = inst;
+        planning.recomputeTransform = true;
+        planning.computePlanTransform(inst, window.innerWidth, window.innerHeight);
+        planningActive = true;
+        viewReplay = false;
+      }, 0);
+    });
+  }
+
   let currentPhase: GamePhase = GamePhase.Menu;
   let currentLevelIdx = 0;
   let justTransitioned = false;
@@ -70,6 +278,20 @@ async function init() {
   let planningActive = false;
   let viewReplay = false;
   let runHistory = [] as ReturnType<typeof game.player.getState>[];
+
+  // Non-upstream extras (C orbit camera, F first-person walker) stay OFF until
+  // the player enables them from the in-game menu.
+  let extrasEnabled = false;
+  let menuOpen = false;
+  /** Goal index fed to the solver (defaults to the level's first goal). */
+  let selectedGoalId = 0;
+  let solverBusy = false;
+  /**
+   * Coarse solver grid: the solver is synchronous, and a finer unit makes the
+   * vertex expansion dramatically more expensive (0.25 was multi-second on the
+   * first level, 1 is sub-second and still returns usable plans).
+   */
+  const SOLVER_UNIT = 1;
 
   function syncGhosts(inst: LevelInstance, levelData: (typeof allLevels)[number]): void {
     const savedGhosts = saveMgr.loadGhostsForLevel(levelData, true, true);
@@ -113,6 +335,8 @@ async function init() {
     planningActive = false;
     viewReplay = false;
     justTransitioned = false;
+    selectedGoalId = 0;
+    setSolverStatus('');
     hud.show();
     levelSelect.hide();
     container.focus();
@@ -120,6 +344,7 @@ async function init() {
 
   function returnToMenu() {
     exitFpsMode();
+    closeMenu();
     if (levelInstance) {
       const manual = saveManualReplay(runHistory);
       if (manual) saveMgr.appendManualReplay(levelInstance.data, manual);
@@ -160,24 +385,24 @@ async function init() {
   });
 
   renderer.domElement.addEventListener('pointerdown', (e) => {
-    if (currentPhase !== GamePhase.Playing || !planningActive || viewReplay || !levelInstance) return;
+    if (currentPhase !== GamePhase.Playing || menuOpen || !planningActive || viewReplay || !levelInstance) return;
     planning.handlePointer(levelInstance, e.clientX, e.clientY, true);
   });
 
   window.addEventListener('pointermove', (e) => {
-    if (currentPhase !== GamePhase.Playing || !planningActive || viewReplay || !levelInstance) return;
+    if (currentPhase !== GamePhase.Playing || menuOpen || !planningActive || viewReplay || !levelInstance) return;
     planning.handlePointer(levelInstance, e.clientX, e.clientY, (e.buttons & 1) === 1);
   });
 
   window.addEventListener('pointerup', (e) => {
-    if (currentPhase !== GamePhase.Playing || !planningActive || viewReplay || !levelInstance) return;
+    if (currentPhase !== GamePhase.Playing || menuOpen || !planningActive || viewReplay || !levelInstance) return;
     planning.handlePointer(levelInstance, e.clientX, e.clientY, false);
   });
 
   renderer.domElement.addEventListener(
     'wheel',
     (e) => {
-      if (currentPhase !== GamePhase.Playing || !planningActive || viewReplay) return;
+      if (currentPhase !== GamePhase.Playing || menuOpen || !planningActive || viewReplay) return;
       e.preventDefault();
       planning.zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.2 : 1 / 1.2);
     },
@@ -185,9 +410,22 @@ async function init() {
   );
 
   camCtrl.enableOrbitControls(renderer.domElement);
+  // Orbit camera is an Extras-only control; keep it inert until toggled.
+  camCtrl.setOrbitMode(false);
 
   window.addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
+
+    if (k === 'v' || k === 'escape') {
+      if (currentPhase === GamePhase.Playing) {
+        e.preventDefault();
+        toggleMenu();
+      }
+      return;
+    }
+
+    if (menuOpen) return;
+
     if (currentPhase === GamePhase.Playing && planningActive && !viewReplay && levelInstance) {
       if ((['p', 'a', 'm', 'i', 'd', 'l'] as PlanMode[]).includes(k as PlanMode)) {
         planning.setMode(k as PlanMode, levelInstance);
@@ -195,8 +433,9 @@ async function init() {
       }
     }
 
-    if (k === 'c') camCtrl.toggleOrbitMode();
-    else if (k === 's') {
+    if (k === 'c') {
+      if (extrasEnabled) camCtrl.toggleOrbitMode();
+    } else if (k === 's') {
       terrain.setSteppedDisplay(terrain.getMode() !== 'stepped');
       game.steppedDisplay = terrain.getMode() === 'stepped';
     } else if (k === 'l') {
@@ -204,7 +443,9 @@ async function init() {
     } else if (k === 'g') {
       camCtrl.geodesicProjection = !camCtrl.geodesicProjection;
     } else if (k === 'f') {
-      toggleFpsMode();
+      if (extrasEnabled) toggleFpsMode();
+    } else if (k === 'z') {
+      runSolver();
     } else if (k === 'm') {
       if (currentPhase === GamePhase.Playing && levelInstance) {
         planningActive = !planningActive;
@@ -224,10 +465,20 @@ async function init() {
       game.fpsController.enterFrom(game.player);
       game.fpsMode = true;
       playerRender.setVisible(false);
-      renderer.domElement.requestPointerLock();
+      requestWalkerPointerLock();
     } else {
       exitFpsMode();
     }
+  }
+
+  /**
+   * Pointer lock is best-effort: it needs a user gesture, so a rejected
+   * request (e.g. synthetic key events or an embedded document) must not
+   * surface as an unhandled rejection.
+   */
+  function requestWalkerPointerLock(): void {
+    const request = renderer.domElement.requestPointerLock() as unknown;
+    if (request instanceof Promise) request.catch(() => {});
   }
 
   function exitFpsMode(): void {
@@ -258,14 +509,17 @@ async function init() {
       const inst = levelInstance ?? undefined;
       let state = game.getState();
 
-      if (planningActive && !viewReplay && inst) {
+      if (menuOpen) {
+        // Menu is open: freeze the simulation but keep the HUD live.
+        hud.update(state, hudMeta(inst));
+      } else if (planningActive && !viewReplay && inst) {
         planning.simulateForBudget(inst, 50);
         const simState = planning.history[planning.history.length - 1] ?? state.player;
         playerRender.update(simState);
         syncGhosts(inst, inst.data);
         triRender.update(simState.timer, simState.collectedTriangles);
         camCtrl.update(simState, dt, inst);
-        hud.update({ ...state, player: simState });
+        hud.update({ ...state, player: simState }, hudMeta(inst));
       } else {
         game.update(dt, input);
         state = game.getState();
@@ -286,7 +540,7 @@ async function init() {
         } else {
           camCtrl.update(state.player, dt, inst);
         }
-        hud.update(state);
+        hud.update(state, hudMeta(inst));
       }
 
       if (state.phase === GamePhase.Won) {
@@ -316,7 +570,7 @@ async function init() {
       returnToMenu();
     } else if (currentPhase === GamePhase.Won || currentPhase === GamePhase.Lost) {
       const state = game.getState();
-      hud.update(state);
+      hud.update(state, hudMeta(levelInstance ?? undefined));
       playerRender.update(state.player);
       camCtrl.update(state.player, dt, levelInstance ?? undefined);
       if (justTransitioned) justTransitioned = false;
