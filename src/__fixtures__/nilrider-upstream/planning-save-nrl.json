@@ -6524,6 +6524,7 @@
    }
   ]
  },
+ "save_text_after_load": "NilRider version 2.0\r\n*RECORD\r\nTrying to be horizontal\r\n0 0 12.345678\r\n*RECORD\r\nTrying to be horizontal\r\n1 0 -3.250000\r\n*COLORS\r\n\r\n*RLE\r\n\r\n*MANUAL\r\nTrying to be horizontal\r\ntest-manual\r\nffff40ff ff4040ff 303030ff 303030ff\r\n2\r\n5 123\r\n3 456\r\n\r\n*PLANNING\r\nTrying to be horizontal\r\ntest-plan\r\nffff40ff ff4040ff 303030ff 303030ff\r\n2\r\n1.000000 2.000000 0.500000 -0.250000\r\n3.000000 4.000000 -0.500000 0.250000\r\n\r\n",
  "legacy_manual": {
   "input_size": 5,
   "manual_replays": [

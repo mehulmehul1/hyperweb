@@ -453,13 +453,25 @@ static fx::Value* jlevel(nilrider::level* l) {
   o->set("surface_at_start", fx::Value::of(double(l->surface(l->start.where))));
 
   // sublevels (Multi-floor)
+  //
+  // Proof that upstream ran init() on every sublevel (level.cpp:454-458): the
+  // parent's init() calls s->init() and then MOVES the sublevel triangles into
+  // its own list, so a sublevel reports initialized == true with an empty
+  // triangle list. triangles_left is triangles.size() after that merge and is
+  // expected to be 0.
   fx::Value* subs = fx::arr();
   for (auto s: l->sublevels) {
     fx::Value* so = fx::obj();
     so->set("name", fx::Value::of(s->name));
+    so->set("initialized", fx::Value::of(bool(s->initialized)));
+    so->set("scale", fx::Value::of(double(s->scale)));
+    so->set("statues_count", fx::Value::of(int(s->statues.size())));
+    so->set("goals_count", fx::Value::of(int(s->goals.size())));
     so->set("surface_at_origin", fx::Value::of(double(s->surface(hp(0, 0, 0)))));
     so->set("start", jts_start(s->start));
     so->set("triangles_left", fx::Value::of(int(s->triangles.size())));
+    so->set("rows", fx::Value::of(int(s->map_tiles.size())));
+    so->set("cols", fx::Value::of(int(s->map_tiles.empty() ? 0 : s->map_tiles[0].size())));
     fx::Value* sm = fx::arr();
     for (auto& row: s->map_tiles) sm->push(fx::Value::of(row));
     so->set("map_tiles", sm);
@@ -975,6 +987,13 @@ static fx::Value* section_planning() {
     for (auto& r: l->plan_replays) pl->push(jplan(r));
     o->set("plan_replays", pl);
     root->set("load_roundtrip", o);
+  }
+
+  // save() a second time, after load(): the file must round-trip idempotently,
+  // so this text is byte-identical to save_text (before \r\n normalization).
+  {
+    save();
+    root->set("save_text_after_load", fx::Value::of(read_file("nilrider.save")));
   }
 
   // legacy manual replay format (no *RLE marker): bare heading ints

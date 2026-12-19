@@ -79,9 +79,15 @@ interface LevelOut {
   surface_at_start: number;
   sublevels: {
     name: string;
+    initialized: boolean;
+    scale: number;
+    statues_count: number;
+    goals_count: number;
     surface_at_origin: number;
     start: StartOut;
     triangles_left: number;
+    rows: number;
+    cols: number;
     map_tiles: string[];
   }[];
 }
@@ -309,6 +315,27 @@ describe('upstream parity: levels', () => {
             if (ts.start) expectHpClose(ts.start.position, up.start.where, TOL.iterative, 'sublevel start');
           }
         });
+
+        // Proof that the sublevel actually ran init(): upstream init()s each
+        // sublevel and then MOVES its triangles into the parent's list
+        // (level.cpp:454-458), so triangles.size() is 0 afterwards.
+        for (let k = 0; k < L.sublevels.length; k++) {
+          const up = L.sublevels[k];
+          it(`${L.name}: sublevel ${up.name} ran init() (counters match upstream)`, () => {
+            const i = inst(L.name)!;
+            const ts = i.sublevels[k];
+            expect(ts.data.name, `sublevel ${k} name`).toBe(up.name);
+            expect(ts.initialized, 'initialized').toBe(up.initialized);
+            expectClose(ts.scale, up.scale, TOL.exact, 'scale');
+            expect(ts.statues.length, 'statues.size()').toBe(up.statues_count);
+            expect(ts.data.goals.length, 'goals.size()').toBe(up.goals_count);
+            expect(ts.triangles.length, 'triangles.size() after the parent merged them').toBe(
+              up.triangles_left,
+            );
+            expect(ts.data.mapTiles.length, 'map_tiles rows').toBe(up.rows);
+            expect(ts.data.mapTiles[0].length, 'map_tiles cols').toBe(up.cols);
+          });
+        }
       }
     }
   });

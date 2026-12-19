@@ -8793,6 +8793,10 @@
    "sublevels": [
     {
      "name": "Multi-floor#1",
+     "initialized": true,
+     "scale": 1,
+     "statues_count": 0,
+     "goals_count": 2,
      "surface_at_origin": -3,
      "start": {
       "where": [
@@ -8813,6 +8817,8 @@
       "failed": 0
      },
      "triangles_left": 0,
+     "rows": 3,
+     "cols": 3,
      "map_tiles": [
       "ggg",
       "g*g",
@@ -8821,6 +8827,10 @@
     },
     {
      "name": "Multi-floor#2",
+     "initialized": true,
+     "scale": 1,
+     "statues_count": 0,
+     "goals_count": 2,
      "surface_at_origin": -6,
      "start": {
       "where": [
@@ -8841,6 +8851,8 @@
       "failed": 0
      },
      "triangles_left": 0,
+     "rows": 3,
+     "cols": 3,
      "map_tiles": [
       "ggg",
       "g*g",
@@ -8849,6 +8861,10 @@
     },
     {
      "name": "Multi-floor#3",
+     "initialized": true,
+     "scale": 1,
+     "statues_count": 0,
+     "goals_count": 2,
      "surface_at_origin": -9,
      "start": {
       "where": [
@@ -8869,6 +8885,8 @@
       "failed": 0
      },
      "triangles_left": 0,
+     "rows": 3,
+     "cols": 3,
      "map_tiles": [
       "ggg",
       "g*g",
@@ -8877,6 +8895,10 @@
     },
     {
      "name": "Multi-floor#4",
+     "initialized": true,
+     "scale": 1,
+     "statues_count": 0,
+     "goals_count": 2,
      "surface_at_origin": -12,
      "start": {
       "where": [
@@ -8897,6 +8919,8 @@
       "failed": 0
      },
      "triangles_left": 0,
+     "rows": 3,
+     "cols": 3,
      "map_tiles": [
       "ggg",
       "g*g",

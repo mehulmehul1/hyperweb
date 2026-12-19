@@ -32,6 +32,7 @@ interface PlanningFixture {
   spline: { t: number; h: Hp }[];
   simulate: { steps_run: number; history: unknown[]; plan_after: { at: Hp; vel: Hp }[] };
   save_text: string;
+  save_text_after_load: string;
   load_roundtrip: {
     records: { manual: number[]; planning: number[] };
     manual_replays: ReplayOut[];
@@ -84,6 +85,17 @@ describe('upstream parity: save / replay', () => {
       // upstream writes through a text-mode fhstream, so the file has CRLF on
       // Windows while the port joins lines with \n
       expect(serializeSave(parsed)).toBe(fx.save_text.replace(/\r\n/g, '\n'));
+    });
+
+    // upstream save() -> load() -> save() must be a fixed point: the second
+    // file is written from the parsed state, not from the original objects.
+    it('save() after load() re-serializes to the same text', () => {
+      const second = fx.save_text_after_load.replace(/\r\n/g, '\n');
+      expect(serializeSave(parseSave(fx.save_text_after_load))).toBe(second);
+    });
+
+    it('save() after load() is byte-identical to the first save()', () => {
+      expect(fx.save_text_after_load).toBe(fx.save_text);
     });
 
     // the level every record/replay in the fixture belongs to
