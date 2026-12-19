@@ -1,5 +1,5 @@
 /**
- * CameraController — exact 1-to-1 port of centerview() & set_view() from Nil Rider.
+ * CameraController Ã¢â‚¬â€ exact 1-to-1 port of centerview() & set_view() from Nil Rider.
  *
  * References:
  *   - timestamp::centerview (timestamp.cpp lines 296-348)
@@ -42,11 +42,11 @@ import {
   ilerp,
   cyclefix,
 } from '../math/operations';
-import { inverse_exp, sym_to_used } from '../math/nil-geometry';
+import { christoffel, inverse_exp, sym_to_used } from '../math/nil-geometry';
 import type { LevelData } from '../data/levels';
 import { nrlPolar } from '../data/levels';
 
-/** Camera distance parameter — matches C++ whdist = 0.5 */
+/** Camera distance parameter Ã¢â‚¬â€ matches C++ whdist = 0.5 */
 const WHDIST = 0.5;
 /**
  * Eye height above the surface while first-person walker mode is active.
@@ -68,8 +68,12 @@ function scale3(a: hyperpoint, s: number): hyperpoint {
   return [a[0] * s, a[1] * s, a[2] * s, a[3]];
 }
 
+function add3(a: hyperpoint, b: hyperpoint, s: number): hyperpoint {
+  return [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s, a[3]];
+}
+
 /**
- * set_view — port of hypgraph.cpp:3788-3837 set_view for Nil geometry.
+ * set_view Ã¢â‚¬â€ port of hypgraph.cpp:3788-3837 set_view for Nil geometry.
  *
  * Upstream builds the rotator by ROWS (rotator[2] = forward, rotator[1] = -upward,
  * rotator[0] = -rightward) and left-multiplies the inverse camera push. The
@@ -115,24 +119,102 @@ export function set_view(
 }
 
 /**
+ * parallelTransport Ã¢â‚¬â€ RK4 parallel transport of a world frame `T` along the Nil
+ * geodesic starting at `at = T * C0` with initial tangent `T * h`.
+ *
+ * Ports nisot::parallel_transport(transmatrix T, hyperpoint h) in Nil:
+ *   d(at)/dt   = vel
+ *   d(vel)/dt  = christoffel(at, vel, vel)
+ *   d(colk)/dt = christoffel(at, vel, colk)   for k = 0, 1, 2
+ */
+export const RK_STEPS = 20;
+
+export function parallelTransport(T: transmatrix, h: hyperpoint, steps = RK_STEPS): transmatrix {
+  const at: hyperpoint = [T[0][3], T[1][3], T[2][3], 1];
+  const hVec: hyperpoint = [h[0], h[1], h[2], 0];
+  let vel: hyperpoint = mat_mul(T, hVec);
+  const cols: [hyperpoint, hyperpoint, hyperpoint] = [
+    [T[0][0], T[1][0], T[2][0], 0],
+    [T[0][1], T[1][1], T[2][1], 0],
+    [T[0][2], T[1][2], T[2][2], 0],
+  ];
+
+  const dt = 1 / steps;
+  vel = [vel[0] * dt, vel[1] * dt, vel[2] * dt, 0];
+
+  for (let s = 0; s < steps; s++) {
+    // Stage 1
+    const v1 = vel;
+    const a1 = christoffel(at, v1, v1);
+    const k1: [hyperpoint, hyperpoint, hyperpoint] = [
+      christoffel(at, v1, cols[0]),
+      christoffel(at, v1, cols[1]),
+      christoffel(at, v1, cols[2]),
+    ];
+
+    // Stage 2
+    const at2 = add3(at, v1, 0.5);
+    const v2 = add3(v1, a1, 0.5);
+    const a2 = christoffel(at2, v2, v2);
+    const k2: [hyperpoint, hyperpoint, hyperpoint] = [
+      christoffel(at2, v2, add3(cols[0], k1[0], 0.5)),
+      christoffel(at2, v2, add3(cols[1], k1[1], 0.5)),
+      christoffel(at2, v2, add3(cols[2], k1[2], 0.5)),
+    ];
+
+    // Stage 3
+    const at3 = add3(at, v2, 0.5);
+    const v3 = add3(v1, a2, 0.5);
+    const a3 = christoffel(at3, v3, v3);
+    const k3: [hyperpoint, hyperpoint, hyperpoint] = [
+      christoffel(at3, v3, add3(cols[0], k2[0], 0.5)),
+      christoffel(at3, v3, add3(cols[1], k2[1], 0.5)),
+      christoffel(at3, v3, add3(cols[2], k2[2], 0.5)),
+    ];
+
+    // Stage 4
+    const at4 = add3(at, v3, 1);
+    const v4 = add3(v1, a3, 1);
+    const a4 = christoffel(at4, v4, v4);
+    const k4: [hyperpoint, hyperpoint, hyperpoint] = [
+      christoffel(at4, v4, add3(cols[0], k3[0], 1)),
+      christoffel(at4, v4, add3(cols[1], k3[1], 1)),
+      christoffel(at4, v4, add3(cols[2], k3[2], 1)),
+    ];
+
+    for (let i = 0; i < 3; i++) {
+      at[i] += (v1[i] + 2 * v2[i] + 2 * v3[i] + v4[i]) / 6;
+      vel[i] += (a1[i] + 2 * a2[i] + 2 * a3[i] + a4[i]) / 6;
+      for (let c = 0; c < 3; c++) {
+        cols[c][i] += (k1[c][i] + 2 * k2[c][i] + 2 * k3[c][i] + k4[c][i]) / 6;
+      }
+    }
+  }
+
+  return [
+    [cols[0][0], cols[1][0], cols[2][0], at[0]],
+    [cols[0][1], cols[1][1], cols[2][1], at[1]],
+    [cols[0][2], cols[1][2], cols[2][2], at[2]],
+    [0, 0, 0, 1],
+  ];
+}
+
+/**
  * shift_view: shifts the view matrix along the view-space z-axis by dz.
  *
  * Upstream shift_view(ztangent(d)) routes to smGeodesic:
  *   V = iview_inverse(nisot::parallel_transport(view_inverse(V), -H))
- * i.e. the camera moves forward, so the world shifts the other way:
- * V * zpush(-d) (zpush(d) has T[2][3] = d).
+ * which is not a plain translation in Nil.
  */
 function shift_view(V: transmatrix, dz: number): transmatrix {
-  const T = copy_matrix(V);
-  T[0][3] -= dz * T[0][2];
-  T[1][3] -= dz * T[1][2];
-  T[2][3] -= dz * T[2][2];
-  T[3][3] -= dz * T[3][2];
-  return T;
+  if (dz === 0) return copy_matrix(V);
+  const invV = Inverse(V);
+  const transported = parallelTransport(invV, [0, 0, -dz, 0]);
+  return Inverse(transported);
 }
 
 /**
- * mapchar — port of level::mapchar (level.cpp:519-527) + get_xy_f
+ * mapchar Ã¢â‚¬â€ port of level::mapchar (level.cpp:519-527) + get_xy_f
  * (level.cpp:510-518) used by the centerview wall-collision check.
  * Returns the ASCII map tile character at hyperpoint h ('r' = castle wall).
  */
@@ -156,7 +238,7 @@ function mapchar(level: LevelData, h: hyperpoint): string {
   return level.mapTiles[y][x];
 }
 
-/** C++ point3(0.001,0,0) etc. — the 5 probe offsets for wall collision */
+/** C++ point3(0.001,0,0) etc. Ã¢â‚¬â€ the 5 probe offsets for wall collision */
 const WALL_PROBES: hyperpoint[] = [
   [0, 0, 0, 1],
   [0.001, 0, 0, 1],
@@ -164,6 +246,91 @@ const WALL_PROBES: hyperpoint[] = [
   [0, -0.001, 0, 1],
   [0, 0.001, 0, 1],
 ];
+
+export interface CenterviewResult {
+  view: transmatrix;
+  gfxSlope: number;
+  minGfxSlope: number;
+  lastDraw: number;
+}
+
+/**
+ * Pure port of timestamp::centerview (timestamp.cpp:309-348).
+ *
+ * Returns the exact upstream HyperRogue View matrix plus the updated slope
+ * scalars, so the parity suite can compare against the C++ fixture directly.
+ */
+export function computeCenterview(
+  playerState: PlayerState,
+  level: LevelData | undefined,
+  prevMinGfxSlope: number,
+  prevGfxSlope: number,
+  prevLastDraw: number,
+  whdist = WHDIST,
+): CenterviewResult {
+  const scale = level?.scale ?? 1;
+  const surfaceFn = level?.surface ?? (() => 0);
+
+  const w: hyperpoint = [...playerState.position] as hyperpoint;
+  w[2] += 0.2 * scale;
+
+  const eps = 1e-3;
+  const cosH = Math.cos(playerState.headingAngle);
+  const sinH = Math.sin(playerState.headingAngle);
+
+  const localFwd = sym_to_used(point31(eps * cosH, eps * sinH, 0));
+  const front = mat_mul(rgpushxto0(w), localFwd);
+
+  const up: hyperpoint = [...w] as hyperpoint;
+  up[2] += eps;
+
+  // Compute base View matrix
+  const T = set_view(w, front, up);
+
+  let minGfxSlope = prevMinGfxSlope;
+  if (prevLastDraw <= playerState.sstime) {
+    minGfxSlope = prevGfxSlope;
+  }
+
+  let gfxSlope = minGfxSlope;
+
+  if (playerState.onSurface && level) {
+    gfxSlope = binsearch(
+      -90 * degree,
+      Math.min(playerState.slope, minGfxSlope),
+      (s: number) => {
+        let testView = mat_mul_mm(cspin(1, 2, s), T);
+        for (let i = 0; i < 8; i++) {
+          testView = shift_view(testView, (whdist * scale) / 8);
+          const invView = Inverse(testView);
+          const p = mat_mul(invView, [0, 0, 0, 1]);
+          const room = p[2] - surfaceFn(p);
+          if (room < 0.1 * scale) return true;
+          // C++ centerview wall check (timestamp.cpp): 5 probe points, hit on 'r'
+          for (const h of WALL_PROBES) {
+            if (mapchar(level, [p[0] + h[0], p[1] + h[1], p[2] + h[2], p[3]]) === 'r') {
+              return true;
+            }
+          }
+        }
+        return false;
+      },
+      10,
+    );
+  }
+
+  if (playerState.timer < playerState.sstime + 1) {
+    const tRatio = playerState.timer - playerState.sstime;
+    const smoothT = tRatio * tRatio * (3 - 2 * tRatio);
+    gfxSlope = lerp(playerState.chgSlope, gfxSlope, smoothT);
+  }
+
+  // Final View matrix: T -> rotate_view(cspin(1, 2, gfxSlope)) -> shift_view(whdist * scale)
+  let view = mat_mul_mm(cspin(1, 2, gfxSlope), T);
+  view = shift_view(view, whdist * scale);
+
+  return { view, gfxSlope, minGfxSlope, lastDraw: playerState.timer };
+}
 
 export class CameraController {
   private camera: THREE.PerspectiveCamera;
@@ -206,8 +373,9 @@ export class CameraController {
     return this.isOrbitMode;
   }
 
+
   /**
-   * centerview — exact port of timestamp::centerview (timestamp.cpp lines 296-348).
+   * centerview Ã¢â‚¬â€ exact port of timestamp::centerview (timestamp.cpp lines 296-348).
    */
   update(playerState: PlayerState, dt: number, level?: LevelData): void {
     if (this.isOrbitMode && this.orbitControls) {
@@ -219,76 +387,24 @@ export class CameraController {
       return;
     }
     this.camera.matrixAutoUpdate = false;
-    const scale = level?.scale ?? 1;
-    const surfaceFn = level?.surface ?? (() => 0);
 
-    const w: hyperpoint = [...playerState.position] as hyperpoint;
-    w[2] += 0.2 * scale;
-
-    const eps = 1e-3;
-    const cosH = Math.cos(playerState.headingAngle);
-    const sinH = Math.sin(playerState.headingAngle);
-
-    const localFwd = sym_to_used(point31(eps * cosH, eps * sinH, 0));
-    const front = mat_mul(rgpushxto0(w), localFwd);
-
-    const up: hyperpoint = [...w] as hyperpoint;
-    up[2] += eps;
-
-    // Compute base View matrix
-    const T = set_view(w, front, up);
-    let currentView = copy_matrix(T);
-
-    if (this.lastDraw <= playerState.sstime) {
-      this.minGfxSlope = playerState.gfxSlope;
-    }
-
-    this.gfxSlope = this.minGfxSlope;
-
-    if (playerState.onSurface && level) {
-      this.gfxSlope = binsearch(
-        -90 * degree,
-        Math.min(playerState.slope, this.minGfxSlope),
-        (s: number) => {
-          let testView = mat_mul_mm(cspin(1, 2, s), T);
-          for (let i = 0; i < 8; i++) {
-            testView = shift_view(testView, (WHDIST * scale) / 8);
-            const invView = Inverse(testView);
-            const p = mat_mul(invView, [0, 0, 0, 1]);
-            const room = p[2] - surfaceFn(p);
-            if (room < 0.1 * scale) return true;
-            // C++ centerview wall check (timestamp.cpp): 5 probe points, hit on 'r'
-            for (const h of WALL_PROBES) {
-              if (mapchar(level, [p[0] + h[0], p[1] + h[1], p[2] + h[2], p[3]]) === 'r') {
-                return true;
-              }
-            }
-          }
-          return false;
-        },
-        10,
-      );
-    }
-
-    if (playerState.timer < playerState.sstime + 1) {
-      const tRatio = playerState.timer - playerState.sstime;
-      const smoothT = tRatio * tRatio * (3 - 2 * tRatio);
-      this.gfxSlope = lerp(playerState.chgSlope, this.gfxSlope, smoothT);
-    }
-
-    this.lastDraw = playerState.timer;
-
-    // Final View matrix: T -> rotate_view(cspin(1, 2, gfxSlope)) -> shift_view(whdist * scale)
-    currentView = mat_mul_mm(cspin(1, 2, this.gfxSlope), T);
-    currentView = shift_view(currentView, WHDIST * scale);
-
-    this.viewMatrix = currentView;
-    this.applyViewMatrix(currentView);
+    const res = computeCenterview(
+      playerState,
+      level,
+      this.minGfxSlope,
+      this.gfxSlope,
+      this.lastDraw,
+    );
+    this.minGfxSlope = res.minGfxSlope;
+    this.gfxSlope = res.gfxSlope;
+    this.lastDraw = res.lastDraw;
+    this.viewMatrix = res.view;
+    this.applyViewMatrix(res.view);
   }
 
   /**
    * First-person walker camera: follow the FPS head position and mouse look.
-   * Mirror of update(), minus unicycle slope/rolling — the eye simply rides
+   * Mirror of update(), minus unicycle slope/rolling Ã¢â‚¬â€ the eye simply rides
    * the walker's exact position (surface height + eye height), pitched by
    * the current look direction. cspin(1,2,0): no unicycle gfxSlope roll.
    */

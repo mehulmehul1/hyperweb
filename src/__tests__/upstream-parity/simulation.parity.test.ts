@@ -14,12 +14,11 @@ import { TOL, expectClose, expectHpClose, expectMatClose, parseFixture } from '.
 import { allLevels } from '../../data/levels';
 import { Player } from '../../game/Player';
 import { LevelInstance } from '../../game/LevelInstance';
-import { CameraController } from '../../renderer/CameraController';
-import * as THREE from 'three/webgpu';
+import { computeCenterview } from '../../renderer/CameraController';
 import type { PlayerState } from '../../game/types';
 import type { hyperpoint } from '../../math/hyperpoint';
 
-// ─── Fixture shape ─────────────────────────────────────────────────────────
+// â”€â”€â”€ Fixture shape â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 type Hp = [number, number, number, number];
 
@@ -82,7 +81,7 @@ interface SimFixture {
 
 const fx = parseFixture<SimFixture>(simRaw, 'simulation.json');
 
-// ─── Player construction from an upstream timestamp ────────────────────────
+// â”€â”€â”€ Player construction from an upstream timestamp â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function makePlayer(u: StateOut, inst: LevelInstance): Player {
   const p = new Player();
@@ -188,7 +187,7 @@ function toPlayerState(u: StateOut): PlayerState {
   };
 }
 
-// ─── Tests ─────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Tests â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const scenarios: [string, Trace | undefined][] = [
   ['rotplane_roll', fx.rotplane_roll],
@@ -247,12 +246,17 @@ describe('upstream parity: simulation', () => {
       it(`case ${k} (${c.level}, ${c.state.on_surface || 'airborne'}): View and gfx_slope match upstream`, () => {
         const data = allLevels.find((l) => l.name === c.level);
         expect(data, `port has no level named ${c.level}`).toBeDefined();
-        const cam = new THREE.PerspectiveCamera();
-        const cc = new CameraController(cam);
-        cc.update(toPlayerState(c.state), 0, data);
-        expect(cc.viewMatrix, 'CameraController did not produce a view').not.toBeNull();
-        expectMatClose(cc.viewMatrix!, c.View, TOL.iterative, 'View');
-        expectClose(cc.getGfxSlope(), c.gfx_slope, TOL.iterative, 'gfx_slope');
+        // The oracle resets min_gfx_slope to +90 deg before each case and keeps
+        // the timestamp's own gfx_slope / last_draw.
+        const res = computeCenterview(
+          toPlayerState(c.state),
+          data,
+          Math.PI / 2,
+          c.state.gfx_slope,
+          c.state.last_draw,
+        );
+        expectMatClose(res.view, c.View, TOL.iterative, 'View');
+        expectClose(res.gfxSlope, c.gfx_slope, TOL.iterative, 'gfx_slope');
       });
     }
   });
