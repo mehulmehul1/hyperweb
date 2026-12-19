@@ -191,7 +191,7 @@ group('parseSave legacy (no *RLE)', () => {
       '',
     ].join('\n');
     const d = parseSave(text);
-    expect(d.levels[0].manualReplays[0].headings).toEqual([[1, 324000], [1, 324000], [1, 0]]);
+    expect(d.levels[0].manualReplays[0].headings).toEqual([[2, 324000], [1, 0]]);
   });
 });
 

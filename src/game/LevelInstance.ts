@@ -23,32 +23,18 @@ import {
   point31,
   cyclefix,
   mat_mul,
+  cspin,
+  gradient,
 } from '../math/operations';
 import { sym_to_used } from '../math/nil-geometry';
 
-// ─── Gradient helper (matches C++ gradient() function) ────────────
-// gradient(color_t color, int alpha, int b, int i, int maxv)
-// Defined as:
-//   int v = i * maxv + (maxv/2) → clamp → interpolate alpha towards center
-
-function gradientColor(color: number, alpha: number, _b: number, i: number, maxv: number): number {
-  const v = i * maxv + (maxv / 2);
-  const f = Math.min(1, Math.max(0, v / 255));
-  const r = (color >> 16) & 0xFF;
-  const g = (color >> 8) & 0xFF;
-  const b = color & 0xFF;
-  const a = Math.floor((alpha & 0xFF) * (1 - Math.abs(f - 0.5) * 2));
-  return (a << 24) | (r << 16) | (g << 8) | b;
-}
-
-// ─── Triangle gradient colors (0xAARRGGBB format) ─────────────────
-// Matches C++: gradient(0xFFD500FF, 0xFF, 0, i, 8), with colors[6] = colors[0].
+// ─── Triangle gradient colors (0xRRGGBBAA, HyperRogue color_t) ──────────
+// Matches C++ level.cpp:400: gradient(0xFFD500FF, 0xFF, 0, i, 8), colors[6] = colors[0].
 
 const TRIANGLE_COLORS: [number, number, number, number, number, number, number] = (() => {
   const c: [number, number, number, number, number, number, number] = [0, 0, 0, 0, 0, 0, 0];
-  const base = 0xFFD500FF; // 0xAARRGGBB — note this is 0xFFD500FF not 0x00D500FF
   for (let i = 0; i < 7; i++) {
-    c[i] = gradientColor(base, 0xFF, 0, i, 8);
+    c[i] = gradient(0xFFD500FF, 0xFF, 0, i, 8);
   }
   c[6] = c[0]; // wrap last = first, matching C++
   return c;
@@ -95,6 +81,12 @@ function applyPlayerState(dst: Player, src: {
   dst.failed = src.failed;
   dst.t = src.t;
   dst.onSurface = src.onSurface;
+}
+
+// ─── Helper: 4D subtraction ───────────────────────────────────────
+
+function hSub(a: hyperpoint, b: hyperpoint): hyperpoint {
+  return [a[0] - b[0], a[1] - b[1], a[2] - b[2], a[3] - b[3]];
 }
 
 // ─── Interfaces ───────────────────────────────────────────────────
@@ -320,23 +312,20 @@ export class LevelInstance {
     }
 
     // ─── Order triangles by angle from start ─────────────────────
-    // Upstream: atan2(spin(120._deg)*(tri.where - start.where))
+    // Upstream level.cpp:445-450:
+    //   sort(..., [this](a, b) {
+    //     return atan2(spin(120._deg) * (a.where - start.where)) <
+    //            atan2(spin(120._deg) * (b.where - start.where)); });
+    // spin(120 deg) is cspin(0, 1, 120 deg): [[cos, +sin], [-sin, cos]].
     if (this.data.flags & nrlOrder) {
-      const spin120 = Math.cos(120 * Math.PI / 180); // -1/2
-      const isin120 = Math.sin(120 * Math.PI / 180); // √3/2
-      this.triangles.sort((a, b) => {
-        // spin(120°) * (where - start.where) in 2D
-        const da0 = a.where[0] - this.start.position[0];
-        const da1 = a.where[1] - this.start.position[1];
-        const db0 = b.where[0] - this.start.position[0];
-        const db1 = b.where[1] - this.start.position[1];
-        // apply 2D rotation matrix: [cos, -sin; sin, cos]
-        const sa0 = spin120 * da0 - isin120 * da1;
-        const sa1 = isin120 * da0 + spin120 * da1;
-        const sb0 = spin120 * db0 - isin120 * db1;
-        const sb1 = isin120 * db0 + spin120 * db1;
-        return Math.atan2(sa1, sa0) - Math.atan2(sb1, sb0);
-      });
+      const rot120 = cspin(0, 1, 120 * degree);
+      const angleOf = (h: hyperpoint): number => {
+        const d = mat_mul(rot120, h);
+        return Math.atan2(d[1], d[0]);
+      };
+      this.triangles.sort((a, b) =>
+        angleOf(hSub(a.where, this.start.position)) - angleOf(hSub(b.where, this.start.position)),
+      );
     }
 
     // ─── Init plan (placeholder) — upstream copies current = start ──

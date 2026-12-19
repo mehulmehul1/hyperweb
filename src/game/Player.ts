@@ -24,6 +24,8 @@ import {
   ilerp,
   gmod,
   cyclefix,
+  cspin,
+  degree,
   TAU,
   M_PI,
 } from '../math/operations';
@@ -709,17 +711,14 @@ export class Player {
     }
 
     // nrlOrder: sort by atan2(spin(120._deg)*(where - start.where)) (level.cpp:445-447)
+    // spin(120 deg) is cspin(0, 1, 120 deg) = [[cos, +sin], [-sin, cos]].
     if (level.flags & nrlOrder) {
       const start = this.mappt(level, level.startX + 0.5, level.startY + 0.5, 1);
-      const spin120 = Math.cos((120 * Math.PI) / 180); // -1/2
-      const isin120 = Math.sin((120 * Math.PI) / 180); // √3/2
+      const rot120 = cspin(0, 1, 120 * degree);
       const key = (t: { x: number; y: number }): number => {
         const w = this.mappt(level, t.x + 0.5, t.y + 0.5, 1);
-        const da0 = w[0] - start[0];
-        const da1 = w[1] - start[1];
-        const sa0 = spin120 * da0 - isin120 * da1;
-        const sa1 = isin120 * da0 + spin120 * da1;
-        return Math.atan2(sa1, sa0);
+        const d = mat_mul(rot120, hSub(w, start));
+        return Math.atan2(d[1], d[0]);
       };
       tris.sort((a, b) => key(a) - key(b));
     }

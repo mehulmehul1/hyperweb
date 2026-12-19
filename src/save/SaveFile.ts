@@ -29,7 +29,7 @@ import type { hyperpoint } from '../math/hyperpoint';
 import { C0 } from '../math/operations';
 import { allLevels, nrlUserCreated } from '../data/levels';
 import type { LevelData } from '../data/levels';
-import { makeColorScheme } from './replay';
+import { applyRle, makeColorScheme } from './replay';
 import type { ColorScheme, ManualReplay, PlanReplay } from './replay';
 
 /** Per-level persisted data: records + attached replays. */
@@ -177,10 +177,11 @@ export function parseSave(text: string, levels: LevelData[] = allLevels): SaveFi
         headings.push([parseInt(repStr, 10), parseInt(hStr, 10)]);
       }
     } else {
-      // Legacy: one heading int per line, stored as {1, h} pairs.
-      for (let k = 0; k < size; k++) {
-        headings.push([1, parseInt(nextLine(), 10)]);
-      }
+      // Legacy: one heading int per line, then upstream RLE-compresses it
+      // (save.cpp:120-125: apply_rle(h)).
+      const h: number[] = [];
+      for (let k = 0; k < size; k++) h.push(parseInt(nextLine(), 10));
+      headings.push(...applyRle(h));
     }
     return headings;
   };

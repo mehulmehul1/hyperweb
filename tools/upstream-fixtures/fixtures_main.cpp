@@ -921,13 +921,17 @@ static fx::Value* section_planning() {
   {
     l->manual_replays.clear();
     l->plan_replays.clear();
+    // no *RLE marker: the manual replay lists bare heading ints, which load()
+    // compresses with apply_rle (save.cpp:120-125). The colors line belongs to
+    // the *MANUAL block, not to the *COLORS marker.
     string legacy =
       "NilRider version 2.0\n"
       "*COLORS\n"
-      "00010203 04050607 08090a0b 0c0d0e0f\n"
+      "\n"
       "*MANUAL\n"
       "Trying to be horizontal\n"
       "legacy-replay\n"
+      "00010203 04050607 08090a0b 0c0d0e0f\n"
       "5\n"
       "100\n100\n200\n200\n200\n";
     write_file("nilrider.save", legacy);

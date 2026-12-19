@@ -72,8 +72,12 @@ const fx = parseFixture<SimFixture>(simRaw, 'simulation.json');
 
 // ─── Player construction from an upstream timestamp ────────────────────────
 
-function makePlayer(u: StateOut): Player {
+function makePlayer(u: StateOut, inst: LevelInstance): Player {
   const p = new Player();
+  // The game layer loads the level first: that sets the root LevelData used by
+  // tick()'s surface lookup and by the sublevel triangle merge.
+  p.loadLevel(inst.data);
+  p.runtimeSubLevels = inst.sublevels.map((s) => s.data);
   p.position = [...u.where] as hyperpoint;
   p.headingAngle = u.heading_angle;
   p.vel = u.vel;
@@ -131,9 +135,7 @@ function replay(tr: Trace): { ts: Player; snaps: Map<number, PlayerState> } {
   // (C++ `level::sublevels`), so do the same here.
   const inst = new LevelInstance(data);
   inst.init();
-  const p = makePlayer(tr.initial);
-  p.onSurfaceData = p.onSurface ? inst.data : null;
-  p.runtimeSubLevels = inst.sublevels.map((s) => s.data);
+  const p = makePlayer(tr.initial, inst);
 
   const snapTicks = new Set(tr.snapshots.map((s) => s.tick));
   const snaps = new Map<number, PlayerState>();

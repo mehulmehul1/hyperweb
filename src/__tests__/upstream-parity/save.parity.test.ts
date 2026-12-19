@@ -122,7 +122,7 @@ describe('upstream parity: save / replay', () => {
     const legacy =
       'NilRider version 2.0\n' +
       '*COLORS\n' +
-      '00010203 04050607 08090a0b 0c0d0e0f\n' +
+      '\n' +
       '*MANUAL\n' +
       'Trying to be horizontal\n' +
       'legacy-replay\n' +
