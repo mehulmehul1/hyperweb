@@ -1,0 +1,74 @@
+928|   );
+929| 
+930| level multifloor(
+931|   "Multi-floor", 'm', 0, 1600,
+932|   "There are triangles on the floors below. I mean, DIRECTLY below.\n\nHopefully, you can abuse how straight lines work in this geometry to reach them!"
+933|   ,
+934| 
+935|   -1.5*dft_block, 1.5*dft_block, 1.5*dft_block, -1.5*dft_block,
+936|   {
+937|   "ggg",
+938|   "ggg",
+939|   "ggg"},
+940|   0, 1, {},
+941|   rot_plane,
+942|   {
+943|     goal{0x40FF40, "Collect all the triangles in below 300 seconds, reversing time at most 3 times", basic_check(300, 3), "MULTIFLOOR", "", award_stars(100, 100, 300)},
+944|     goal{0xFFD500, "Collect all the triangles in below 150 seconds, reversing time at most once", basic_check(150, 1), "MULTIFLOOR2", "", award_stars(100, 100, 150)}
+945|     }
+946|   );
+947| 
+948| level skijump (
+949|   "Ski Jumping", 'r', nrlJumping, 1700,
+950|   "Try to jump far away!",
+951|   -0.5*dft_block, 2.5*dft_block, 15.5*dft_block, -2.5*dft_block,
+952|   {
+953|   "!!!!!!!!!~~~~~~~",
+954|   "!!!!!!!!!~~~~~~~",
+955|   "-----!!!!~~~~~*~",
+956|   "!!!!!!!!!~~~~~~~",
+957|   "!!!!!!!!!~~~~~~~",
+958|   },
+959|   0, 2, {},
+960|   [] (hyperpoint h) {
+961|     if(h[0] > 4.6) return h[0] * h[1] / 2;
+962|     return h[0] * h[1] / 2 + 4 * (4.5 - h[0]) + 1 / (5 - h[0]);
+963|     },
+964|   {
+965|     goal{0x40c040, "Jump as far as you can", ski_check, "", "Ski Jumping", award_stars_distance}
+966|     }
+967|   );
+968| 
+969| ld f_bumpy(hyperpoint h) {
+970|   ld a = h[0] * 2 + h[1];
+971|   ld b = h[1] * 2 - h[0];
+972|   return rot_plane(h) + h[0] * h[1] / 2 + sin(a*1.5) * sin(b*1.5) / 3;
+973|   }
+974| 
+975| level bumpy(
+976|   "Bumpy Ride", 'b', 0, 1800,
+977|   "The main street is horizontal, as well as the lines orthogonal to it.",
+978|   0*dft_block, 2.5*dft_block, 64*dft_block, -2.5*dft_block,
+979|   {
+980|   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o",
+981|   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o",
+982|   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*",
+983|   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o",
+984|   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o",
+985|   },
+986|   0, 4, {},
+987|   f_bumpy,
+988|   {
+989|     goal{0xFFFFC0, "Collect the triangle in below 1:25, reversing time at most 3 times", basic_check(85, 3), "BUMPY", "Bumpy Ride", award_stars(100, 60, 85)},
+990|     }
+991|   );
+992| 
+993| 
+994| 
+995| vector<level*> all_levels = {
+996|   &rotplane, &longtrack, &geodesical, &geodesical4, &heisenberg0, &rotwell, &labyrinth, &obstacle, &spirallev, &hilbertlev, &cycloid_slalom,
+997|   &multifloor, &skijump, &bumpy
+998|   };
+999|   
+1000| }
+1001| 

@@ -38,13 +38,22 @@ import {
   degree,
   point31,
   point30,
+  point3,
+  ilerp,
+  cyclefix,
 } from '../math/operations';
 import { inverse_exp, sym_to_used } from '../math/nil-geometry';
 import type { LevelData } from '../data/levels';
+import { nrlPolar } from '../data/levels';
 
 /** Camera distance parameter — matches C++ whdist = 0.5 */
 const WHDIST = 0.5;
-
+/**
+ * Eye height above the surface while first-person walker mode is active.
+ * World is toy-scale (unicycle wheel 0.05, default camera rides at +0.2):
+ * 0.35 reads as a standing person just above the default seated view.
+ */
+const EYE_HEIGHT = 0.35;
 function normalize3(h: hyperpoint): hyperpoint {
   const len = hypot_d(3, h);
   if (len === 0) return [1, 0, 0, h[3]];
@@ -110,9 +119,44 @@ function shift_view(V: transmatrix, dz: number): transmatrix {
   return T;
 }
 
+/**
+ * mapchar — port of level::mapchar (level.cpp:519-527) + get_xy_f
+ * (level.cpp:510-518) used by the centerview wall-collision check.
+ * Returns the ASCII map tile character at hyperpoint h ('r' = castle wall).
+ */
+function mapchar(level: LevelData, h: hyperpoint): string {
+  if (!level.mapTiles || level.mapTiles.length === 0) return '!';
+
+  let h0 = h[0];
+  let h1 = h[1];
+  if (level.flags & nrlPolar) {
+    h0 = Math.atan2(h[0], h[1]);
+    h1 = Math.hypot(h[0], h[1]);
+    const bar = (level.minx + level.maxx) / 2;
+    h0 = cyclefix(h0, bar);
+  }
+
+  const tY = level.mapTiles.length;
+  const tX = level.mapTiles[0].length;
+  const x = Math.floor(ilerp(level.minx, level.maxx, h0) * tX);
+  const y = Math.floor(ilerp(level.miny, level.maxy, h1) * tY);
+  if (x < 0 || y < 0 || x >= tX || y >= tY) return '!';
+  return level.mapTiles[y][x];
+}
+
+/** C++ point3(0.001,0,0) etc. — the 5 probe offsets for wall collision */
+const WALL_PROBES: hyperpoint[] = [
+  [0, 0, 0, 1],
+  [0.001, 0, 0, 1],
+  [-0.001, 0, 0, 1],
+  [0, -0.001, 0, 1],
+  [0, 0.001, 0, 1],
+];
+
 export class CameraController {
   private camera: THREE.PerspectiveCamera;
-  private minGfxSlope = 0;
+  // C++ nilrider.h:278 inline ld min_gfx_slope = +90._deg;
+  private minGfxSlope = Math.PI / 2;
   private gfxSlope = 0;
   private lastDraw = 0;
   private orbitControls?: OrbitControls;
@@ -199,6 +243,12 @@ export class CameraController {
             const p = mat_mul(invView, [0, 0, 0, 1]);
             const room = p[2] - surfaceFn(p);
             if (room < 0.1 * scale) return true;
+            // C++ centerview wall check (timestamp.cpp): 5 probe points, hit on 'r'
+            for (const h of WALL_PROBES) {
+              if (mapchar(level, [p[0] + h[0], p[1] + h[1], p[2] + h[2], p[3]]) === 'r') {
+                return true;
+              }
+            }
           }
           return false;
         },
@@ -216,6 +266,55 @@ export class CameraController {
 
     // Final View matrix: T -> rotate_view(cspin(1, 2, gfxSlope)) -> shift_view(whdist * scale)
     currentView = mat_mul_mm(cspin(1, 2, this.gfxSlope), T);
+    currentView = shift_view(currentView, WHDIST * scale);
+
+    this.applyViewMatrix(currentView);
+  }
+
+  /**
+   * First-person walker camera: follow the FPS head position and mouse look.
+   * Mirror of update(), minus unicycle slope/rolling — the eye simply rides
+   * the walker's exact position (surface height + eye height), pitched by
+   * the current look direction. cspin(1,2,0): no unicycle gfxSlope roll.
+   */
+  updateFps(
+    playerState: PlayerState,
+    yaw: number,
+    pitch: number,
+    bob: number,
+    level?: LevelData,
+  ): void {
+    if (this.isOrbitMode && this.orbitControls) {
+      this.camera.matrixAutoUpdate = true;
+      this.camera.updateMatrix();
+      const p = playerState.position;
+      this.orbitControls.target.set(p[0], p[1], p[2]);
+      this.orbitControls.update();
+      return;
+    }
+    this.camera.matrixAutoUpdate = false;
+    const scale = level?.scale ?? 1;
+
+    const w: hyperpoint = [...playerState.position] as hyperpoint;
+    w[2] += EYE_HEIGHT * scale + bob;
+
+    const eps = 1e-3;
+    const cosH = Math.cos(yaw);
+    const sinH = Math.sin(yaw);
+    const cosP = Math.cos(pitch);
+    const sinP = Math.sin(pitch);
+
+    const localFwd = sym_to_used(point31(eps * cosP * cosH, eps * cosP * sinH, eps * sinP));
+    const front = mat_mul(rgpushxto0(w), localFwd);
+
+    const up: hyperpoint = [...w] as hyperpoint;
+    up[2] += eps;
+
+    // Compute base View matrix
+    const T = set_view(w, front, up);
+
+    // Final View matrix: T -> rotate_view(cspin(1, 2, 0)) -> shift_view(whdist * scale)
+    let currentView = mat_mul_mm(cspin(1, 2, 0), T);
     currentView = shift_view(currentView, WHDIST * scale);
 
     this.applyViewMatrix(currentView);

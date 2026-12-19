@@ -24,6 +24,7 @@ export class InputManager {
     restart: false,
     menu: false,
     select: false,
+    jump: false,
     anyKey: false,
   };
 
@@ -76,6 +77,7 @@ export class InputManager {
     this.state.restart = this.keys.has('r') || this.keys.has('R');
     this.state.menu = this.keys.has('Escape');
     this.state.select = this.keys.has('Enter');
+    this.state.jump = this.keys.has(' ');
 
     // anyKey is true for one frame
     this.state.anyKey = this.anyKey && !this.prevAnyKey;

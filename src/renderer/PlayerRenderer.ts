@@ -36,6 +36,11 @@ export class PlayerRenderer {
     this.scene = scene;
   }
 
+  /** Hide/show the unicycle mesh (hidden while first-person mode is active). */
+  setVisible(visible: boolean): void {
+    if (this.group) this.group.visible = visible;
+  }
+
   create(wheel1Color = 0xFFFF40FF, wheel2Color = 0xFF4040FF, seatColor = 0x303030FF, seatpostColor = 0x303030FF): void {
     const group = new THREE.Group();
     const pitchGroup = new THREE.Group();

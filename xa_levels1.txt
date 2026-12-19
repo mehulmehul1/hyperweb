@@ -1,0 +1,200 @@
+1|// Nil Rider levels
+2|// Copyright (C) 2022-2025 Zeno Rogue, see '../../hyper.cpp' for details
+3|
+4|namespace nilrider {
+5|
+6|bool all(checkerparam c) { return c.t->collected_triangles == Flag(isize(c.l->triangles))-1; }
+7|
+8|goalchecker basic_check(ld time_limit, ld rev_limit) {
+9|  return [=] (checkerparam c) {
+10|    if(c.t->timer > time_limit || c.rev > rev_limit) return grFailed;
+11|    if(all(c)) return grSuccess;
+12|    return grNone;
+13|    };
+14|  }
+15|
+16|eGoalResult ski_check(checkerparam c) {
+17|  if(c.t->on_surface && c.t->where[0] >= 8) return grSuccess;
+18|  return grNone;
+19|  }
+20|
+21|goalchecker get_any(ld time_limit, ld rev_limit) {
+22|  return [=] (checkerparam c) {
+23|    if(c.t->timer > time_limit || c.rev > rev_limit) return grFailed;
+24|    if(c.t->collected_triangles) return grSuccess;
+25|    return grNone;
+26|    };
+27|  }
+28|
+29|goalchecker get_ordered(ld time_limit, ld rev_limit) {
+30|  return [=] (checkerparam c) {
+31|    if(c.t->timer > time_limit || c.rev > rev_limit) return grFailed;
+32|    if(c.t->collected_triangles & (c.t->collected_triangles+1)) return grFailed;
+33|    if(all(c)) return grSuccess;
+34|    return grNone;
+35|    };
+36|  }
+37|
+38|goalchecker yplus_check(ld time_limit, ld rev_limit) {
+39|  return [=] (checkerparam c) {
+40|    if(c.t->timer > time_limit || c.rev > rev_limit) return grFailed;
+41|    if(c.t->where[1] < 0) return grFailed;
+42|    if(all(c)) return grSuccess;
+43|    return grNone;
+44|    };
+45|  }
+46|
+47|goalchecker fullstop_check(ld time_limit, ld rev_limit) {
+48|  return [=] (checkerparam c) {
+49|    if(c.t->timer > time_limit || c.rev > rev_limit) return grFailed;
+50|    if(all(c) && c.t->vel == 0) return grSuccess;
+51|    return grNone;
+52|    };
+53|  }
+54|
+55|ld f_heisenberg0(hyperpoint h) { return nilv::convert_bonus(h, nilv::nmHeis, nilv::model_used); }
+56|
+57|ld rot_plane(hyperpoint h) { return nilv::convert_bonus(h, nilv::nmSym, nilv::model_used); }
+58|
+59|ld f_rot_well(hyperpoint h) {
+60|  return rot_plane(h) + h[0] * h[0] + h[1] * h[1];
+61|  }
+62|
+63|ld long_x(hyperpoint h) {
+64|  return rot_plane(h) + h[0] * h[1] / 2;
+65|  }
+66|
+67|ld cycloid(ld x) {
+68|  // for x from 0 to TAU, returns y from 0 to 2
+69|  ld alpha = binsearch(0, TAU, [x] (ld a) {
+70|    ld ax = a - sin(a);
+71|    return ax >= x;
+72|    }, 20);
+73|  return 1 - cos(alpha);
+74|  }
+75|
+76|ld cycloid_wave(ld x) {
+77|  /* static bool test = true;
+78|  if(test) {
+79|    for(ld a=0; a<TAU; a += 0.01) printf("%5.3f : %5.3f\n", a, cycloid(a));
+80|    exit(1);
+81|    } */
+82|  int i = floor(x);
+83|  ld xf = x - i;
+84|  return cycloid(xf * TAU) * ((i&1) ? -1 : 1) / TAU;
+85|  }
+86|
+87|ld brachistochrone(hyperpoint h) {
+88|  return long_x(h) - cycloid_wave(h[0] / 63) * 63 + h[1] * h[1] / 5;
+89|  }
+90|
+91|ld geodesics_0(hyperpoint h) {
+92|  ld r = hypot_d(2, h);
+93|  ld phi = atan2(h[1], h[0]);
+94|  
+95|  ld z = (phi / TAU) * (M_PI * r * r + TAU);
+96|  return z + rot_plane(h);
+97|  }
+98|
+99|ld geodesics_at_4(hyperpoint h) {
+100|  ld r = 4;
+101|  ld phi = atan2(h[1], h[0]);
+102|  
+103|  ld z = (phi / TAU) * (M_PI * r * r + TAU);
+104|  return z + rot_plane(h);
+105|  }
+106|
+107|map<char, color_t> bcols = {
+108|  {' ', 0xFF101010},
+109|  {'W', 0xFFFFFFFF},
+110|  {'g', 0xFF008000},
+111|  {'h', 0xFF20A020},
+112|  {'r', 0xFFFF4040},
+113|  {'u', 0xFF4040FF},
+114|  {'b', 0xFF804000},
+115|  {'l', 0xFF0000C0},
+116|  {'f', 0xFF603000},
+117|  {'F', 0xFF804000},
+118|  {'2', 0xFF404040},
+119|  {'4', 0xFF808080},
+120|  {'6', 0xFFC0C0C0},
+121|  {'!', 0xFF000000},
+122|  {'Y', 0xFFFFFF80},
+123|  {'y', 0xFFC0C040},
+124|  };
+125|
+126|const int pixel_per_block = 16;
+127|
+128|map<char, array<string, pixel_per_block> > submaps = {
+129|  {'o', {
+130|    "WWWWWWWWWWWWWWWW",
+131|    "W22222222222222W",
+132|    "W22222666622222W",
+133|    "W22266222266222W",
+134|    "W22622222222622W",
+135|    "W22622222222622W",
+136|    "W26222222222262W",
+137|    "W262222WW222262W",
+138|    "W262222WW222262W",
+139|    "W26222222222262W",
+140|    "W22622222222622W",
+141|    "W22622222222622W",
+142|    "W22266222266222W",
+143|    "W22222666622222W",
+144|    "W22222222222222W",
+145|    "WWWWWWWWWWWWWWWW"
+146|    }},
+147|  {'x', {
+148|    "WWWWWWWWWWWWWWWW",
+149|    "W22222222222222W",
+150|    "W22222222222222W",
+151|    "W22222222222222W",
+152|    "W22222222222222W",
+153|    "W22222222222222W",
+154|    "W22222622622222W",
+155|    "W222222rW222222W",
+156|    "W222222Wr222222W",
+157|    "W22222622622222W",
+158|    "W22222222222222W",
+159|    "W22222222222222W",
+160|    "W22222222222222W",
+161|    "W22222222222222W",
+162|    "W22222222222222W",
+163|    "WWWWWWWWWWWWWWWW"
+164|    }},
+165|  {'~', {
+166|    "WWWWWWWWWWWWWWWW",
+167|    "6WWWWWWWWWWWWWWW",
+168|    "6WWWWWYWWWWWWWWW",
+169|    "6WWWWWWWWWWWWWWW",
+170|    "6WYWWWWWWWYWWWWW",
+171|    "WWWWWWWWWWWWWWWW",
+172|    "6WWWWWWWWWWWWWWW",
+173|    "6WWWWWWWWWWWWWWW",
+174|    "6WWWWWWYWWWWWWWW",
+175|    "6WWWWWWWWWWWWYWW",
+176|    "WWWWWWWWWWWWWWWW",
+177|    "6WWYWWWWWWWWWWWW",
+178|    "6WWWWWWWWWWWWWWW",
+179|    "6WWWWWWWWWYWWWWW",
+180|    "6WWWWWWWWWWWWWWW",
+181|    "WWWWWWWWWWWWWWWW"
+182|    }},
+183|
+184|  {'b', {
+185|    "                ",
+186|    " rrr rrr rrr rrr",
+187|    "                ",
+188|    "rr rrr rrr rrr r",
+189|    "                ",
+190|    " rrr rrr rrr rrr",
+191|    "                ",
+192|    "rr rrr rrr rrr r",
+193|    "                ",
+194|    " rrr rrr rrr rrr",
+195|    "                ",
+196|    "rr rrr rrr rrr r",
+197|    "                ",
+198|    " rrr rrr rrr rrr",
+199|    "                ",
+200|    "rr rrr rrr rrr r",

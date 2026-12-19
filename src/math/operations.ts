@@ -120,14 +120,18 @@ export function cspin(i: number, j: number, alpha: ld): transmatrix {
 // ─── Nil group operations ─────────────────────────────────────────
 //
 // rgpushxto0(h) — right-group push in Nil geometry.
-// Ported from nisot::translate for nil with model_used == 1:
+// Ported from nisot::translate for nil with model_used = nmSym (0):
 //   T = Id
 //   T[0][LDIM] = h[0], T[1][LDIM] = h[1], T[2][LDIM] = h[2]
-//   T[2][1] = h[0] * (model_used+1)/2  (for model_used=1 => h[0])
-//   T[2][0] = h[1] * (model_used-1)/2  (for model_used=1 => 0)
+//   T[2][1] = h[0] * (model_used+1)/2  (for model_used=0 => h[0]/2)
+//   T[2][0] = h[1] * (model_used-1)/2  (for model_used=0 => -h[1]/2)
 //
-// gpushxto0(h) = iso_inverse(rgpushxto0(h))
-// Ported from iso_inverse for nil && model_used == 1.
+// In the symmetric model (nmSym), the push matrix is a faithful
+// representation of the Nil group, so the inverse is simply
+// gpushxto0(h) = rgpushxto0(-h).
+//
+// Ported from nisot::translate (nonisotropic.cpp:33-36)
+// and iso_inverse (nonisotropic.cpp:55-63) with model_used = nmSym.
 // ──────────────────────────────────────────────────────────────────
 
 export function rgpushxto0(h: hyperpoint): transmatrix {
@@ -135,7 +139,8 @@ export function rgpushxto0(h: hyperpoint): transmatrix {
   T[0][3] = h[0];
   T[1][3] = h[1];
   T[2][3] = h[2];
-  T[2][1] = h[0];
+  T[2][1] = h[0] / 2;
+  T[2][0] = -h[1] / 2;
   return T;
 }
 
@@ -143,8 +148,9 @@ export function gpushxto0(h: hyperpoint): transmatrix {
   const U = copy_matrix(Id);
   U[0][3] = -h[0];
   U[1][3] = -h[1];
-  U[2][3] = h[0] * h[1] - h[2];
-  U[2][1] = -h[0];
+  U[2][3] = -h[2];
+  U[2][1] = -h[0] / 2;
+  U[2][0] = h[1] / 2;
   return U;
 }
 
@@ -236,11 +242,13 @@ export function binsearch(
   lo: ld, hi: ld, fn: (x: ld) => boolean, iterations: number,
 ): ld {
   for (let i = 0; i < iterations; i++) {
-    const mid = (lo + hi) / 2;
-    if (fn(mid)) hi = mid;
-    else lo = mid;
+    const d = (lo + hi) / 2;
+    // C++: break when the interval can no longer be split (checked BEFORE calling fn)
+    if (lo === d || hi === d) break;
+    if (fn(d)) hi = d;
+    else lo = d;
   }
-  return (lo + hi) / 2;
+  return lo;
 }
 
 // ─── Determinant ──────────────────────────────────────────────────

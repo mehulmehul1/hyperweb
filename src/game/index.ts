@@ -8,6 +8,7 @@
 export { InputManager } from './InputManager';
 export { Player } from './Player';
 export { GameStateManager } from './GameState';
+export { LevelInstance } from './LevelInstance';
 
 export { GamePhase, GoalStatus } from './types';
 export type {
@@ -17,3 +18,5 @@ export type {
   GoalResult,
   SaveData,
 } from './types';
+
+export type { TriangleData, StatueData } from './LevelInstance';

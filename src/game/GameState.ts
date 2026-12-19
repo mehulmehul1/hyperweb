@@ -5,15 +5,13 @@
  */
 
 import type { hyperpoint } from '../math/hyperpoint';
-import { hypot_d } from '../math/operations';
 import { allLevels } from '../data/levels';
-import { eGoalResult } from '../data/goals';
-import type { CheckerParam, Goal } from '../data/goals';
 import type { LevelData } from '../data/levels';
 import { GamePhase, GoalStatus } from './types';
 import type { GameState, GoalResult, InputState } from './types';
 import { InputManager } from './InputManager';
 import { Player } from './Player';
+import { FpsController } from './FpsController';
 
 const MAX_TILE_OFFSET_TRIES = 8;
 const OFFSET_STEP = 0.5;
@@ -33,6 +31,10 @@ export class GameStateManager {
   goalResults: GoalResult[] = [];
   reversals = 0;
   steppedDisplay = false;
+  /** First-person walker mode (F key) */
+  fpsMode = false;
+  /** Walker physics used while first-person mode is active */
+  fpsController = new FpsController();
 
   constructor() {
     this.inputManager = new InputManager();
@@ -44,6 +46,7 @@ export class GameStateManager {
     this.level = allLevels[levelIndex];
 
     this.player.loadLevel(this.level);
+    this.fpsController.enterFrom(this.player);
 
     this.timer = 0;
     this.collectedTriangles = 0;
@@ -71,32 +74,26 @@ export class GameStateManager {
     }
 
     // 1. Update player physics (computes slope & advances timer internally)
-    this.player.update(input, dt, this.level);
+    if (this.fpsMode) {
+      // First-person walker: run walker physics, keep goals/reversals in sync.
+      this.fpsController.update(input, dt, this.level, this.player);
+    } else {
+      this.player.update(input, dt, this.level);
+    }
     this.timer = this.player.timer;
 
-    // 3. Check for triangle collection
-    this.checkTriangleCollection();
+    // 2. Triangle collection + goal evaluation happen inside Player.tick() → collect()
+    //    (C++: timestamp::tick calls collect() while on surface; tile-exact, not Euclidean)
+    this.collectedTriangles = this.player.collectedTriangles;
 
-    // 4. Check for reversals
+    // 3. Reversal detection (counted on the player so goal checkers see cp.rev)
+    // Reversal detection only applies to the unicycle time-rewind mechanic.
+    if (this.fpsMode) return;
     this.detectReversals();
+    this.reversals = this.player.reversals;
 
-    // 5. Evaluate goals
-    this.evaluateGoals();
-  }
-
-  private checkTriangleCollection(): void {
-    const px = this.player.position[0];
-    const py = this.player.position[1];
-    for (let i = 0; i < this.trianglePositions.length; i++) {
-      if (this.collectedTriangles & (1 << i)) continue;
-      const [tx, ty] = this.trianglePositions[i];
-      const dx = px - tx;
-      const dy = py - ty;
-      if (dx * dx + dy * dy < 0.25) {
-        this.collectedTriangles |= (1 << i);
-        this.player.collectedTriangles = this.collectedTriangles;
-      }
-    }
+    // 4. Build goal results + phase from persistent player bitmasks
+    this.buildGoalResults();
   }
 
   private detectReversals(): void {
@@ -112,7 +109,7 @@ export class GameStateManager {
         this.player.flyvel[1] * this.player.refDir[1] +
         this.player.flyvel[2] * this.player.refDir[2];
       if ((prevDot >= 0) !== (currDot >= 0)) {
-        this.reversals++;
+        this.player.reversals++;
       }
     }
   }
@@ -178,52 +175,33 @@ export class GameStateManager {
     return Math.sqrt(dx * dx + dy * dy);
   }
 
-  private evaluateGoals(): void {
+  private buildGoalResults(): void {
     if (!this.level) return;
 
-    const vel = hypot_d(3, this.player.flyvel);
+    const player = this.player;
+    const goalCount = this.level.goals.length;
+    const allDoneMask = goalCount > 0 ? (1 << goalCount) - 1 : 0;
 
-    const param: CheckerParam = {
-      t: {
-        timer: this.timer,
-        collected_triangles: this.collectedTriangles,
-        vel,
-        on_surface: this.player.onSurface,
-        where: [...this.player.position] as [number, number, number, number],
-      },
-      l: {
-        triangles: new Array(this.triangleCount),
-      },
-      rev: this.reversals,
-    };
-
-    let anyFailed = false;
-    let allDone = true;
-
-    for (let i = 0; i < this.level.goals.length; i++) {
+    for (let i = 0; i < goalCount; i++) {
       const goal = this.level.goals[i];
-      const resultCode = goal.check(param);
-
-      if (resultCode === eGoalResult.grFailed) {
+      if (player.goals & (1 << i)) {
+        const time = player.goalTimes[i] ?? player.timer;
+        this.goalResults[i] = {
+          index: i, color: goal.color, description: goal.desc,
+          status: GoalStatus.Success, stars: goal.sa(time),
+        };
+      } else if (player.failed & (1 << i)) {
         this.goalResults[i] = {
           index: i, color: goal.color, description: goal.desc,
           status: GoalStatus.Failed, stars: 0,
         };
-        anyFailed = true;
-      } else if (resultCode === eGoalResult.grSuccess) {
-        const starCount = goal.sa(this.timer);
-        this.goalResults[i] = {
-          index: i, color: goal.color, description: goal.desc,
-          status: GoalStatus.Success, stars: starCount,
-        };
-      } else {
-        allDone = false;
       }
     }
 
-    if (anyFailed) {
+    // A failed goal is permanent (C++ failed bit never clears); so is Won once all succeed.
+    if (player.failed) {
       this.phase = GamePhase.Lost;
-    } else if (allDone && this.level.goals.length > 0) {
+    } else if (goalCount > 0 && player.goals === allDoneMask) {
       this.phase = GamePhase.Won;
     }
   }
@@ -243,6 +221,7 @@ export class GameStateManager {
       goalResults,
       stars: totalStars,
       steppedDisplay: this.steppedDisplay,
+    fpsMode: this.fpsMode,
     };
   }
 }

@@ -78,24 +78,33 @@ export class HUD {
 
     // ─── Controls & Physics Info Legend (Bottom Left) ───────────
     ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(15, h - 125, 310, 110);
+    ctx.fillRect(15, h - 138, 310, 125);
     ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-    ctx.strokeRect(15, h - 125, 310, 110);
+    ctx.strokeRect(15, h - 138, 310, 125);
 
     ctx.fillStyle = '#FFD500';
     ctx.font = 'bold 12px monospace';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText('NIL RIDER - CONTROLS & PHYSICS', 25, h - 117);
+    ctx.fillText('NIL RIDER - CONTROLS & PHYSICS', 25, h - 130);
 
     ctx.fillStyle = '#CCCCCC';
     ctx.font = '11px sans-serif';
-    ctx.fillText('← / → (or A/D): Steer Heading Angle', 25, h - 100);
-    ctx.fillText('PageUp / PageDown: Tilt Camera View', 25, h - 85);
-    ctx.fillText('C: Toggle Free Orbit Camera', 25, h - 70);
-    ctx.fillText('B: Reverse Time (Rewind)', 25, h - 55);
+    ctx.fillText('← / → (or A/D): Steer Heading Angle', 25, h - 113);
+    ctx.fillText('PageUp / PageDown: Tilt Camera View', 25, h - 98);
+    ctx.fillText('C: Toggle Free Orbit Camera', 25, h - 83);
+    ctx.fillText('B: Reverse Time (Rewind)', 25, h - 68);
+    ctx.fillText('F: Toggle First-Person / Unicycle', 25, h - 53);
     ctx.fillStyle = '#88CCFF';
-    ctx.fillText('Gravity powers the unicycle! Stay on the track.', 25, h - 38);
+    ctx.fillText('Gravity powers the unicycle! Stay on the track.', 25, h - 36);
+
+    // ─── First-Person Mode Tag (Top Center) ───────────
+    if (state.fpsMode) {
+      ctx.fillStyle = '#88CCFF';
+      ctx.font = 'bold 14px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('FIRST-PERSON WALKER', w / 2, h - 18);
+    }
 
     // Instrument center baseline (Top Left)
     const cy = RAD + 25;
@@ -224,17 +233,19 @@ export class HUD {
     // Logarithmic dial mapping matching C++ e_to_angle(e)
     const e_to_angle = (e: number) => 135 * Math.PI / 180 - 3 * Math.atan(e / 10);
 
-    const shortLines = [2, 3, 4, 6, 7, 8, 9, 30, 40, 60, 70, 80, 90, 100];
+    // Matches C++ timestamp.cpp short_lines: 2..9, 30..100, 200..1000
+    const shortLines = [2, 3, 4, 6, 7, 8, 9, 30, 40, 60, 70, 80, 90, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
     const longLines = [0, 1, 5, 10, 20, 50];
 
     ctx.strokeStyle = 'rgba(255,255,255,0.4)';
     ctx.lineWidth = 1;
 
+    // C++ draws short ticks from radius .95 to .85 (of the dial radius)
     for (const hVal of shortLines) {
       const a = e_to_angle(hVal);
       ctx.beginPath();
-      ctx.moveTo(speedX - Math.sin(a) * RAD * 0.9, cy - Math.cos(a) * RAD * 0.9);
-      ctx.lineTo(speedX - Math.sin(a) * RAD * 0.78, cy - Math.cos(a) * RAD * 0.78);
+      ctx.moveTo(speedX - Math.sin(a) * RAD * 0.95, cy - Math.cos(a) * RAD * 0.95);
+      ctx.lineTo(speedX - Math.sin(a) * RAD * 0.85, cy - Math.cos(a) * RAD * 0.85);
       ctx.stroke();
     }
 
@@ -242,17 +253,18 @@ export class HUD {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
+    // C++ draws long ticks from radius .95 to .75, labels at .65
     for (const hVal of longLines) {
       const a = e_to_angle(hVal);
       ctx.beginPath();
-      ctx.moveTo(speedX - Math.sin(a) * RAD * 0.9, cy - Math.cos(a) * RAD * 0.9);
-      ctx.lineTo(speedX - Math.sin(a) * RAD * 0.7, cy - Math.cos(a) * RAD * 0.7);
+      ctx.moveTo(speedX - Math.sin(a) * RAD * 0.95, cy - Math.cos(a) * RAD * 0.95);
+      ctx.lineTo(speedX - Math.sin(a) * RAD * 0.75, cy - Math.cos(a) * RAD * 0.75);
       ctx.stroke();
       ctx.fillStyle = '#FFFFFF';
       ctx.fillText(
         hVal.toString(),
-        speedX - Math.sin(a) * RAD * 0.52,
-        cy - Math.cos(a) * RAD * 0.52,
+        speedX - Math.sin(a) * RAD * 0.65,
+        cy - Math.cos(a) * RAD * 0.65,
       );
     }
 
@@ -260,7 +272,10 @@ export class HUD {
     ctx.save();
     ctx.translate(speedX, cy);
     const needleAngle = e_to_angle(energy);
-    ctx.rotate(-needleAngle + Math.PI / 2);
+    // needle tip (0,-RAD*0.85) must land on the ticks, whose screen direction is
+    // (-sin a, -cos a) — matches C++ spin(a)·(0,-rad) with cspin's transposed matrix.
+    // rotate(-a) achieves that; rotate(-a + PI/2) put the needle 90° off.
+    ctx.rotate(-needleAngle);
 
     ctx.beginPath();
     ctx.moveTo(0, -RAD * 0.85);

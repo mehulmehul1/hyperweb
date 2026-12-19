@@ -59,6 +59,16 @@ export interface PlayerState {
   t: number;
   /** Whether player is on a surface */
   onSurface: boolean;
+  /**
+   * Time of last trampoline bounce (C++ timestamp::last_tramp).
+   * Optional: old snapshots (pre-tramp-field) omit it; applyState defaults to -100.
+   */
+  lastTramp?: number;
+  /**
+   * Heading angle at the moment of last trampoline (C++ timestamp::tramp_head).
+   * Optional for the same reason; applyState defaults to 0.
+   */
+  trampHead?: number;
 }
 
 // ─── Input state ───────────────────────────────────────────────────
@@ -76,6 +86,8 @@ export interface InputState {
   restart: boolean;
   menu: boolean;
   select: boolean;
+  /** Jump (Space) — first-person walker mode */
+  jump: boolean;
   anyKey: boolean;
 }
 
@@ -116,6 +128,8 @@ export interface GameState {
   stars: number;
   /** Stepped/blocky display mode */
   steppedDisplay: boolean;
+  /** First-person walker mode (F key) */
+  fpsMode: boolean;
 }
 
 // ─── Save data ─────────────────────────────────────────────────────

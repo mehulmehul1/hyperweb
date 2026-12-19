@@ -28,25 +28,30 @@ import {
   positionLocal,
   cameraProjectionMatrix,
 } from 'three/tsl';
+import type { Node } from 'three/webgpu';
 
 /**
  * inverseExpTSL — GPU implementation of the Nil inverse exponential map.
  *
- * Exactly mirrors the GLSL code in nonisotropic.cpp nilshader() with model_used=1 (nmHeis):
- *   h[2] += h[0]*h[1]/2 * (1 - model_used)  // no-op for model_used=1
- *   side = h[2] - h[0]*h[1]/2
+ * Mirrors the GLSL code in nonisotropic.cpp nilshader() with model_used=0 (nmSym):
+ *   h[2] += h[0]*h[1]/2 * (1 - model_used)  // for model_used=0: adds hx*hy/2
+ *   side = h[2] - h[0]*h[1]/2               // = original h[2] (symmetric)
+ *
+ * The input vertex is in symmetric model (nmSym). We convert to Heisenberg
+ * for the geodesic computation, matching the C++ approach.
  *
  * Returns geodesic coordinates (cx*w, cy*w, w, 1) for proper perspective projection.
  */
-export const inverseExpTSL = Fn(([h_in]: [ReturnType<typeof vec4>]) => {
-  // Working copy in Heisenberg (nmHeis) model.
-  // For model_used=1 (nmHeis), the conversion is: h[2] += h[0]*h[1]/2 * (1 - model_used) = no-op.
-  // side = h[2] - h[0]*h[1]/2
+export const inverseExpTSL = Fn(([h_in]: [Node<'vec4'>]) => {
   const hx = float(h_in.x).toVar('hx');
   const hy = float(h_in.y).toVar('hy');
-  const hz = float(h_in.z).toVar('hz');
 
-  // Convert from nmHeis: side = hz - hx*hy/2
+  // Convert from symmetric model (nmSym) to Heisenberg (nmHeis).
+  // h[2] += h[0]*h[1]/2 * (1 - model_used)  — for model_used=0: adds hx*hy/2
+  const hz = float(h_in.z.add(h_in.x.mul(h_in.y).mul(0.5))).toVar('hz');
+
+  // side = hz_heis - hx*hy/2 = hz_sym (original symmetric z)
+  // Used for initial range determination.
   const side = float(hz.sub(hx.mul(hy).mul(0.5))).toVar('side');
 
   // Early return: if xy is ~0, no warping needed
@@ -115,16 +120,19 @@ export const inverseExpTSL = Fn(([h_in]: [ReturnType<typeof vec4>]) => {
   });
 
   const wFinal = float(wmin.add(wmax).mul(0.5)).toVar('wFinal');
-  const alpha = float(at.sub(wFinal.mul(0.5))).toVar('alpha');
-  const c = float(b.div(sin(wFinal.mul(0.5)))).toVar('c');
-  const cw = float(c.mul(wFinal)).toVar('cw');
 
-  // Build result: early return cases handled by outputting original h
+  // Build result: early return cases handled by outputting original h.
+  // alpha / c / cw are only valid when earlyReturn == 0 (wFinal != 0), so they
+  // live inside that branch: computing c = b / sin(0) and alpha * 0 on the
+  // passthrough paths would produce Inf/NaN that some GPU drivers propagate.
   const rx = float(0).toVar('rx');
   const ry = float(0).toVar('ry');
   const rz = float(0).toVar('rz');
 
   If(earlyReturn.equal(0), () => {
+    const alpha = float(at.sub(wFinal.mul(0.5))).toVar('alpha');
+    const c = float(b.div(sin(wFinal.mul(0.5)))).toVar('c');
+    const cw = float(c.mul(wFinal)).toVar('cw');
     rx.assign(cw.mul(cos(alpha)));
     ry.assign(cw.mul(sin(alpha)));
     rz.assign(wFinal);

@@ -8,6 +8,7 @@
 
 import { describe, it, expect } from 'vitest';
 import type { hyperpoint } from '../../math/hyperpoint';
+import { LevelInstance } from '../../game/LevelInstance';
 
 import {
   allLevels,
@@ -455,8 +456,73 @@ describe('Level-specific data', () => {
   });
 });
 
-// ─── all() helper test ───────────────────────────────────────────
+// ─── computeRealBounds() parity tests ────────────────────────────
+// Mirrors C++ level::init_shapes() mesh-loop accumulation (level.cpp:180-183).
+// The s==2 stepped pass reduces exactly to mappt(gx,gy,prec)[0..1]; with no
+// reduce_quality flag and all-nil levels, real bounds depend only on mappt
+// extremes over non-'!' tiles.
 
+describe('computeRealBounds()', () => {
+  it('rotplane (no ! tiles): real bounds equal declared bounds exactly', () => {
+    const li = new LevelInstance(rotplane);
+    li.computeRealBounds();
+    // NOTE: declared miny is the lerp START (map top); for these levels miny > maxy.
+    // realMinY/realMaxY are the true coordinate extrema: min/max of the endpoints.
+    expect(li.realMinX).toBeCloseTo(rotplane.minx, 9);
+    expect(li.realMaxX).toBeCloseTo(rotplane.maxx, 9);
+    expect(li.realMinY).toBeCloseTo(Math.min(rotplane.miny, rotplane.maxy), 9);
+    expect(li.realMaxY).toBeCloseTo(Math.max(rotplane.miny, rotplane.maxy), 9);
+  });
+
+  it('spirallev (col 15 all !, row 0 all !): max extremes cut', () => {
+    const li = new LevelInstance(spirallev);
+    li.computeRealBounds();
+    // Col 15 is '!' in every row → the maxx extreme (x = tX*prec) is never sampled.
+    expect(li.realMaxX).toBeLessThan(spirallev.maxx);
+    // Row 0 is entirely '!' → the top y extreme (y=0) is never sampled either.
+    expect(li.realMaxY).toBeLessThan(Math.max(spirallev.miny, spirallev.maxy));
+    // Low extremes still reachable through non-'!' rows/columns.
+    expect(li.realMinX).toBeCloseTo(spirallev.minx, 9);
+    expect(li.realMinY).toBeCloseTo(Math.min(spirallev.miny, spirallev.maxy), 9);
+  });
+
+  it('hilbertlev (col 15 all !, row 0 all !): max extremes cut', () => {
+    const li = new LevelInstance(hilbertlev);
+    li.computeRealBounds();
+    expect(li.realMaxX).toBeLessThan(hilbertlev.maxx);
+    expect(li.realMaxY).toBeLessThan(Math.max(hilbertlev.miny, hilbertlev.maxy));
+    expect(li.realMinX).toBeCloseTo(hilbertlev.minx, 9);
+    expect(li.realMinY).toBeCloseTo(Math.min(hilbertlev.miny, hilbertlev.maxy), 9);
+  });
+
+  it('geodesical (polar): transformed bounds stay within declared radius', () => {
+    const li = new LevelInstance(geodesical);
+    li.computeRealBounds();
+    // Polar: h = (r·sinφ, r·cosφ) with r in [miny, maxy] = [0, 3] → |h0|,|h1| ≤ 3.
+    expect(li.realMinX).toBeGreaterThanOrEqual(-3.0000001);
+    expect(li.realMaxX).toBeLessThanOrEqual(3.0000001);
+    expect(li.realMinY).toBeGreaterThanOrEqual(-3.0000001);
+    expect(li.realMaxY).toBeLessThanOrEqual(3.0000001);
+    // Bounds must be finite and ordered.
+    expect(li.realMinX).toBeLessThanOrEqual(li.realMaxX);
+    expect(li.realMinY).toBeLessThanOrEqual(li.realMaxY);
+  });
+
+  it('all 14 levels produce finite, ordered real bounds', () => {
+    for (const lvl of allLevels) {
+      const li = new LevelInstance(lvl);
+      li.computeRealBounds();
+      expect(Number.isFinite(li.realMinX), lvl.name + ' realMinX').toBe(true);
+      expect(Number.isFinite(li.realMaxX), lvl.name + ' realMaxX').toBe(true);
+      expect(Number.isFinite(li.realMinY), lvl.name + ' realMinY').toBe(true);
+      expect(Number.isFinite(li.realMaxY), lvl.name + ' realMaxY').toBe(true);
+      expect(li.realMinX).toBeLessThanOrEqual(li.realMaxX);
+      expect(li.realMinY).toBeLessThanOrEqual(li.realMaxY);
+    }
+  }, 30000);
+});
+
+// ─── all() helper test ───────────────────────────────────────────
 describe('all() helper', () => {
   it('returns true when all triangles collected (2 triangles)', () => {
     const c: CheckerParam = {

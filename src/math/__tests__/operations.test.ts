@@ -14,14 +14,13 @@ import {
   View, setView, resetView,
 } from '../index';
 
+import { describe, expect, it } from 'vitest';
 import type { hyperpoint, ld, transmatrix } from '../index';
 
 const TOL: ld = 1e-9;
-let pass = 0;
-let fail = 0;
 
 function ok(cond: boolean, msg: string) {
-  if (cond) pass++; else { fail++; console.error(`  FAIL: ${msg}`); }
+  expect(cond, msg).toBe(true);
 }
 
 function close(a: ld, e: ld, msg: string, t = TOL) {
@@ -41,8 +40,7 @@ function mxClose(actual: transmatrix, expected: transmatrix, msg: string, t = TO
 function isId(M: transmatrix, msg: string, t = TOL) { mxClose(M, Id, msg, t); }
 
 function group(name: string, fn: () => void) {
-  try { console.log(`  ${name}`); fn(); }
-  catch (e) { console.error(`  ERROR in "${name}":`, e); fail++; }
+  it(name, fn);
 }
 
 // ─── Tests ────────────────────────────────────────────────────────
@@ -110,8 +108,8 @@ group('rgpushxto0', () => {
   close(T[0][3], 2, 'T[0][3]');
   close(T[1][3], 3, 'T[1][3]');
   close(T[2][3], 5, 'T[2][3]');
-  close(T[2][1], 2, 'T[2][1] = h[0]');
-  close(T[2][0], 0, 'T[2][0] = 0');
+  close(T[2][1], 1, 'T[2][1] = h[0]/2');
+  close(T[2][0], -1.5, 'T[2][0] = -h[1]/2');
 });
 
 group('gpushxto0', () => {
@@ -119,8 +117,9 @@ group('gpushxto0', () => {
   const G = gpushxto0([2, 3, 5, 1]);
   close(G[0][3], -2, 'G[0][3]');
   close(G[1][3], -3, 'G[1][3]');
-  close(G[2][3], 1, 'G[2][3] = h0*h1-h2');
-  close(G[2][1], -2, 'G[2][1] = -h[0]');
+  close(G[2][3], -5, 'G[2][3] = -h[2]');
+  close(G[2][1], -1, 'G[2][1] = -h[0]/2');
+  close(G[2][0], 1.5, 'G[2][0] = h[1]/2');
 });
 
 group('rgpush/gpush inverses', () => {
@@ -285,7 +284,4 @@ group('mat_mul with rgpush', () => {
   close(mat_mul(T, vec)[3], 0, 'T*vector w=0');
 });
 
-// ─── Summary ──────────────────────────────────────────────────────
-
-const total = pass + fail;
-console.log(`\n${total} tests: ${pass} passed, ${fail} failed`);
+// ─── (Summary handled by Vitest reporter) ─────────────────────────

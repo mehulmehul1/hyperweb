@@ -1,0 +1,327 @@
+601|  "ggggrGgggGrgggg",
+602|  "ggggrGgxgGrgggg",
+603|  "ggggrGgggGrgggg",
+604|  "ggggrrGGGrrgggg",
+605|  "gggggrrrrrggggg",
+606|  "ggggggggggggggg",
+607|  "ggggggggggggggg",
+608|  "ggggggggggggggg",
+609|  "offfffffffffffo",
+610|  },
+611|  8, 8, {},
+612|  rot_plane,
+613|  {
+614|    // the solver[0.1] result is 1:03.53
+615|    // the solver[0.15] result is 1:06.58
+616|    // the solver[0.24] result is 1:08.54
+617|    // the solver[0.25] result is 1:22.09 (it goes north for some reason)
+618|    goal{0xFFD500, "Collect the triangle in below 1:15", basic_check(75, 999), "LABYRINTH", "", award_stars(100, 65, 75)},
+619|    goal{0x40c040, "Collect all triangle without reversing time", basic_check(999, 0), "", "Labyrinth", award_stars(100, 75, 250)}
+620|    }
+621|  );
+622|
+623|level obstacle(
+624|  "Obstacle Course", 'o', 0, 1200,
+625|  "The main street is horizontal, as well as the lines orthogonal to it.",
+626|  0*dft_block, 2.5*dft_block, 64*dft_block, -2.5*dft_block,
+627|  {
+628|  "ggggggGrggGrgggggggggggggggggggggGrxgggggggggGrggggggggGrggggggo",
+629|  "ggggggGrggGrgggGrgggggGrgggggggggGrgggggggggggggGrgggggGrggggggo",
+630|  "-----------r----r------r----r-----r--r---------r---------------*",
+631|  "ggggggGrgggggggGrgggggGrggggggggggggGrggggggGrgggggggggGrggggggo",
+632|  "ggggggGrgggggggGrgggggggggggggggggggGrgggggggggGrggggggGrggggggo"
+633|  },
+634|  0, 4, {},
+635|  long_x,
+636|  {
+637|    goal{0xFFFFC0, "Collect the triangle in below 1:25, reversing time at most 3 times", basic_check(85, 3), "OBSTACLE1", "", award_stars(100, 70, 85)},
+638|    goal{0xFFD500, "Collect the triangle in below 1:10, reversing time at most 3 times", basic_check(70, 3), "OBSTACLE2", "", award_stars(100, 65, 70)},
+639|    goal{0x40c040, "Collect the triangle without reversing time", basic_check(999, 0), "", "Obstacle Course", award_stars(100, 65, 200)}
+640|    }
+641|  );
+642|
+643|level *curlev = &rotplane;
+644|
+645|struct complex_surface {
+646|  hyperpoint cur;
+647|  map<pair<int, int>, surface_fun> blocks;
+648|
+649|  static transmatrix flatpush(hyperpoint h) { return rgpushxto0(nilv::convert(point31(h[0], h[1], 0), nilv::nmSym, nilv::model_used)); }
+650|  static transmatrix hpush(hyperpoint h) { h[1] = 0; h[2] = 0; return flatpush(h); }
+651|  static transmatrix vpush(hyperpoint h) { h[0] = 0; h[2] = 0; return flatpush(h); }
+652|
+653|  static hyperpoint spin_around(hyperpoint h, hyperpoint start, hyperpoint ctr, ld dir) {
+654|    auto h1 = h - ctr;
+655|
+656|    auto d = hypot_d(2, h1);
+657|    ld r = 2;
+658|    h1 = h1 * (r / d);
+659|    ld phi = atan2(h1[1], h1[0]) + 90._deg;
+660|    ld phis = atan2((start-ctr)[1], (start-ctr)[0]) + 90._deg;
+661|    cyclefix(phi, phis);
+662|    h1 += ctr;
+663|    auto z = [&] (ld a) { return point31(r*sin(a), -r*cos(a), (r * r / 2) * (a-sin(a)*cos(a))); };
+664|
+665|    if(0) {
+666|      // not smooth enough ....
+667|      transmatrix q = gpushxto0(z(phis)) * rgpushxto0(z(phi));
+668|      hyperpoint arc = rgpushxto0(start) * q * flatpush(h-h1) * C0;
+669|      return arc;
+670|      }
+671|
+672|    hyperpoint h2 = h; if(start[0] == ctr[0]) h2[1] = start[1]; else h2[0] = start[0];
+673|    hyperpoint pre = rgpushxto0(start) * flatpush(h2-start) * flatpush(h-h2) * C0;
+674|
+675|    hyperpoint last = rgpushxto0(start) * gpushxto0(z(phis)) * rgpushxto0(z(phis + dir * 90._deg)) * C0;
+676|    hyperpoint h3 = h; if(start[0] != ctr[0]) h3[1] = last[1]; else h3[0] = last[0];
+677|    hyperpoint post = rgpushxto0(last) * flatpush(h3-last) * flatpush(h-h3) * C0;
+678|
+679|    ld p = (1+sin((phi-phis)*2 - 90._deg)) / 2.;
+680|
+681|    pre[2] = pre[2] + (post[2] - pre[2]) * p;
+682|
+683|    // println(hlog, "START = ", start, " LAST = ", last, " h = ", h, " h2 = ", h2, " h3 = ", h3, " p = ", p, " pre = ", pre);
+684|    // exit(1);
+685|
+686|    return pre;
+687|    // flatpush(h1 - start) * flatpush(h - h1) * C0;
+688|    }
+689|
+690|  static hyperpoint rel(int x, int y) { return point30(x, y, 0); };
+691|
+692|  surface_fun& at(hyperpoint h) {
+693|    int ax = int(floor(h[0] / 4));
+694|    int ay = int(floor(h[1] / 4));
+695|    return blocks[{ax, ay}];
+696|    };
+697|
+698|  void right_block() {
+699|    auto c = cur;
+700|    println(hlog, "RIGHT at ", c);
+701|    auto f = [c] (hyperpoint h) { return rgpushxto0(c) * hpush(h-c) * vpush(h-c) * C0; };
+702|    at(c+rel(2, 0)) = [f] (hyperpoint h) { return f(h)[2]; };
+703|    cur = f(c+rel(4, 0));
+704|    }
+705|
+706|  void left_block() {
+707|    auto c = cur;
+708|    println(hlog, "LEFT at ", c);
+709|    auto f = [c] (hyperpoint h) { return rgpushxto0(c) * hpush(h-c) * vpush(h-c) * C0; };
+710|    at(c+rel(-2, 0)) = [f] (hyperpoint h) { return f(h)[2]; };
+711|    cur = f(c+rel(-4, 0));
+712|    }
+713|
+714|  void up_block() {
+715|    auto c = cur;
+716|    println(hlog, "UP at ", c);
+717|    auto f = [c] (hyperpoint h) { return rgpushxto0(c) * vpush(h-c) * hpush(h-c) * C0; };
+718|    at(c+rel(0, 2)) = [f] (hyperpoint h) { return f(h)[2]; };
+719|    cur = f(c+rel(0, 4));
+720|    }
+721|
+722|  void down_block() {
+723|    auto c = cur;
+724|    println(hlog, "DOWN at ", c);
+725|    auto f = [c] (hyperpoint h) { return rgpushxto0(c) * vpush(h-c) * hpush(h-c) * C0; };
+726|    at(c+rel(0, -2)) = [f] (hyperpoint h) { return f(h)[2]; };
+727|    cur = f(c+rel(0, -4));
+728|    }
+729|
+730|  /* counterclockwise */
+731|  void turn_up_block() {
+732|    auto c = cur;
+733|    println(hlog, "TURN UP at ", c);
+734|    auto f = [c] (hyperpoint h) { return (spin_around(h, c, c+rel(0, 2), 1)); };
+735|    at(c+rel(2, 0)) = [f] (hyperpoint h) { return f(h)[2]; };
+736|    cur = f(c+rel(2, 2));
+737|    };
+738|  void turn_left_block() {
+739|    auto c = cur;
+740|    auto f = [c] (hyperpoint h) { return (spin_around(h, c, c+rel(-2, 0), 1)); };
+741|    at(c+rel(0, 2)) = [f] (hyperpoint h) { return f(h)[2]; };
+742|    cur = f(c+rel(-2, 2));
+743|    };
+744|  void turn_down_block () {
+745|    auto c = cur;
+746|    auto f = [c] (hyperpoint h) { return (spin_around(h, c, c+rel(0, -2), 1)); };
+747|    at(c+rel(-2, 0)) = [f] (hyperpoint h) { return f(h)[2]; };
+748|    cur = f(c+rel(-2, -2));
+749|    };
+750|  void turn_right_block() {
+751|    auto c = cur;
+752|    auto f = [c] (hyperpoint h) { return (spin_around(h, c, c+rel(2, 0), 1)); };
+753|    at(c+rel(0, -2)) = [f] (hyperpoint h) { return f(h)[2]; };
+754|    cur = f(c+rel(2, -2));
+755|    };
+756|
+757|  /* clockwise */
+758|  void turn_up_block2() {
+759|    auto c = cur;
+760|    println(hlog, "TURN UP at ", c);
+761|    auto f = [c] (hyperpoint h) { return (spin_around(h, c, c+rel(0, 2), -1)); };
+762|    at(c+rel(-2, 0)) = [f] (hyperpoint h) { return f(h)[2]; };
+763|    cur = f(c+rel(-2, 2));
+764|    };
+765|  void turn_left_block2() {
+766|    auto c = cur;
+767|    auto f = [c] (hyperpoint h) { return (spin_around(h, c, c+rel(-2, 0), -1)); };
+768|    at(c+rel(0, -2)) = [f] (hyperpoint h) { return f(h)[2]; };
+769|    cur = f(c+rel(-2, -2));
+770|    };
+771|  void turn_down_block2() {
+772|    auto c = cur;
+773|    auto f = [c] (hyperpoint h) { return (spin_around(h, c, c+rel(0, -2), -1)); };
+774|    at(c+rel(2, 0)) = [f] (hyperpoint h) { return f(h)[2]; };
+775|    cur = f(c+rel(2, -2));
+776|    };
+777|  void turn_right_block2() {
+778|    auto c = cur;
+779|    auto f = [c] (hyperpoint h) { return (spin_around(h, c, c+rel(2, 0), -1)); };
+780|    at(c+rel(0, 2)) = [f] (hyperpoint h) { return f(h)[2]; };
+781|    cur = f(c+rel(2, 2));
+782|    };
+783|
+784|  ld get(hyperpoint h) {
+785|    int ax = int(floor(h[0] / 4));
+786|    int ay = int(floor(h[1] / 4));
+787|    if(blocks.count({ax, ay})) return blocks[{ax, ay}] (h);
+788|    return 0;
+789|    }
+790|
+791|  complex_surface(hyperpoint h) : cur(h) {}
+792|  };
+793|
+794|complex_surface *spiral, *hilbert;
+795|
+796|ld spiral_level(hyperpoint h) {
+797|  if(!spiral) {
+798|    spiral = new complex_surface(point31(-4, 2, 0));
+799|    spiral->right_block();
+800|    spiral->right_block();
+801|    spiral->right_block();
+802|    spiral->right_block();
+803|    spiral->turn_up_block();
+804|    spiral->up_block();
+805|    spiral->up_block();
+806|    spiral->turn_left_block();
+807|    spiral->left_block();
+808|    spiral->left_block();
+809|    spiral->turn_down_block();
+810|    spiral->down_block();
+811|    spiral->turn_right_block();
+812|    spiral->right_block();
+813|    spiral->turn_up_block();
+814|    spiral->turn_left_block();
+815|    spiral->left_block();
+816|    }
+817|  return spiral->get(h);
+818|  }
+819|
+820|ld hilbert_level(hyperpoint h) {
+821|  if(!hilbert) {
+822|    hilbert = new complex_surface(point31(2, 0, 0));
+823|    hilbert->up_block();
+824|    hilbert->turn_right_block2();
+825|    hilbert->turn_down_block2();
+826|    hilbert->turn_right_block();
+827|    hilbert->right_block();
+828|    hilbert->turn_up_block();
+829|    hilbert->turn_left_block();
+830|    hilbert->turn_up_block2();
+831|    hilbert->turn_right_block2();
+832|    hilbert->turn_up_block();
+833|    hilbert->turn_left_block();
+834|    hilbert->left_block();
+835|    hilbert->turn_down_block();
+836|    hilbert->turn_left_block2();
+837|    hilbert->turn_up_block2();
+838|    hilbert->up_block();
+839|    }
+840|  return hilbert->get(h);
+841|  }
+842|
+843|level spirallev(
+844|  "Square Spiral", 's', 0, 1300, 
+845|  "The projection of this track is shaped like a square spiral.",
+846|  0.5*dft_block, 16.5*dft_block, 16.5*dft_block, 0.5*dft_block,
+847|
+848|  {
+849|  "!!!!!!!!!!!!!!!!",
+850|  "rgggggggggggggr!",
+851|  "g+-----------+g!",
+852|  "g|gGgggggggGg|g!",
+853|  "g|G!!!!!!!!!G|g!",
+854|  "g|g!rgggggr!g|g!",
+855|  "g|g!g*---+g!g|g!",
+856|  "g|g!rgggg|g!g|g!",
+857|  "g|G!!!!!x|g!g|g!",
+858|  "g|gGgggGg|g!g|g!",
+859|  "g+-------+g!g|g!",
+860|  "rgggggggggr!g|g!",
+861|  "!!!!!!!!!!!!G|g!",
+862|  "fffggggggggGg|g!",
+863|  "-------------+g!",
+864|  "ggggggggggggggr!"
+865|  },
+866|
+867|  1, 15.4, {}, spiral_level,
+868|  {
+869|    // the solver result is 55.239
+870|    goal{0xFFD500, "Collect the triangle in below 60 seconds", basic_check(60, 999), "SPIRAL2", "", award_stars(100, 56, 60)},
+871|    goal{0xFF4040, "Collect the triangle in below 70 seconds", basic_check(70, 999), "SPIRAL1", "", award_stars(100, 56, 60)},
+872|    goal{0x40c040, "Collect the triangle without reversing time", basic_check(999, 0), "", "Square Spiral", award_stars(100, 60, 200)}
+873|  }
+874|  );
+875|
+876|level hilbertlev(
+877|  "Hilbert's Curve", 's', 0, 1400, 
+878|  "The projection of this track is shaped like the Hilbert curve.",
+879|  0.5*dft_block, 16.5*dft_block, 16.5*dft_block, 0.5*dft_block,
+880|
+881|  {
+882|  "!!!!!!!!!!!!!!!!",
+883|  "ggg!rgggGGGgggr!",
+884|  "g*g!gf-------fg!",
+885|  "g|g!g|ggGGGgg|g!",
+886|  "g|g!g|g!!!!!g|g!",
+887|  "g|gxg|g!rgggg|g!",
+888|  "gf---fg!gf---fg!",
+889|  "rgggggr!g|ggggr!",
+890|  "!!!!!!!!g|o!!!!!",
+891|  "rgggggr!g|ggggr!",
+892|  "gf---fg!gf---fg!",
+893|  "g|ggg|g!rgggg|g!",
+894|  "g|g!x|g!!!!!g|g!",
+895|  "g|g!g|ggGGGgg|g!",
+896|  "g|g!gf-------fg!",
+897|  "g|g!rgggGGGgggr!"
+898|  },
+899|
+900|  2.4, 15.4, {}, hilbert_level,
+901|  {
+902|    // the solver result is 50.94
+903|    goal{0xFFD500, "Collect the triangle in below 55 seconds", basic_check(55, 999), "HILBERT", "", award_stars(100, 50, 55)},
+904|    goal{0xFF4040, "Collect the triangle in below 60 seconds", basic_check(60, 999), "", "Hilbert's Curve", award_stars(100, 50, 60)},
+905|  }
+906|  );
+907|
+908|level cycloid_slalom(
+909|  "Cycloid slalom", 'c', nrlSwapTriangleOrder, 1500,
+910|  "The main street is a brachistochrone. If you were not moving north/south, "
+911|  "it would be the fastest path to get to the goal. Is it still the case "
+912|  "in these physics? Definitely not if you have to collect on the way!",
+913|  -0.5*dft_block, 2.5*dft_block, 63.5*dft_block, -2.5*dft_block,
+914|  {
+915|  "gggggggG*GggggrgggggG*GgggggrggggggG*GgggggrggggG*Rgggggrggggggo",
+916|  "gggggggGGGggggggggggGGGggggggggggggGGGggggggggggGGGggggggggggggo",
+917|  "---------------------------------------------------------------*",
+918|  "gggggggggggggGGGgggggggggggGGGggggggggggggGGGggggggggggGGGgggggo",
+919|  "ggggggggrggggG*GgggggrgggggG*GggggggrgggggG*GggggrgggggG*Ggggggo"
+920|  },
+921|  0, 2, {},
+922|  brachistochrone,
+923|  {
+924|    goal{0xFFFFC0, "Collect all triangles in below 1:25, reversing time at most 3 times", basic_check(85, 3), "CYCLOID1", "", award_stars(100, 60, 85)},
+925|    goal{0xFFD500, "Collect all triangles in below 1:10, reversing time at most 3 times", basic_check(70, 3), "CYCLOID2", "", award_stars(100, 60, 70)},
+926|    goal{0x40c040, "Collect the triangle without reversing time", basic_check(999, 0), "", "Cycloid slalom", award_stars(100, 60, 200)}
+927|    }

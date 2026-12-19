@@ -7,6 +7,7 @@
 
 import * as THREE from 'three/webgpu';
 import { GameStateManager } from './game/GameState';
+import { LevelInstance } from './game/LevelInstance';
 import { GamePhase } from './game/types';
 import { TerrainRenderer } from './renderer/TerrainRenderer';
 import { PlayerRenderer } from './renderer/PlayerRenderer';
@@ -32,7 +33,13 @@ async function init() {
   // Focus the container so it receives keyboard events
   container.focus();
   // Click on the canvas also focuses the container
-  renderer.domElement.addEventListener('click', () => container.focus());
+  renderer.domElement.addEventListener('click', () => {
+    container.focus();
+    // Re-lock the pointer if the player clicks while first-person mode is on
+    if (currentPhase === GamePhase.Playing && game.fpsMode) {
+      renderer.domElement.requestPointerLock();
+    }
+  });
 
   // ─── Scene ───────────────────────────────────────────────────────
   const scene = new THREE.Scene();
@@ -50,6 +57,7 @@ async function init() {
   scene.add(ambient);
 
   // ─── Subsystems ──────────────────────────────────────────────────
+  // Attach input to window so arrow keys are captured globally (keydown bubbles to window)
   const game = new GameStateManager();
   game.inputManager.attach(window);
   const terrain = new TerrainRenderer(scene);
@@ -68,6 +76,7 @@ async function init() {
   let currentPhase: GamePhase = GamePhase.Menu;
   let currentLevelIdx = 0;
   let justTransitioned = false;
+  let levelInstance: LevelInstance | null = null;
 
   // ─── Level loading ───────────────────────────────────────────────
   function startLevel(idx: number) {
@@ -80,14 +89,27 @@ async function init() {
     const state = game.getState();
     if (!state.level) return;
 
-    terrain.loadLevel(state.level);
+    // Instantiate the level (parses triangles/statues, merges sublevels)
+    levelInstance = new LevelInstance(state.level);
+    levelInstance.init();
+
+    // Give the player's physics the runtime sublevels (C++ level::sublevels):
+    // without them, Multi-floor crashes cannot land on lower floors and goal
+    // checkers cannot see sublevel triangles (they count the merged list).
+    game.player.runtimeSubLevels = levelInstance.sublevels.map(s => s.data);
+
+    terrain.loadLevel(levelInstance.data);
     playerRender.create();
-    triRender.createTriangleMeshes(state.trianglePositions, state.level.surface);
-    statueRender.loadLevel(state.level);
+    playerRender.setVisible(!game.fpsMode);
+    triRender.createTriangleMeshes(
+      levelInstance.triangles.map(t => [t.where[0], t.where[1]] as [number, number]),
+      levelInstance.data.surface,
+    );
+    statueRender.loadLevel(levelInstance.data);
 
     // Set initial camera position near start
     const player = state.player;
-    camCtrl.setPosition(player, state.level);
+    camCtrl.setPosition(player, levelInstance.data);
 
     currentLevelIdx = idx;
     currentPhase = GamePhase.Playing;
@@ -98,6 +120,8 @@ async function init() {
   }
 
   function returnToMenu() {
+    exitFpsMode();
+    levelInstance = null;
     terrain.dispose();
     playerRender.dispose();
     triRender.dispose();
@@ -127,13 +151,52 @@ async function init() {
   // Keyboard shortcut 'c' to toggle Free Orbit Camera
   window.addEventListener('keydown', (e) => {
     if (e.key === 'c' || e.key === 'C') {
-      const isOrbit = camCtrl.toggleOrbitMode();
-      console.log(`Orbit controls ${isOrbit ? 'enabled' : 'disabled'}`);
+      camCtrl.toggleOrbitMode();
+    }
+    // 's' toggles stepped display (C++ nilrider.cpp:793-796 stepped_display)
+    else if (e.key === 's' || e.key === 'S') {
+      terrain.setSteppedDisplay(terrain.getMode() !== 'stepped');
+    }
+    // 'l' toggles the levels (levellines) height-gradient display mode
+    // (C++ planning.cpp 'l' planning-mode visualization)
+    else if (e.key === 'l' || e.key === 'L') {
+      terrain.setDisplayMode(terrain.getMode() === 'levels' ? 'plain' : 'levels');
+    }
+    // 'f' toggles the first-person walker mode (mouse look + WASD)
+    else if (e.key === 'f' || e.key === 'F') {
+      toggleFpsMode();
     }
   });
 
-  // Attach input to document so arrow keys are captured globally (container may not always have focus)
-  game.inputManager.attach(document.documentElement);
+  // ─── First-Person walker mode (F) ───────────────────────────────
+  function toggleFpsMode(): void {
+    if (currentPhase !== GamePhase.Playing) return;
+    if (!game.fpsMode) {
+      // Sync walker yaw to the unicycle's heading, start at the player's feet
+      game.fpsController.enterFrom(game.player);
+      game.fpsMode = true;
+      playerRender.setVisible(false);
+      renderer.domElement.requestPointerLock();
+    } else {
+      exitFpsMode();
+    }
+  }
+
+  function exitFpsMode(): void {
+    if (!game.fpsMode) return;
+    game.fpsMode = false;
+    playerRender.setVisible(true);
+    if (document.pointerLockElement === renderer.domElement) {
+      document.exitPointerLock();
+    }
+  }
+
+  // Mouse look while first-person mode is active (pointer-locked deltas)
+  document.addEventListener('mousemove', (e) => {
+    if (currentPhase !== GamePhase.Playing || !game.fpsMode) return;
+    if (document.pointerLockElement !== renderer.domElement) return;
+    game.fpsController.applyMouse(e.movementX, e.movementY);
+  });
 
   // ─── Game loop ───────────────────────────────────────────────────
   let lastTime = performance.now();
@@ -153,13 +216,24 @@ async function init() {
       // Update visuals
       playerRender.update(state.player);
       triRender.update(state.player.timer, state.player.collectedTriangles);
-      camCtrl.update(state.player, dt, state.level ?? undefined);
+      if (state.fpsMode) {
+        camCtrl.updateFps(
+          state.player,
+          game.fpsController.yaw,
+          game.fpsController.pitch,
+          game.fpsController.bob,
+          levelInstance?.data ?? undefined,
+        );
+      } else {
+        camCtrl.update(state.player, dt, levelInstance?.data ?? undefined);
+      }
       hud.update(state);
 
       // Handle phase transitions
       if (state.phase === GamePhase.Won) {
         currentPhase = GamePhase.Won;
         justTransitioned = true;
+        exitFpsMode();
         const totalScore = state.stars;
         saveMgr.setStars(currentLevelIdx, Math.min(3, Math.ceil(totalScore / 200)));
         if (currentLevelIdx + 1 < allLevels.length) {
@@ -168,6 +242,7 @@ async function init() {
       } else if (state.phase === GamePhase.Lost) {
         currentPhase = GamePhase.Lost;
         justTransitioned = true;
+        exitFpsMode();
       }
     } else if (
       (currentPhase === GamePhase.Won || currentPhase === GamePhase.Lost) &&
