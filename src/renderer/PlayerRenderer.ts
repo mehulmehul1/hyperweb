@@ -155,11 +155,13 @@ export class PlayerRenderer {
   update(state: PlayerState): void {
     if (!this.group || !this.pitchGroup) return;
 
-    // Position in world space
+    // Position in world space. Upstream puts the hub one wheel radius above
+    // the surface along the normal (base = Ta * Tb * (0, 0, whrad)), so the
+    // tire's bottom rim kisses the track instead of sinking through it.
     this.group.position.set(
       state.position[0],
       state.position[1],
-      state.position[2],
+      state.position[2] + WHEEL_RADIUS,
     );
 
     // Heading rotation (yaw around Z axis)
