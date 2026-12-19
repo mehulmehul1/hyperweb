@@ -1,13 +1,9 @@
-/**
- * main.ts — Nil Rider web port entry point.
- *
- * Exact port matching C++ rogueviz/nilrider/ implementation.
- * Wires together game engine, 3D renderer, HUD, and save system.
- */
-
 import * as THREE from 'three/webgpu';
+import { allLevels } from './data/levels';
 import { GameStateManager } from './game/GameState';
 import { LevelInstance } from './game/LevelInstance';
+import { PlanningEngine } from './game/PlanningEngine';
+import type { PlanMode } from './game/PlanningEngine';
 import { GamePhase } from './game/types';
 import { TerrainRenderer } from './renderer/TerrainRenderer';
 import { PlayerRenderer } from './renderer/PlayerRenderer';
@@ -17,49 +13,43 @@ import { StatueRenderer } from './renderer/StatueRenderer';
 import { HUD } from './ui/HUD';
 import { LevelSelect } from './ui/LevelSelect';
 import { SaveManager } from './save/SaveManager';
+import { loadPlanAsGhost, saveManualReplay } from './save/ghosts';
+import { myScheme } from './save/replay';
 
 async function init() {
   const container = document.getElementById('game-container')!;
   container.focus();
 
-  // ─── Three.js WebGPU renderer ────────────────────────────────────
   const renderer = new THREE.WebGPURenderer({ antialias: true });
   await renderer.init();
-  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.setClearColor(new THREE.Color(0xc0c0ff));
   container.appendChild(renderer.domElement);
-  // Focus the container so it receives keyboard events
   container.focus();
-  // Click on the canvas also focuses the container
+
   renderer.domElement.addEventListener('click', () => {
     container.focus();
-    // Re-lock the pointer if the player clicks while first-person mode is on
     if (currentPhase === GamePhase.Playing && game.fpsMode) {
       renderer.domElement.requestPointerLock();
     }
   });
 
-  // ─── Scene ───────────────────────────────────────────────────────
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xc0c0ff);
 
-  // ─── Camera ──────────────────────────────────────────────────────
   const camera = new THREE.PerspectiveCamera(
-    60, window.innerWidth / window.innerHeight, 0.01, 100,
+    90,
+    window.innerWidth / window.innerHeight,
+    0.01,
+    200,
   );
   camera.position.set(5, 5, 5);
 
-  // Lights are only needed for lit materials; we now use unlit MeshBasicNodeMaterial everywhere.
-  // Keep a minimal ambient for any future lit elements.
-  const ambient = new THREE.AmbientLight(0xffffff, 0.4);
-  scene.add(ambient);
-
-  // ─── Subsystems ──────────────────────────────────────────────────
-  // Attach input to window so arrow keys are captured globally (keydown bubbles to window)
   const game = new GameStateManager();
   game.inputManager.attach(window);
+  const planning = new PlanningEngine();
   const terrain = new TerrainRenderer(scene);
   const playerRender = new PlayerRenderer(scene);
   const triRender = new TriangleRenderer(scene);
@@ -70,15 +60,27 @@ async function init() {
   const levelSelect = new LevelSelect(
     container,
     (idx) => startLevel(idx),
-    () => { /* back to menu */ },
+    () => {},
   );
 
   let currentPhase: GamePhase = GamePhase.Menu;
   let currentLevelIdx = 0;
   let justTransitioned = false;
   let levelInstance: LevelInstance | null = null;
+  let planningActive = false;
+  let viewReplay = false;
+  let runHistory = [] as ReturnType<typeof game.player.getState>[];
 
-  // ─── Level loading ───────────────────────────────────────────────
+  function syncGhosts(inst: LevelInstance, levelData: (typeof allLevels)[number]): void {
+    const savedGhosts = saveMgr.loadGhostsForLevel(levelData, true, true);
+    const planGhosts =
+      planning.plan.length > 1
+        ? [loadPlanAsGhost({ name: 'active-plan', cs: myScheme, plan: planning.plan }, levelData)]
+        : [];
+    const curState = game.getState().player;
+    playerRender.updateGhosts([...planGhosts, ...savedGhosts], curState.timer, curState.position, 5);
+  }
+
   function startLevel(idx: number) {
     terrain.dispose();
     playerRender.dispose();
@@ -89,30 +91,27 @@ async function init() {
     const state = game.getState();
     if (!state.level) return;
 
-    // Instantiate the level (parses triangles/statues, merges sublevels)
     levelInstance = new LevelInstance(state.level);
     levelInstance.init();
+    saveMgr.syncInstanceFromCanonical(levelInstance);
+    planning.initForLevel(levelInstance);
+    planning.computePlanTransform(levelInstance, window.innerWidth, window.innerHeight);
 
-    // Give the player's physics the runtime sublevels (C++ level::sublevels):
-    // without them, Multi-floor crashes cannot land on lower floors and goal
-    // checkers cannot see sublevel triangles (they count the merged list).
-    game.player.runtimeSubLevels = levelInstance.sublevels.map(s => s.data);
+    game.player.runtimeSubLevels = levelInstance.sublevels.map((s) => s.data);
+    runHistory = [state.player];
 
-    terrain.loadLevel(levelInstance.data);
+    terrain.loadLevel(levelInstance);
     playerRender.create();
     playerRender.setVisible(!game.fpsMode);
-    triRender.createTriangleMeshes(
-      levelInstance.triangles.map(t => [t.where[0], t.where[1]] as [number, number]),
-      levelInstance.data.surface,
-    );
-    statueRender.loadLevel(levelInstance.data);
+    triRender.loadTriangles(levelInstance.triangles);
+    statueRender.loadLevel(levelInstance);
 
-    // Set initial camera position near start
-    const player = state.player;
-    camCtrl.setPosition(player, levelInstance.data);
+    camCtrl.setPosition(state.player, levelInstance);
 
     currentLevelIdx = idx;
     currentPhase = GamePhase.Playing;
+    planningActive = false;
+    viewReplay = false;
     justTransitioned = false;
     hud.show();
     levelSelect.hide();
@@ -121,7 +120,20 @@ async function init() {
 
   function returnToMenu() {
     exitFpsMode();
+    if (levelInstance) {
+      const manual = saveManualReplay(runHistory);
+      if (manual) saveMgr.appendManualReplay(levelInstance.data, manual);
+      if (planning.plan.length > 1) {
+        saveMgr.appendPlanReplay(levelInstance.data, {
+          name: 'plan',
+          cs: myScheme,
+          plan: planning.plan,
+        });
+      }
+    }
     levelInstance = null;
+    planningActive = false;
+    viewReplay = false;
     terrain.dispose();
     playerRender.dispose();
     triRender.dispose();
@@ -134,7 +146,6 @@ async function init() {
     justTransitioned = false;
   }
 
-  // ─── Resize ──────────────────────────────────────────────────────
   window.addEventListener('resize', () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -143,36 +154,73 @@ async function init() {
     renderer.setSize(w, h);
     camCtrl.resize(w, h);
     hud.resize();
+    if (levelInstance) {
+      planning.computePlanTransform(levelInstance, w, h);
+    }
   });
 
-  // Attach OrbitControls to renderer canvas
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    if (currentPhase !== GamePhase.Playing || !planningActive || viewReplay || !levelInstance) return;
+    planning.handlePointer(levelInstance, e.clientX, e.clientY, true);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (currentPhase !== GamePhase.Playing || !planningActive || viewReplay || !levelInstance) return;
+    planning.handlePointer(levelInstance, e.clientX, e.clientY, (e.buttons & 1) === 1);
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (currentPhase !== GamePhase.Playing || !planningActive || viewReplay || !levelInstance) return;
+    planning.handlePointer(levelInstance, e.clientX, e.clientY, false);
+  });
+
+  renderer.domElement.addEventListener(
+    'wheel',
+    (e) => {
+      if (currentPhase !== GamePhase.Playing || !planningActive || viewReplay) return;
+      e.preventDefault();
+      planning.zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.2 : 1 / 1.2);
+    },
+    { passive: false },
+  );
+
   camCtrl.enableOrbitControls(renderer.domElement);
 
-  // Keyboard shortcut 'c' to toggle Free Orbit Camera
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'c' || e.key === 'C') {
-      camCtrl.toggleOrbitMode();
+    const k = e.key.toLowerCase();
+    if (currentPhase === GamePhase.Playing && planningActive && !viewReplay && levelInstance) {
+      if ((['p', 'a', 'm', 'i', 'd', 'l'] as PlanMode[]).includes(k as PlanMode)) {
+        planning.setMode(k as PlanMode, levelInstance);
+        return;
+      }
     }
-    // 's' toggles stepped display (C++ nilrider.cpp:793-796 stepped_display)
-    else if (e.key === 's' || e.key === 'S') {
+
+    if (k === 'c') camCtrl.toggleOrbitMode();
+    else if (k === 's') {
       terrain.setSteppedDisplay(terrain.getMode() !== 'stepped');
-    }
-    // 'l' toggles the levels (levellines) height-gradient display mode
-    // (C++ planning.cpp 'l' planning-mode visualization)
-    else if (e.key === 'l' || e.key === 'L') {
+      game.steppedDisplay = terrain.getMode() === 'stepped';
+    } else if (k === 'l') {
       terrain.setDisplayMode(terrain.getMode() === 'levels' ? 'plain' : 'levels');
-    }
-    // 'f' toggles the first-person walker mode (mouse look + WASD)
-    else if (e.key === 'f' || e.key === 'F') {
+    } else if (k === 'g') {
+      camCtrl.geodesicProjection = !camCtrl.geodesicProjection;
+    } else if (k === 'f') {
       toggleFpsMode();
+    } else if (k === 'm') {
+      if (currentPhase === GamePhase.Playing && levelInstance) {
+        planningActive = !planningActive;
+        viewReplay = false;
+        if (planningActive) planning.initForLevel(levelInstance);
+      }
+    } else if (k === 'r') {
+      if (currentPhase === GamePhase.Playing && planningActive) {
+        viewReplay = !viewReplay;
+      }
     }
   });
 
-  // ─── First-Person walker mode (F) ───────────────────────────────
   function toggleFpsMode(): void {
     if (currentPhase !== GamePhase.Playing) return;
     if (!game.fpsMode) {
-      // Sync walker yaw to the unicycle's heading, start at the player's feet
       game.fpsController.enterFrom(game.player);
       game.fpsMode = true;
       playerRender.setVisible(false);
@@ -191,14 +239,12 @@ async function init() {
     }
   }
 
-  // Mouse look while first-person mode is active (pointer-locked deltas)
   document.addEventListener('mousemove', (e) => {
     if (currentPhase !== GamePhase.Playing || !game.fpsMode) return;
     if (document.pointerLockElement !== renderer.domElement) return;
     game.fpsController.applyMouse(e.movementX, e.movementY);
   });
 
-  // ─── Game loop ───────────────────────────────────────────────────
   let lastTime = performance.now();
 
   function frame() {
@@ -209,33 +255,51 @@ async function init() {
     const input = game.inputManager.getState();
 
     if (currentPhase === GamePhase.Playing) {
-      // Update game logic
-      game.update(dt, input);
-      const state = game.getState();
+      const inst = levelInstance ?? undefined;
+      let state = game.getState();
 
-      // Update visuals
-      playerRender.update(state.player);
-      triRender.update(state.player.timer, state.player.collectedTriangles);
-      if (state.fpsMode) {
-        camCtrl.updateFps(
-          state.player,
-          game.fpsController.yaw,
-          game.fpsController.pitch,
-          game.fpsController.bob,
-          levelInstance?.data ?? undefined,
-        );
+      if (planningActive && !viewReplay && inst) {
+        planning.simulateForBudget(inst, 50);
+        const simState = planning.history[planning.history.length - 1] ?? state.player;
+        playerRender.update(simState);
+        syncGhosts(inst, inst.data);
+        triRender.update(simState.timer, simState.collectedTriangles);
+        camCtrl.update(simState, dt, inst);
+        hud.update({ ...state, player: simState });
       } else {
-        camCtrl.update(state.player, dt, levelInstance?.data ?? undefined);
-      }
-      hud.update(state);
+        game.update(dt, input);
+        state = game.getState();
+        runHistory.push(state.player);
+        planning.recordFrame(state.player);
 
-      // Handle phase transitions
+        playerRender.update(state.player);
+        if (inst) syncGhosts(inst, inst.data);
+        triRender.update(state.player.timer, state.player.collectedTriangles);
+        if (state.fpsMode) {
+          camCtrl.updateFps(
+            state.player,
+            game.fpsController.yaw,
+            game.fpsController.pitch,
+            game.fpsController.bob,
+            inst,
+          );
+        } else {
+          camCtrl.update(state.player, dt, inst);
+        }
+        hud.update(state);
+      }
+
       if (state.phase === GamePhase.Won) {
         currentPhase = GamePhase.Won;
         justTransitioned = true;
         exitFpsMode();
-        const totalScore = state.stars;
-        saveMgr.setStars(currentLevelIdx, Math.min(3, Math.ceil(totalScore / 200)));
+        planning.saveRun(currentLevelIdx);
+        if (levelInstance) {
+          saveMgr.recordInstanceGoal(levelInstance, 0, state.player.timer, planningActive ? 1 : 0);
+          const manual = saveManualReplay(runHistory);
+          if (manual) saveMgr.appendManualReplay(levelInstance.data, manual);
+        }
+        saveMgr.setStars(currentLevelIdx, Math.min(3, Math.ceil(state.stars / 200)));
         if (currentLevelIdx + 1 < allLevels.length) {
           saveMgr.unlockLevel(currentLevelIdx + 1);
         }
@@ -246,14 +310,15 @@ async function init() {
       }
     } else if (
       (currentPhase === GamePhase.Won || currentPhase === GamePhase.Lost) &&
-      input.anyKey && !justTransitioned
+      input.anyKey &&
+      !justTransitioned
     ) {
       returnToMenu();
     } else if (currentPhase === GamePhase.Won || currentPhase === GamePhase.Lost) {
       const state = game.getState();
       hud.update(state);
       playerRender.update(state.player);
-      camCtrl.update(state.player, dt);
+      camCtrl.update(state.player, dt, levelInstance ?? undefined);
       if (justTransitioned) justTransitioned = false;
     }
 
@@ -261,7 +326,6 @@ async function init() {
     requestAnimationFrame(frame);
   }
 
-  // ─── Start ───────────────────────────────────────────────────────
   levelSelect.show();
   const save = saveMgr.load();
   levelSelect.update(save.unlockedLevels, save.levelStars);
@@ -269,8 +333,5 @@ async function init() {
 
   requestAnimationFrame(frame);
 }
-
-// Need allLevels for level count check
-import { allLevels } from './data/levels';
 
 init().catch(console.error);
