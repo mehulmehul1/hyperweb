@@ -1,23 +1,16 @@
-/**
- * HUD — Nil Rider instruments overlay matching draw_instruments() in timestamp.cpp.
- *
- * Renders:
- *  - Clinometer (Green arrow = current slope, Grey line = camera tilt limit)
- *  - Compass (Blue arrow = heading angle / steering direction)
- *  - Speedometer (Red needle = kinetic energy v^2 / 2g)
- *  - Timer & Reversal counter
- *  - Triangle collection indicators
- *  - Goal indicators
- *  - Help / Legend overlay explaining Nil Rider physics and controls
- */
-
 import type { GameState } from '../game/types';
 
-/** Instrument radius in CSS pixels */
 const RAD = 36;
-
-/** Gravity constant for energy calculation */
 const GRAVITY = 1 / 16;
+
+export interface HudMeta {
+  loadedOrPlanned?: boolean;
+  planningActive?: boolean;
+  planMode?: string;
+  layerName?: string;
+  geodesic?: boolean;
+  extrasEnabled?: boolean;
+}
 
 export class HUD {
   private container: HTMLElement;
@@ -43,11 +36,14 @@ export class HUD {
   }
 
   resize(): void {
-    this.canvas.width = this.container.clientWidth * window.devicePixelRatio;
-    this.canvas.height = this.container.clientHeight * window.devicePixelRatio;
-    this.canvas.style.width = this.container.clientWidth + 'px';
-    this.canvas.style.height = this.container.clientHeight + 'px';
-    this.ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    const dpr = window.devicePixelRatio || 1;
+    const w = this.container.clientWidth;
+    const h = this.container.clientHeight;
+    this.canvas.width = Math.max(1, Math.floor(w * dpr));
+    this.canvas.height = Math.max(1, Math.floor(h * dpr));
+    this.canvas.style.width = `${w}px`;
+    this.canvas.style.height = `${h}px`;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   show(): void {
@@ -60,7 +56,7 @@ export class HUD {
     this.canvas.style.display = 'none';
   }
 
-  update(state: GameState): void {
+  update(state: GameState, meta: HudMeta = {}): void {
     if (!this.visible) return;
 
     const ctx = this.ctx;
@@ -74,13 +70,13 @@ export class HUD {
     const heading = player.headingAngle;
     const timer = player.timer;
     const vel = player.vel;
-    const energy = vel * vel / (2 * GRAVITY);
+    const energy = (vel * vel) / (2 * GRAVITY);
 
-    // ─── Controls & Physics Info Legend (Bottom Left) ───────────
+    // Controls & Physics Info Legend (Bottom Left)
     ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(15, h - 138, 310, 125);
+    ctx.fillRect(15, h - 138, 330, 125);
     ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-    ctx.strokeRect(15, h - 138, 310, 125);
+    ctx.strokeRect(15, h - 138, 330, 125);
 
     ctx.fillStyle = '#FFD500';
     ctx.font = 'bold 12px monospace';
@@ -90,29 +86,31 @@ export class HUD {
 
     ctx.fillStyle = '#CCCCCC';
     ctx.font = '11px sans-serif';
-    ctx.fillText('← / → (or A/D): Steer Heading Angle', 25, h - 113);
-    ctx.fillText('PageUp / PageDown: Tilt Camera View', 25, h - 98);
-    ctx.fillText('C: Toggle Free Orbit Camera', 25, h - 83);
-    ctx.fillText('B: Reverse Time (Rewind)', 25, h - 68);
-    ctx.fillText('F: Toggle First-Person / Unicycle', 25, h - 53);
+    ctx.fillText('Left / Right (A/D): Steer | PageUp / PageDown: Slope', 25, h - 113);
+    ctx.fillText('P: Pause | B: Rewind | R: Replay | V/Esc: Menu', 25, h - 98);
+    ctx.fillText('M: Planning (p/a/m/i/d/l) | S: Stepped | L: Levels', 25, h - 83);
+    ctx.fillText('G: Geodesic/Constant-Dir Toggle', 25, h - 68);
+    ctx.fillText(
+      meta.extrasEnabled
+        ? 'EXTRAS ON: C Orbit | F Walker'
+        : 'EXTRAS OFF (toggle in Menu for C/F)',
+      25,
+      h - 53,
+    );
     ctx.fillStyle = '#88CCFF';
     ctx.fillText('Gravity powers the unicycle! Stay on the track.', 25, h - 36);
 
-    // ─── First-Person Mode Tag (Top Center) ───────────
-    if (state.fpsMode) {
+    if (state.fpsMode && meta.extrasEnabled) {
       ctx.fillStyle = '#88CCFF';
       ctx.font = 'bold 14px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('FIRST-PERSON WALKER', w / 2, h - 18);
+      ctx.fillText('FIRST-PERSON WALKER (EXTRAS)', w / 2, h - 18);
     }
 
-    // Instrument center baseline (Top Left)
     const cy = RAD + 25;
 
-    // ─── 1. COMPASS (Left instrument) ───────────────────────────
+    // 1. COMPASS
     const compX = RAD + 25;
-
-    // Outer dial circle
     ctx.beginPath();
     ctx.arc(compX, cy, RAD, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(0,0,0,0.4)';
@@ -121,14 +119,9 @@ export class HUD {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Direction arrow (Blue = heading angle)
     ctx.save();
     ctx.translate(compX, cy);
-    // In Canvas 2D: 0 is right (+X), PI/2 is down (+Y).
-    // Heading 0 = forward (+X). -heading rotates CCW.
     ctx.rotate(-heading);
-
-    // Blue pointer triangle pointing forward (+X)
     ctx.beginPath();
     ctx.moveTo(RAD * 0.85, 0);
     ctx.lineTo(0, -RAD * 0.3);
@@ -140,7 +133,6 @@ export class HUD {
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    // White tail triangle pointing back (-X)
     ctx.beginPath();
     ctx.moveTo(-RAD * 0.85, 0);
     ctx.lineTo(0, -RAD * 0.3);
@@ -151,19 +143,16 @@ export class HUD {
     ctx.stroke();
     ctx.restore();
 
-    // Compass Label
     ctx.fillStyle = '#66AAFF';
     ctx.font = 'bold 10px monospace';
     ctx.textAlign = 'center';
     ctx.fillText('COMPASS', compX, cy + RAD + 14);
     ctx.fillStyle = '#AAAAAA';
     ctx.font = '9px monospace';
-    ctx.fillText(`${(heading * 180 / Math.PI).toFixed(0)}°`, compX, cy + RAD + 26);
+    ctx.fillText(`${((heading * 180) / Math.PI).toFixed(0)}°`, compX, cy + RAD + 26);
 
-    // ─── 2. CLINOMETER (Middle instrument) ──────────────────────
+    // 2. CLINOMETER
     const clinX = compX + RAD * 2.8;
-
-    // Arc from -90° to +90°
     ctx.beginPath();
     ctx.arc(clinX, cy, RAD, Math.PI * 0.5, Math.PI * 1.5, true);
     ctx.fillStyle = 'rgba(0,0,0,0.4)';
@@ -172,7 +161,6 @@ export class HUD {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Zero-slope horizontal line
     ctx.beginPath();
     ctx.moveTo(clinX - RAD, cy);
     ctx.lineTo(clinX + RAD, cy);
@@ -180,7 +168,6 @@ export class HUD {
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    // Grey line — camera min_gfx_slope tilt
     ctx.save();
     ctx.translate(clinX, cy);
     ctx.rotate(-gfxSlope);
@@ -192,11 +179,9 @@ export class HUD {
     ctx.stroke();
     ctx.restore();
 
-    // Green arrow — current slope
     ctx.save();
     ctx.translate(clinX, cy);
     ctx.rotate(-slope);
-
     ctx.beginPath();
     ctx.moveTo(RAD * 0.85, 0);
     ctx.lineTo(RAD * 0.3, -RAD * 0.25);
@@ -209,19 +194,16 @@ export class HUD {
     ctx.stroke();
     ctx.restore();
 
-    // Clinometer Label
     ctx.fillStyle = '#40C040';
     ctx.font = 'bold 10px monospace';
     ctx.textAlign = 'center';
     ctx.fillText('CLINOMETER', clinX, cy + RAD + 14);
     ctx.fillStyle = '#AAAAAA';
     ctx.font = '9px monospace';
-    ctx.fillText(`Slope: ${(slope * 180 / Math.PI).toFixed(1)}°`, clinX, cy + RAD + 26);
+    ctx.fillText(`Slope: ${((slope * 180) / Math.PI).toFixed(1)}°`, clinX, cy + RAD + 26);
 
-    // ─── 3. SPEEDOMETER (Right instrument) ─────────────────────
+    // 3. SPEEDOMETER
     const speedX = clinX + RAD * 2.8;
-
-    // Circle dial
     ctx.beginPath();
     ctx.arc(speedX, cy, RAD, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(0,0,0,0.4)';
@@ -230,19 +212,14 @@ export class HUD {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Logarithmic dial mapping matching C++ e_to_angle(e)
-    const e_to_angle = (e: number) => 135 * Math.PI / 180 - 3 * Math.atan(e / 10);
-
-    // Matches C++ timestamp.cpp short_lines: 2..9, 30..100, 200..1000
+    const eToAngle = (e: number) => (135 * Math.PI) / 180 - 3 * Math.atan(e / 10);
     const shortLines = [2, 3, 4, 6, 7, 8, 9, 30, 40, 60, 70, 80, 90, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
     const longLines = [0, 1, 5, 10, 20, 50];
 
     ctx.strokeStyle = 'rgba(255,255,255,0.4)';
     ctx.lineWidth = 1;
-
-    // C++ draws short ticks from radius .95 to .85 (of the dial radius)
     for (const hVal of shortLines) {
-      const a = e_to_angle(hVal);
+      const a = eToAngle(hVal);
       ctx.beginPath();
       ctx.moveTo(speedX - Math.sin(a) * RAD * 0.95, cy - Math.cos(a) * RAD * 0.95);
       ctx.lineTo(speedX - Math.sin(a) * RAD * 0.85, cy - Math.cos(a) * RAD * 0.85);
@@ -252,31 +229,19 @@ export class HUD {
     ctx.font = '8px monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-
-    // C++ draws long ticks from radius .95 to .75, labels at .65
     for (const hVal of longLines) {
-      const a = e_to_angle(hVal);
+      const a = eToAngle(hVal);
       ctx.beginPath();
       ctx.moveTo(speedX - Math.sin(a) * RAD * 0.95, cy - Math.cos(a) * RAD * 0.95);
       ctx.lineTo(speedX - Math.sin(a) * RAD * 0.75, cy - Math.cos(a) * RAD * 0.75);
       ctx.stroke();
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(
-        hVal.toString(),
-        speedX - Math.sin(a) * RAD * 0.65,
-        cy - Math.cos(a) * RAD * 0.65,
-      );
+      ctx.fillText(hVal.toString(), speedX - Math.sin(a) * RAD * 0.65, cy - Math.cos(a) * RAD * 0.65);
     }
 
-    // Red needle
     ctx.save();
     ctx.translate(speedX, cy);
-    const needleAngle = e_to_angle(energy);
-    // needle tip (0,-RAD*0.85) must land on the ticks, whose screen direction is
-    // (-sin a, -cos a) — matches C++ spin(a)·(0,-rad) with cspin's transposed matrix.
-    // rotate(-a) achieves that; rotate(-a + PI/2) put the needle 90° off.
-    ctx.rotate(-needleAngle);
-
+    ctx.rotate(-eToAngle(energy));
     ctx.beginPath();
     ctx.moveTo(0, -RAD * 0.85);
     ctx.lineTo(3, 0);
@@ -286,7 +251,6 @@ export class HUD {
     ctx.fill();
     ctx.restore();
 
-    // Speedometer Label
     ctx.fillStyle = '#FF6666';
     ctx.font = 'bold 10px monospace';
     ctx.textAlign = 'center';
@@ -295,7 +259,7 @@ export class HUD {
     ctx.font = '9px monospace';
     ctx.fillText(`v=${vel.toFixed(2)}`, speedX, cy + RAD + 26);
 
-    // ─── Off Track / Airborne Void Banner ───────────────────────
+    // Off-track banner
     if (!player.onSurface) {
       ctx.fillStyle = 'rgba(200, 0, 0, 0.85)';
       ctx.fillRect(w / 2 - 220, 20, 440, 45);
@@ -310,45 +274,45 @@ export class HUD {
       ctx.fillText('FELL OFF TRACK INTO THE VOID!', w / 2, 26);
       ctx.fillStyle = '#FFD500';
       ctx.font = '12px sans-serif';
-      ctx.fillText("Hold 'B' to Rewind Time | Press 'R' to Restart", w / 2, 46);
+      ctx.fillText("Hold 'B' to Rewind Time | Press 'V' or 'Esc' for Menu", w / 2, 46);
     }
 
-    // ─── Timer (Top Right) ──────────────────────────────────────
-    const timerStr = this.formatTimer(timer);
+    // Timer & replay/reversal badge (Top Right)
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 28px monospace';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'top';
-    ctx.fillText(timerStr, w - 20, 15);
+    ctx.fillText(this.formatTimer(timer), w - 20, 15);
 
-    // ─── Reversals (Top Right below timer) ─────────────────────
-    if (state.reversals > 0) {
+    const badge = meta.loadedOrPlanned
+      ? 'R'
+      : state.reversals > 0
+        ? `+${state.reversals}`
+        : '';
+    if (badge) {
       ctx.fillStyle = '#FFD500';
       ctx.font = 'bold 16px monospace';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'top';
-      ctx.fillText(`Reversals: +${state.reversals}`, w - 20, 48);
+      ctx.fillText(badge, w - 20, 48);
     }
 
-    // ─── Triangle indicators (Top Right) ────────────────────────
-    let tid = 0;
-    const triXBase = w - 180;
-    const triYBase = 80;
+    if (meta.planningActive) {
+      ctx.fillStyle = '#88CCFF';
+      ctx.font = 'bold 12px monospace';
+      const layerTag = meta.layerName ? ` · ${meta.layerName}` : '';
+      ctx.fillText(`PLAN [${meta.planMode ?? 'p'}]${layerTag}`, w - 20, 70);
+    }
 
+    // Triangle indicators
+    const triXBase = w - 180;
+    const triYBase = 92;
     for (let i = 0; i < state.triangleCount && i < 20; i++) {
       const have = (player.collectedTriangles & (1 << i)) !== 0;
-      const tY2 = triYBase + (tid % 2) * 16;
+      const tY2 = triYBase + (i % 2) * 16;
       const tX2 = triXBase + Math.floor(i / 2) * 22;
-
       ctx.beginPath();
       const ts = 7;
-      if (have) {
-        ctx.fillStyle = '#FFD500';
-        ctx.strokeStyle = '#FFFFFF';
-      } else {
-        ctx.fillStyle = 'rgba(255,255,255,0.15)';
-        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
-      }
+      ctx.fillStyle = have ? '#FFD500' : 'rgba(255,255,255,0.15)';
+      ctx.strokeStyle = have ? '#FFFFFF' : 'rgba(255,255,255,0.3)';
       ctx.moveTo(tX2, tY2 - ts);
       ctx.lineTo(tX2 + ts, tY2 + ts / 2);
       ctx.lineTo(tX2 - ts, tY2 + ts / 2);
@@ -361,7 +325,7 @@ export class HUD {
   private formatTimer(t: number): string {
     const min = Math.floor(t / 60);
     const sec = Math.floor(t % 60);
-    const ms = Math.floor((t % 1) * 100);
-    return `${min}:${sec.toString().padStart(2, '0')}.${ms.toString().padStart(2, '0')}`;
+    const cs = Math.floor((t % 1) * 100);
+    return `${min}:${sec.toString().padStart(2, '0')}.${cs.toString().padStart(2, '0')}`;
   }
 }
