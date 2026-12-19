@@ -1,7 +1,17 @@
 /**
- * SaveData interface — matches src/game/types.ts once that file exists.
- * Duplicated here to avoid cross-module coupling during bootstrap.
+ * SaveManager — localStorage persistence + upstream NilRider v2.0 text import/export.
  */
+
+import { allLevels } from '../data/levels';
+import type { LevelData } from '../data/levels';
+import type { LevelInstance } from '../game/LevelInstance';
+import type { hyperpoint } from '../math/hyperpoint';
+import { loadAllGhosts } from './ghosts';
+import type { Ghost, ManualReplay, PlanReplay } from './replay';
+import { myScheme } from './replay';
+import { parseSave, serializeSave } from './SaveFile';
+import type { LevelSaveData, SaveFileData } from './SaveFile';
+
 export interface SaveData {
   /** Star rating per level (0 = not played, 1–3). 14 elements. */
   levelStars: number[];
@@ -12,6 +22,7 @@ export interface SaveData {
 }
 
 const STORAGE_KEY = 'nilrider_save';
+const TEXT_STORAGE_KEY = 'nilrider_save_v2_text';
 const LEVEL_COUNT = 14;
 
 function defaultSaveData(): SaveData {
@@ -33,15 +44,30 @@ function isStorageAvailable(): boolean {
   }
 }
 
+function ensureLevelSaveEntry(data: SaveFileData, level: LevelData): LevelSaveData {
+  let entry = data.levels.find((l) => l.level.name === level.name);
+  if (!entry) {
+    const zero = level.goals.map(() => 0);
+    entry = {
+      level,
+      records: [[...zero], [...zero]],
+      manualReplays: [],
+      planReplays: [],
+    };
+    data.levels.push(entry);
+  }
+  return entry;
+}
+
 export class SaveManager {
   private memoryCache: SaveData | null = null;
+  private canonicalCache: SaveFileData | null = null;
   private storageAvailable: boolean;
 
   constructor() {
     this.storageAvailable = isStorageAvailable();
   }
 
-  /** Serialize data to JSON and persist to localStorage. */
   save(data: SaveData): void {
     this.memoryCache = data;
     if (!this.storageAvailable) return;
@@ -52,7 +78,6 @@ export class SaveManager {
     }
   }
 
-  /** Read persisted data, parse, and return. Falls back to defaults. */
   load(): SaveData {
     if (this.memoryCache) return this.memoryCache;
 
@@ -68,7 +93,6 @@ export class SaveManager {
         return this.memoryCache;
       }
       const parsed = JSON.parse(raw) as SaveData;
-      // Validate shape — if corrupted, reset
       if (
         !Array.isArray(parsed.levelStars) ||
         parsed.levelStars.length !== LEVEL_COUNT ||
@@ -79,7 +103,6 @@ export class SaveManager {
         this.memoryCache = defaultSaveData();
         return this.memoryCache;
       }
-      // Ensure all levels unlocked
       parsed.unlockedLevels = Array.from({ length: LEVEL_COUNT }, (_, i) => i);
       this.memoryCache = parsed;
       return this.memoryCache;
@@ -89,7 +112,6 @@ export class SaveManager {
     }
   }
 
-  /** Unlock a level by index if not already unlocked. */
   unlockLevel(index: number): SaveData {
     const data = this.load();
     if (!data.unlockedLevels.includes(index)) {
@@ -99,10 +121,6 @@ export class SaveManager {
     return data;
   }
 
-  /**
-   * Set star rating for a level — keeps the higher of current and new.
-   * Returns the updated data.
-   */
   setStars(levelIndex: number, stars: number): SaveData {
     const data = this.load();
     if (levelIndex >= 0 && levelIndex < LEVEL_COUNT) {
@@ -112,10 +130,6 @@ export class SaveManager {
     return data;
   }
 
-  /**
-   * Set best time for a level — keeps the lower (faster) time.
-   * Pass `null` to clear. Returns the updated data.
-   */
   setBestTime(levelIndex: number, time: number | null): SaveData {
     const data = this.load();
     if (levelIndex >= 0 && levelIndex < LEVEL_COUNT) {
@@ -132,14 +146,113 @@ export class SaveManager {
     return data;
   }
 
-  /** Clear all persisted save data and reset in-memory cache. */
   reset(): void {
     this.memoryCache = null;
+    this.canonicalCache = null;
     if (!this.storageAvailable) return;
     try {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(TEXT_STORAGE_KEY);
     } catch {
       // Silently ignore
     }
+  }
+
+  // ─── Canonical NilRider v2.0 text save/load ───────────────────
+
+  loadCanonical(levels: LevelData[] = allLevels): SaveFileData {
+    if (this.canonicalCache) return this.canonicalCache;
+    if (this.storageAvailable) {
+      try {
+        const raw = localStorage.getItem(TEXT_STORAGE_KEY);
+        if (raw) {
+          this.canonicalCache = parseSave(raw, levels);
+          return this.canonicalCache;
+        }
+      } catch {
+        // Fall through to empty canonical state
+      }
+    }
+    this.canonicalCache = { version: '2.0', levels: [], warnings: [] };
+    return this.canonicalCache;
+  }
+
+  saveCanonical(data: SaveFileData): string {
+    this.canonicalCache = data;
+    const text = serializeSave(data);
+    if (this.storageAvailable) {
+      try {
+        localStorage.setItem(TEXT_STORAGE_KEY, text);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    return text;
+  }
+
+  exportSaveText(levels: LevelData[] = allLevels): string {
+    return serializeSave(this.loadCanonical(levels));
+  }
+
+  importSaveText(text: string, levels: LevelData[] = allLevels): SaveFileData {
+    const parsed = parseSave(text, levels);
+    this.saveCanonical(parsed);
+    return parsed;
+  }
+
+  getLevelSave(level: LevelData): LevelSaveData | undefined {
+    return this.loadCanonical().levels.find((l) => l.level.name === level.name);
+  }
+
+  syncInstanceFromCanonical(inst: LevelInstance): LevelSaveData | undefined {
+    const entry = this.getLevelSave(inst.data);
+    if (!entry) return undefined;
+
+    const goalCount = inst.data.goals.length;
+    inst.records = [
+      Array.from({ length: goalCount }, (_, i) => entry.records[0]?.[i] ?? 0),
+      Array.from({ length: goalCount }, (_, i) => entry.records[1]?.[i] ?? 0),
+    ];
+    return entry;
+  }
+
+  recordInstanceGoal(inst: LevelInstance, gid: number, score: number, planningMode: 0 | 1): void {
+    inst.recordGoal(gid, score, planningMode);
+    const data = this.loadCanonical();
+    const entry = ensureLevelSaveEntry(data, inst.data);
+    entry.records[0] = [...inst.records[0]];
+    entry.records[1] = [...inst.records[1]];
+    this.saveCanonical(data);
+  }
+
+  appendManualReplay(level: LevelData, replay: ManualReplay): void {
+    const data = this.loadCanonical();
+    const entry = ensureLevelSaveEntry(data, level);
+    entry.manualReplays.push({
+      ...replay,
+      cs: { ...replay.cs },
+      headings: replay.headings.map((h) => [h[0], h[1]] as [number, number]),
+    });
+    this.saveCanonical(data);
+  }
+
+  appendPlanReplay(level: LevelData, replay: PlanReplay): void {
+    const data = this.loadCanonical();
+    const entry = ensureLevelSaveEntry(data, level);
+    entry.planReplays.push({
+      name: replay.name || 'plan',
+      cs: { ...myScheme, ...replay.cs },
+      plan: replay.plan.map((pt) => ({
+        at: [...pt.at] as hyperpoint,
+        vel: [...pt.vel] as hyperpoint,
+      })),
+    });
+    this.saveCanonical(data);
+  }
+
+  loadGhostsForLevel(level: LevelData, wantPlan = true, wantManual = true): Ghost[] {
+    const entry = this.getLevelSave(level);
+    if (!entry) return [];
+    return loadAllGhosts(level, entry.planReplays, entry.manualReplays, wantPlan, wantManual);
   }
 }
