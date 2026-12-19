@@ -1,0 +1,10036 @@
+{
+ "meta": {
+  "source": "HyperRogue 13.1l rogueviz/nilrider/levels.cpp",
+  "levels": 14,
+  "tps": 1000,
+  "gravity": 0.0625,
+  "slope_eps": 0.01,
+  "whrad": 0.050000000000000003,
+  "whdist": 0.5,
+  "min_gfx_slope": 1.5707963267948966
+ },
+ "colors": {
+  "bcols": {
+   " ": {
+    "value": -15724528,
+    "hex": "ff101010"
+   },
+   "!": {
+    "value": -16777216,
+    "hex": "ff000000"
+   },
+   "2": {
+    "value": -12566464,
+    "hex": "ff404040"
+   },
+   "4": {
+    "value": -8355712,
+    "hex": "ff808080"
+   },
+   "6": {
+    "value": -4144960,
+    "hex": "ffc0c0c0"
+   },
+   "F": {
+    "value": -8372224,
+    "hex": "ff804000"
+   },
+   "W": {
+    "value": -1,
+    "hex": "ffffffff"
+   },
+   "Y": {
+    "value": -128,
+    "hex": "ffffff80"
+   },
+   "b": {
+    "value": -8372224,
+    "hex": "ff804000"
+   },
+   "f": {
+    "value": -10473472,
+    "hex": "ff603000"
+   },
+   "g": {
+    "value": -16744448,
+    "hex": "ff008000"
+   },
+   "h": {
+    "value": -14639072,
+    "hex": "ff20a020"
+   },
+   "l": {
+    "value": -16777024,
+    "hex": "ff0000c0"
+   },
+   "r": {
+    "value": -49088,
+    "hex": "ffff4040"
+   },
+   "u": {
+    "value": -12566273,
+    "hex": "ff4040ff"
+   },
+   "y": {
+    "value": -4145088,
+    "hex": "ffc0c040"
+   }
+  },
+  "submaps": {
+   "*": [
+    "WWWWWW WW WWWWWW",
+    "W              W",
+    "W              W",
+    "W              W",
+    "W              W",
+    "W      rr       W",
+    "       rr       ",
+    "W     r  r     W",
+    "W     r  r     W",
+    "     r    r     ",
+    "W    r    r    W",
+    "W   rrrrrrrr   W",
+    "W              W",
+    "W              W",
+    "W              W",
+    "WWWWWW WW WWWWWW"
+   ],
+   "+": [
+    "gh     WW     gh",
+    "hg     WW     hg",
+    "       WW       ",
+    "                ",
+    "                ",
+    "       WW       ",
+    "       WW       ",
+    "WWW  WWWWWW  WWW",
+    "WWW  WWWWWW  WWW",
+    "       WW       ",
+    "       WW       ",
+    "                ",
+    "                ",
+    "       WW       ",
+    "gh     WW     gh",
+    "hg     WW     hg"
+   ],
+   "-": [
+    "ghghghghghghghgh",
+    "hghghghghghghghg",
+    "                ",
+    "                ",
+    "                ",
+    "                ",
+    "                ",
+    "WWW  WWWWWW  WWW",
+    "WWW  WWWWWW  WWW",
+    "                ",
+    "                ",
+    "                ",
+    "                ",
+    "                ",
+    "ghghghghghghghgh",
+    "hghghghghghghghg"
+   ],
+   "G": [
+    "ghghghghghghghgh",
+    "hghghghghghWhghg",
+    "ghghrhghghWlWhgh",
+    "hghrWrhghghWhghg",
+    "ghghrhghghghghgh",
+    "hghghghghghghghg",
+    "ghghghghghghghgh",
+    "hghghghlhghghghg",
+    "ghghghlWlhghghgh",
+    "hghghghlhghghghg",
+    "ghghghghghghgrgh",
+    "hghglghghghgrWrg",
+    "ghglWlghghghgrgh",
+    "hghglghghghghghg",
+    "ghghghghghghghgh",
+    "hghghghghghghghg"
+   ],
+   "T": [
+    "WWWWWWWWWWWWWWWW",
+    "WYYYYYYYYYYYYYYW",
+    "WYyyyyyyyyyyyyYW",
+    "WYyYYYYYYYYYYyYW",
+    "WYyYyyyyyyyyYyYW",
+    "WYyYyYYYYYYyYyYW",
+    "WYyYyYyyyyYyYyYW",
+    "WYyYyYyYYyYyYyYW",
+    "WYyYyYyYYyYyYyYW",
+    "WYyYyYyyyyYyYyYW",
+    "WYyYyYYYYYYyYyYW",
+    "WYyYyyyyyyyyYyYW",
+    "WYyYYYYYYYYYYyYW",
+    "WYyyyyyyyyyyyyYW",
+    "WYYYYYYYYYYYYYYW",
+    "WWWWWWWWWWWWWWWW"
+   ],
+   "V": [
+    "WWWWWWWWWWWWWWWW",
+    "WrrrrrrrrrrrrrrW",
+    "WrbbrbbrrbbrbbrW",
+    "WrbbrbbrrbbrbbrW",
+    "WrrrrrrrrrrrrrrW",
+    "WrbbrbbrrbbrbbrW",
+    "WrbbrbbrrbbrbbrW",
+    "WrrrrrrrrrrrrrrW",
+    "WrrrrrrrrrrrrrrW",
+    "WrbbrbbrrbbrbbrW",
+    "WrbbrbbrrbbrbbrW",
+    "WrrrrrrrrrrrrrrW",
+    "WrbbrbbrrbbrbbrW",
+    "WrbbrbbrrbbrbbrW",
+    "WrrrrrrrrrrrrrrW",
+    "WWWWWWWWWWWWWWWW"
+   ],
+   "b": [
+    "                ",
+    " rrr rrr rrr rrr",
+    "                ",
+    "rr rrr rrr rrr r",
+    "                ",
+    " rrr rrr rrr rrr",
+    "                ",
+    "rr rrr rrr rrr r",
+    "                ",
+    " rrr rrr rrr rrr",
+    "                ",
+    "rr rrr rrr rrr r",
+    "                ",
+    " rrr rrr rrr rrr",
+    "                ",
+    "rr rrr rrr rrr r"
+   ],
+   "f": [
+    "FfFfFfFfFfFfFfFf",
+    "fFfFfFfFfFfFfFfF",
+    "FfFfFfFfFfFfFfFf",
+    "fFfFfFfFfFfFfFfF",
+    "FfFfFfFfFfFfFfFf",
+    "fFfFfFfFfFfFfFfF",
+    "FfFfFfFfFfFfFfFf",
+    "fFfFfFfFfFfFfFfF",
+    "FfFfFfFfFfFfFfFf",
+    "fFfFfFfFfFfFfFfF",
+    "FfFfFfFfFfFfFfFf",
+    "fFfFfFfFfFfFfFfF",
+    "FfFfFfFfFfFfFfFf",
+    "fFfFfFfFfFfFfFfF",
+    "FfFfFfFfFfFfFfFf",
+    "fFfFfFfFfFfFfFfF"
+   ],
+   "g": [
+    "ghghghghghghghgh",
+    "hghghghghghghghg",
+    "ghghghghghghghgh",
+    "hghghghghghghghg",
+    "ghghghghghghghgh",
+    "hghghghghghghghg",
+    "ghghghghghghghgh",
+    "hghghghghghghghg",
+    "ghghghghghghghgh",
+    "hghghghghghghghg",
+    "ghghghghghghghgh",
+    "hghghghghghghghg",
+    "ghghghghghghghgh",
+    "hghghghghghghghg",
+    "ghghghghghghghgh",
+    "hghghghghghghghg"
+   ],
+   "l": [
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll",
+    "llllllllllllllll"
+   ],
+   "o": [
+    "WWWWWWWWWWWWWWWW",
+    "W22222222222222W",
+    "W22222666622222W",
+    "W22266222266222W",
+    "W22622222222622W",
+    "W22622222222622W",
+    "W26222222222262W",
+    "W262222WW222262W",
+    "W262222WW222262W",
+    "W26222222222262W",
+    "W22622222222622W",
+    "W22622222222622W",
+    "W22266222266222W",
+    "W22222666622222W",
+    "W22222222222222W",
+    "WWWWWWWWWWWWWWWW"
+   ],
+   "r": [
+    "rrrrrrrrrrrrrrru",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "ubbbbbbbbbbbbbbu",
+    "urrrrrrrrrrrrrrr"
+   ],
+   "x": [
+    "WWWWWWWWWWWWWWWW",
+    "W22222222222222W",
+    "W22222222222222W",
+    "W22222222222222W",
+    "W22222222222222W",
+    "W22222222222222W",
+    "W22222622622222W",
+    "W222222rW222222W",
+    "W222222Wr222222W",
+    "W22222622622222W",
+    "W22222222222222W",
+    "W22222222222222W",
+    "W22222222222222W",
+    "W22222222222222W",
+    "W22222222222222W",
+    "WWWWWWWWWWWWWWWW"
+   ],
+   "|": [
+    "gh     WW     gh",
+    "hg     WW     hg",
+    "gh     WW     gh",
+    "hg            hg",
+    "gh            gh",
+    "hg     WW     hg",
+    "gh     WW     gh",
+    "hg     WW     hg",
+    "gh     WW     gh",
+    "hg     WW     hg",
+    "gh     WW     gh",
+    "hg            hg",
+    "gh            gh",
+    "hg     WW     hg",
+    "gh     WW     gh",
+    "hg     WW     hg"
+   ],
+   "~": [
+    "WWWWWWWWWWWWWWWW",
+    "6WWWWWWWWWWWWWWW",
+    "6WWWWWYWWWWWWWWW",
+    "6WWWWWWWWWWWWWWW",
+    "6WYWWWWWWWYWWWWW",
+    "WWWWWWWWWWWWWWWW",
+    "6WWWWWWWWWWWWWWW",
+    "6WWWWWWWWWWWWWWW",
+    "6WWWWWWYWWWWWWWW",
+    "6WWWWWWWWWWWWYWW",
+    "WWWWWWWWWWWWWWWW",
+    "6WWYWWWWWWWWWWWW",
+    "6WWWWWWWWWWWWWWW",
+    "6WWWWWWWWWYWWWWW",
+    "6WWWWWWWWWWWWWWW",
+    "WWWWWWWWWWWWWWWW"
+   ]
+  }
+ },
+ "levels": [
+  {
+   "name": "Trying to be horizontal",
+   "hotkey": "r",
+   "flags": 0,
+   "stars_needed": 0,
+   "minx": -7.5,
+   "miny": 7.5,
+   "maxx": 7.5,
+   "maxy": -7.5,
+   "startx": 6,
+   "starty": 6,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 15,
+   "cols": 15,
+   "map_tiles": [
+    "ggggggggggggggg",
+    "ggggggfffgggggg",
+    "ggggggfffgggggg",
+    "gggg|ggggg|gggg",
+    "ggg-*-----*-ggg",
+    "gggg|ggggf|gggg",
+    "ggGg|g+ggg|grgG",
+    "gGgg|g|xgo|gggg",
+    "ggGg|g|ggg|grgg",
+    "gggg|g|ggg|gggg",
+    "gg--*-+---*--gg",
+    "gggg|ggggg|gggg",
+    "gggggggGGgggggg",
+    "ggggggggggggggg",
+    "ggggggggggggggg"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shape": "shGeostatue",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1.5
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      2,
+      0,
+      1.5,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 4,
+     "y": 4,
+     "which": "Trying to be horizontal",
+     "where": [
+      -3,
+      3,
+      0.63749999999999996,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 10,
+     "y": 4,
+     "which": "Trying to be horizontal",
+     "where": [
+      3,
+      3,
+      0.63749999999999996,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 4,
+     "y": 10,
+     "which": "Trying to be horizontal",
+     "where": [
+      -3,
+      -3,
+      0.63749999999999996,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 10,
+     "y": 10,
+     "which": "Trying to be horizontal",
+     "where": [
+      3,
+      -3,
+      0.63749999999999996,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     -1,
+     1,
+     0,
+     1
+    ],
+    "heading_angle": -3.944444109507165,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 4259648,
+     "desc": "Collect all the triangles in below 60 seconds",
+     "achievement_name": "ROTPLANE",
+     "leaderboard_name": "Trying to be horizontal",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 843.80165289256195
+      },
+      {
+       "t": 10,
+       "sa": 616.52892561983481
+      },
+      {
+       "t": 30,
+       "sa": 285.95041322314046
+      },
+      {
+       "t": 38,
+       "sa": 200
+      },
+      {
+       "t": 45,
+       "sa": 146.48760330578511
+      },
+      {
+       "t": 60,
+       "sa": 100
+      },
+      {
+       "t": 75,
+       "sa": 59.45945945945946
+      },
+      {
+       "t": 100,
+       "sa": 35.483870967741929
+      },
+      {
+       "t": -8,
+       "sa": 1055.3719008264461
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 16766208,
+     "desc": "Collect all the triangles in below 38 seconds",
+     "achievement_name": "ROTPLANE2",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 843.80165289256195
+      },
+      {
+       "t": 10,
+       "sa": 616.52892561983481
+      },
+      {
+       "t": 30,
+       "sa": 285.95041322314046
+      },
+      {
+       "t": 38,
+       "sa": 200
+      },
+      {
+       "t": 45,
+       "sa": 146.48760330578511
+      },
+      {
+       "t": 60,
+       "sa": 100
+      },
+      {
+       "t": 75,
+       "sa": 59.45945945945946
+      },
+      {
+       "t": 100,
+       "sa": 35.483870967741929
+      },
+      {
+       "t": -8,
+       "sa": 1055.3719008264461
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 2.125,
+     "mapy": 2.125,
+     "point": [
+      -5.375,
+      5.375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 2.6875
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 2.125,
+     "point": [
+      -1.625,
+      5.375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      5.875,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.75
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 2.125,
+     "point": [
+      2.125,
+      5.375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      9.625,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.875
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 2.125,
+     "point": [
+      5.875,
+      5.375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      13.375,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 2.8125
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 5.875,
+     "point": [
+      -5.375,
+      1.625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.75
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 5.875,
+     "point": [
+      -1.625,
+      1.625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      5.875,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.8125
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 5.875,
+     "point": [
+      2.125,
+      1.625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      9.625,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      5,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 5.875,
+     "point": [
+      5.875,
+      1.625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      13.375,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.875
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 9.625,
+     "point": [
+      -5.375,
+      -2.125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.875
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 9.625,
+     "point": [
+      -1.625,
+      -2.125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      5.875,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 9.625,
+     "point": [
+      2.125,
+      -2.125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      9.625,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.0625
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 9.625,
+     "point": [
+      5.875,
+      -2.125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      13.375,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 2
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 13.375,
+     "point": [
+      -5.375,
+      -5.875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 2.8125
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 13.375,
+     "point": [
+      -1.625,
+      -5.875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      5.875,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.875
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 13.375,
+     "point": [
+      2.125,
+      -5.875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      9.625,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 2
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 13.375,
+     "point": [
+      5.875,
+      -5.875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      13.375,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 2.9375
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 0,
+   "sublevels": []
+  },
+  {
+   "name": "A Long Track",
+   "hotkey": "l",
+   "flags": 0,
+   "stars_needed": 100,
+   "minx": 0,
+   "miny": 6.5,
+   "maxx": 64,
+   "maxy": -1.5,
+   "startx": 0,
+   "starty": 5,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 8,
+   "cols": 64,
+   "map_tiles": [
+    "Ggggggggr!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+    "Ggggggggr!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+    "Ggggggggr!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!x!",
+    "Ggggxgggr!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+    "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+    "ggggggggrggggggrggggggggrGggggggggGGggggGGGgggggGGGGggggggggggGG",
+    "--------------------------------------------------------------*G",
+    "gggggfffffggggggggggggggggggggggggggggggggggggggggggggggggggggGG"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       62.5
+      ],
+      [
+       0,
+       1,
+       0,
+       4
+      ],
+      [
+       -2,
+       31.25,
+       1,
+       125
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      62.5,
+      4,
+      125,
+      1
+     ],
+     "shape": "shGeostatue",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       4.5
+      ],
+      [
+       0,
+       1,
+       0,
+       3
+      ],
+      [
+       -1.5,
+       2.25,
+       1,
+       6.75
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      4.5,
+      3,
+      6.75,
+      1
+     ],
+     "shape": "shGeostatue",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 62,
+     "y": 6,
+     "which": "A Long Track",
+     "where": [
+      62.5,
+      0,
+      0.045156249999999787,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     0.5,
+     1,
+     0.25,
+     1
+    ],
+    "heading_angle": -4.7298422729046044,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "A Long Track",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16766208,
+     "desc": "Collect the triangle in below 1:15",
+     "achievement_name": "LONGTRACK",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 22600
+      },
+      {
+       "t": 10,
+       "sa": 17000
+      },
+      {
+       "t": 30,
+       "sa": 8200
+      },
+      {
+       "t": 38,
+       "sa": 5576.0000000000009
+      },
+      {
+       "t": 45,
+       "sa": 3700
+      },
+      {
+       "t": 60,
+       "sa": 1000
+      },
+      {
+       "t": 75,
+       "sa": 100
+      },
+      {
+       "t": 100,
+       "sa": 16.666666666666664
+      },
+      {
+       "t": -8,
+       "sa": 27656.000000000007
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 16728128,
+     "desc": "Stop where the triangle is in below 1:45",
+     "achievement_name": "LONGTRACKSTOP",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 44200
+      },
+      {
+       "t": 10,
+       "sa": 36200
+      },
+      {
+       "t": 30,
+       "sa": 22600
+      },
+      {
+       "t": 38,
+       "sa": 18056
+      },
+      {
+       "t": 45,
+       "sa": 14500
+      },
+      {
+       "t": 60,
+       "sa": 8200
+      },
+      {
+       "t": 75,
+       "sa": 3700
+      },
+      {
+       "t": 100,
+       "sa": 200
+      },
+      {
+       "t": -8,
+       "sa": 51176.000000000007
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 3158064,
+     "desc": "Reach the triangle without going on the right side of the road below 2:00",
+     "achievement_name": "LONGTRACKLEFT",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 6500
+      },
+      {
+       "t": 10,
+       "sa": 5477.7777777777774
+      },
+      {
+       "t": 30,
+       "sa": 3700
+      },
+      {
+       "t": 38,
+       "sa": 3088.4444444444443
+      },
+      {
+       "t": 45,
+       "sa": 2600
+      },
+      {
+       "t": 60,
+       "sa": 1700
+      },
+      {
+       "t": 75,
+       "sa": 1000
+      },
+      {
+       "t": 100,
+       "sa": 277.77777777777777
+      },
+      {
+       "t": -8,
+       "sa": 7381.7777777777774
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 4259648,
+     "desc": "Stop where the triangle is without reversing time",
+     "achievement_name": "",
+     "leaderboard_name": "A Long Track",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 336.68639053254441
+      },
+      {
+       "t": 10,
+       "sa": 313.60946745562126
+      },
+      {
+       "t": 30,
+       "sa": 271.00591715976333
+      },
+      {
+       "t": 38,
+       "sa": 255.28994082840234
+      },
+      {
+       "t": 45,
+       "sa": 242.15976331360949
+      },
+      {
+       "t": 60,
+       "sa": 215.97633136094672
+      },
+      {
+       "t": 75,
+       "sa": 192.45562130177512
+      },
+      {
+       "t": 100,
+       "sa": 159.17159763313609
+      },
+      {
+       "t": -8,
+       "sa": 356.00000000000006
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 2
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 8.25,
+     "mapy": 1.25,
+     "point": [
+      8.25,
+      5.25,
+      21.65625,
+      1
+     ],
+     "surface": 21.65625,
+     "get_xy_f": [
+      8.25,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      1,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 2.75
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 1.25,
+     "point": [
+      24.25,
+      5.25,
+      63.65625,
+      1
+     ],
+     "surface": 63.65625,
+     "get_xy_f": [
+      24.25,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      1,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 2.75
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 1.25,
+     "point": [
+      40.25,
+      5.25,
+      105.65625,
+      1
+     ],
+     "surface": 105.65625,
+     "get_xy_f": [
+      40.25,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      1,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 2.75
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 1.25,
+     "point": [
+      56.25,
+      5.25,
+      147.65625,
+      1
+     ],
+     "surface": 147.65625,
+     "get_xy_f": [
+      56.25,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      1,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 2.75
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 3.25,
+     "point": [
+      8.25,
+      3.25,
+      13.40625,
+      1
+     ],
+     "surface": 13.40625,
+     "get_xy_f": [
+      8.25,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      3,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 1.75
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 3.25,
+     "point": [
+      24.25,
+      3.25,
+      39.40625,
+      1
+     ],
+     "surface": 39.40625,
+     "get_xy_f": [
+      24.25,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      3,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 1.75
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 3.25,
+     "point": [
+      40.25,
+      3.25,
+      65.40625,
+      1
+     ],
+     "surface": 65.40625,
+     "get_xy_f": [
+      40.25,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      3,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 1.75
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 3.25,
+     "point": [
+      56.25,
+      3.25,
+      91.40625,
+      1
+     ],
+     "surface": 91.40625,
+     "get_xy_f": [
+      56.25,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      3,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 1.75
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 5.25,
+     "point": [
+      8.25,
+      1.25,
+      5.15625,
+      1
+     ],
+     "surface": 5.15625,
+     "get_xy_f": [
+      8.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      5,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 0.75
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 5.25,
+     "point": [
+      24.25,
+      1.25,
+      15.15625,
+      1
+     ],
+     "surface": 15.15625,
+     "get_xy_f": [
+      24.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      5,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 0.75
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 5.25,
+     "point": [
+      40.25,
+      1.25,
+      25.15625,
+      1
+     ],
+     "surface": 25.15625,
+     "get_xy_f": [
+      40.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      5,
+      0
+     ],
+     "mapchar": "G",
+     "safe_alt": 0.75
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 5.25,
+     "point": [
+      56.25,
+      1.25,
+      35.15625,
+      1
+     ],
+     "surface": 35.15625,
+     "get_xy_f": [
+      56.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.75
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 7.25,
+     "point": [
+      8.25,
+      -0.75,
+      -3.09375,
+      1
+     ],
+     "surface": -3.09375,
+     "get_xy_f": [
+      8.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      7,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 7.25,
+     "point": [
+      24.25,
+      -0.75,
+      -9.09375,
+      1
+     ],
+     "surface": -9.09375,
+     "get_xy_f": [
+      24.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      7,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 7.25,
+     "point": [
+      40.25,
+      -0.75,
+      -15.09375,
+      1
+     ],
+     "surface": -15.09375,
+     "get_xy_f": [
+      40.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      7,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 7.25,
+     "point": [
+      56.25,
+      -0.75,
+      -21.09375,
+      1
+     ],
+     "surface": -21.09375,
+     "get_xy_f": [
+      56.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      7,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 0.25,
+   "sublevels": []
+  },
+  {
+   "name": "Roads are Geodesics",
+   "hotkey": "g",
+   "flags": 2,
+   "stars_needed": 300,
+   "minx": -0.78539816339744828,
+   "miny": 3,
+   "maxx": 3.9269908169872414,
+   "maxy": 0,
+   "startx": 0,
+   "starty": 6,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 8,
+   "cols": 16,
+   "map_tiles": [
+    "ffffffffffffffff",
+    "----------------",
+    "----------------",
+    "*--------------*",
+    "----------------",
+    "----------------",
+    "----------------",
+    "bbbbbbbbbbbbbbbb"
+   ],
+   "statues": [],
+   "triangles": [
+    {
+     "x": 0,
+     "y": 3,
+     "which": "Roads are Geodesics",
+     "where": [
+      -1.0052425763309814,
+      1.3554127093735884,
+      6.6941251938106099,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 15,
+     "y": 3,
+     "which": "Roads are Geodesics",
+     "where": [
+      -1.0052425763309805,
+      -1.3554127093735888,
+      -4.4182254356159376,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     -0.33508085877699378,
+     0.45180423645786277,
+     2.5583923327955209,
+     1
+    ],
+    "heading_angle": -1.5358897417550117,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Roads are Geodesics",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16766208,
+     "desc": "Collect both triangles in below 30 seconds",
+     "achievement_name": "GEODESICS",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 10100
+      },
+      {
+       "t": 10,
+       "sa": 4544.4444444444453
+      },
+      {
+       "t": 30,
+       "sa": 100
+      },
+      {
+       "t": 38,
+       "sa": 27.27272727272727
+      },
+      {
+       "t": 45,
+       "sa": 16.666666666666664
+      },
+      {
+       "t": 60,
+       "sa": 9.0909090909090935
+      },
+      {
+       "t": 75,
+       "sa": 6.25
+      },
+      {
+       "t": 100,
+       "sa": 4.1095890410958962
+      },
+      {
+       "t": -8,
+       "sa": 16144.444444444443
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 4259648,
+     "desc": "Collect both triangles without reversing time",
+     "achievement_name": "",
+     "leaderboard_name": "Roads are Geodesics",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 287.65246762994934
+      },
+      {
+       "t": 10,
+       "sa": 251.99849878025898
+      },
+      {
+       "t": 30,
+       "sa": 191.94970913867516
+      },
+      {
+       "t": 38,
+       "sa": 172.13360855695251
+      },
+      {
+       "t": 45,
+       "sa": 156.76487145805967
+      },
+      {
+       "t": 60,
+       "sa": 130.02439482079188
+      },
+      {
+       "t": 75,
+       "sa": 111.72827922687183
+      },
+      {
+       "t": 100,
+       "sa": 100
+      },
+      {
+       "t": -8,
+       "sa": 318.87783824357291
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 2
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 2.25,
+     "mapy": 1.25,
+     "point": [
+      -0.30985202159801606,
+      2.5122138219529848,
+      7.1188812625048152,
+      1
+     ],
+     "surface": 7.1188812625048152,
+     "get_xy_f": [
+      2.25,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      1,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 3.0830149971625538
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 1.25,
+     "point": [
+      2.2024076962439256,
+      1.2476485490816409,
+      2.1666160364145091,
+      1
+     ],
+     "surface": 2.1666160364145091,
+     "get_xy_f": [
+      6.25,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      1,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 1.1415571841944478
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 1.25,
+     "point": [
+      1.9955018949298473,
+      -1.5573049636572114,
+      -2.7856491896757967,
+      1
+     ],
+     "surface": -2.7856491896757967,
+     "get_xy_f": [
+      10.25,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      1,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 1.0285399661832901
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 1.25,
+     "point": [
+      -0.6751166673583362,
+      -2.4395581665447073,
+      -7.7379144157661042,
+      1
+     ],
+     "surface": -7.7379144157661042,
+     "get_xy_f": [
+      14.249999999999996,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      1,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 2.486555914347611
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 3.25,
+     "point": [
+      -0.21804401519860389,
+      1.7678541710039521,
+      4.3801503133334894,
+      1
+     ],
+     "surface": 4.3801503133334894,
+     "get_xy_f": [
+      2.25,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      3,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 2.4217752103838741
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 3.25,
+     "point": [
+      1.5498424529123922,
+      0.87797490490930297,
+      1.3330892257971496,
+      1
+     ],
+     "surface": 1.3330892257971496,
+     "get_xy_f": [
+      6.25,
+      3.2499999999999996,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      3,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.89612375798769994
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 3.25,
+     "point": [
+      1.4042420742098924,
+      -1.0958812707217414,
+      -1.7139718617391908,
+      1
+     ],
+     "surface": -1.7139718617391908,
+     "get_xy_f": [
+      10.25,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      3,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.71256262454356734
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 3.25,
+     "point": [
+      -0.47508209925216249,
+      -1.7167261171981274,
+      -4.761032949275533,
+      1
+     ],
+     "surface": -4.761032949275533,
+     "get_xy_f": [
+      14.249999999999996,
+      3.2499999999999996,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      3,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 1.7522568659344899
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 5.25,
+     "point": [
+      -0.12623600879919172,
+      1.0234945200549197,
+      2.594021433439146,
+      1
+     ],
+     "surface": 2.594021433439146,
+     "get_xy_f": [
+      2.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      5,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 1.8024783516377982
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 5.25,
+     "point": [
+      0.89727720958085855,
+      0.5083012607369648,
+      0.78948478409017486,
+      1
+     ],
+     "surface": 0.78948478409017486,
+     "get_xy_f": [
+      6.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      5,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.75662667441815756
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 5.25,
+     "point": [
+      0.8129822534899378,
+      -0.63445757778627132,
+      -1.0150518652587959,
+      1
+     ],
+     "surface": -1.0150518652587959,
+     "get_xy_f": [
+      10.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      5,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.59225480980680345
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 5.25,
+     "point": [
+      -0.27504753114598884,
+      -0.99389406785154744,
+      -2.8195885146077675,
+      1
+     ],
+     "surface": -2.8195885146077675,
+     "get_xy_f": [
+      14.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      5,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 1.3280851387111086
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 7.25,
+     "point": [
+      -0.034428002399779563,
+      0.2791348691058872,
+      1.7604946228217859,
+      1
+     ],
+     "surface": 1.7604946228217859,
+     "get_xy_f": [
+      2.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      7,
+      0
+     ],
+     "mapchar": "b",
+     "safe_alt": 1.3197814983538105
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 7.25,
+     "point": [
+      0.24471196624932506,
+      0.13862761656462677,
+      0.53580271129358714,
+      1
+     ],
+     "surface": 0.53580271129358714,
+     "get_xy_f": [
+      6.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      7,
+      0
+     ],
+     "mapchar": "b",
+     "safe_alt": 2.1852293325377099
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 7.25,
+     "point": [
+      0.22172243276998305,
+      -0.17303388485080126,
+      -0.68888920023461164,
+      1
+     ],
+     "surface": -0.68888920023461164,
+     "get_xy_f": [
+      10.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      7,
+      0
+     ],
+     "mapchar": "b",
+     "safe_alt": 3.1624176469779588
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 7.25,
+     "point": [
+      -0.075012963039815139,
+      -0.27106201850496747,
+      -1.9135811117628108,
+      1
+     ],
+     "surface": -1.9135811117628108,
+     "get_xy_f": [
+      14.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      7,
+      0
+     ],
+     "mapchar": "b",
+     "safe_alt": 5.2919142687001948
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 2.5583923327955209,
+   "sublevels": []
+  },
+  {
+   "name": "Helical Geodesic",
+   "hotkey": "s",
+   "flags": 2,
+   "stars_needed": 500,
+   "minx": -1.3962634015954636,
+   "miny": 8.5,
+   "maxx": 4.5378560551852569,
+   "maxy": 0.5,
+   "startx": 0,
+   "starty": 5,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 8,
+   "cols": 16,
+   "map_tiles": [
+    "!!!!!!!!!!!!!!!!",
+    "ffffffffffffffff",
+    "gggggggggggggggg",
+    "ggGggggggggGgggg",
+    "+--------------*",
+    "gggggGggggGggggg",
+    "gggGgggggGgggggg",
+    "ffffffffffffffff"
+   ],
+   "statues": [],
+   "triangles": [
+    {
+     "x": 15,
+     "y": 4,
+     "which": "Helical Geodesic",
+     "where": [
+      -3.7436237070293035,
+      -1.4090001916849324,
+      -24.930015427265964,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     -2.807717780271977,
+     1.0567501437637008,
+     25.034566458293664,
+     1
+    ],
+    "heading_angle": -0.36651914291880933,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Helical Geodesic",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16766208,
+     "desc": "Collect the triangle in below 35 seconds",
+     "achievement_name": "HELICAL",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 30725
+      },
+      {
+       "t": 10,
+       "sa": 15725
+      },
+      {
+       "t": 30,
+       "sa": 725
+      },
+      {
+       "t": 38,
+       "sa": 40
+      },
+      {
+       "t": 45,
+       "sa": 16.666666666666664
+      },
+      {
+       "t": 60,
+       "sa": 7.4074074074074066
+      },
+      {
+       "t": 75,
+       "sa": 4.7619047619047672
+      },
+      {
+       "t": 100,
+       "sa": 2.9850746268656692
+      },
+      {
+       "t": -8,
+       "sa": 46325
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 4259648,
+     "desc": "Collect the triangle without reversing time",
+     "achievement_name": "",
+     "leaderboard_name": "Helical Geodesic",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 270.13232514177696
+      },
+      {
+       "t": 10,
+       "sa": 248.20415879017014
+      },
+      {
+       "t": 30,
+       "sa": 208.8846880907372
+      },
+      {
+       "t": 38,
+       "sa": 194.85066162570891
+      },
+      {
+       "t": 45,
+       "sa": 183.36483931947066
+      },
+      {
+       "t": 60,
+       "sa": 161.2476370510397
+      },
+      {
+       "t": 75,
+       "sa": 142.53308128544424
+      },
+      {
+       "t": 100,
+       "sa": 118.90359168241966
+      },
+      {
+       "t": -8,
+       "sa": 288.76370510396976
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 2
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 2.25,
+     "mapy": 1.25,
+     "point": [
+      -3.8620144819297759,
+      6.1357431612938855,
+      19.193167618025143,
+      1
+     ],
+     "surface": 19.193167618025143,
+     "get_xy_f": [
+      2.25,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      1,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 1.6640361585366144
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 1.25,
+     "point": [
+      5.7757980654588517,
+      4.3820836033834158,
+      5.8413988402685231,
+      1
+     ],
+     "surface": 5.8413988402685231,
+     "get_xy_f": [
+      6.2499999999999991,
+      1.2500000000000009,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      1,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 1.6837962681000898
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 1.25,
+     "point": [
+      4.8688024226408846,
+      -5.3718956588234521,
+      -7.5103699374880977,
+      1
+     ],
+     "surface": -7.5103699374880977,
+     "get_xy_f": [
+      10.25,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      1,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 1.6903383973086523
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 1.25,
+     "point": [
+      -4.9271098825851238,
+      -5.3184667155987739,
+      -20.862138715244718,
+      1
+     ],
+     "surface": -20.862138715244718,
+     "get_xy_f": [
+      14.249999999999996,
+      1.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      1,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 1.6837609326929623
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 3.25,
+     "point": [
+      -2.796631176569838,
+      4.4431243581783306,
+      19.193167618025143,
+      1
+     ],
+     "surface": 19.193167618025143,
+     "get_xy_f": [
+      2.2499999999999996,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      3,
+      0
+     ],
+     "mapchar": "G",
+     "safe_alt": 0.66838009022196943
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 3.25,
+     "point": [
+      4.1824744611943414,
+      3.1732329541741975,
+      5.8413988402685222,
+      1
+     ],
+     "surface": 5.8413988402685222,
+     "get_xy_f": [
+      6.2499999999999991,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      3,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.6662680802735208
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 3.25,
+     "point": [
+      3.5256845129468473,
+      -3.8899934081135341,
+      -7.5103699374880977,
+      1
+     ],
+     "surface": -7.5103699374880977,
+     "get_xy_f": [
+      10.25,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      3,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.65823019593576326
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 3.25,
+     "point": [
+      -3.5679071563547446,
+      -3.8513034837094566,
+      -20.862138715244718,
+      1
+     ],
+     "surface": -20.862138715244718,
+     "get_xy_f": [
+      14.249999999999996,
+      3.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      3,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.64459086955517719
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 5.25,
+     "point": [
+      -1.7312478712098995,
+      2.7505055550627762,
+      19.193167618025143,
+      1
+     ],
+     "surface": 19.193167618025143,
+     "get_xy_f": [
+      2.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.8534724997251999
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 5.25,
+     "point": [
+      2.5891508569298303,
+      1.9643823049649796,
+      5.8413988402685222,
+      1
+     ],
+     "surface": 5.8413988402685222,
+     "get_xy_f": [
+      6.2499999999999991,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.82876959836062181
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 5.25,
+     "point": [
+      2.1825666032528104,
+      -2.4080911574036166,
+      -7.5103699374880977,
+      1
+     ],
+     "surface": -7.5103699374880977,
+     "get_xy_f": [
+      10.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      5,
+      0
+     ],
+     "mapchar": "G",
+     "safe_alt": 0.79831964848740355
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 5.25,
+     "point": [
+      -2.2087044301243659,
+      -2.3841402518201398,
+      -20.862138715244718,
+      1
+     ],
+     "surface": -20.862138715244718,
+     "get_xy_f": [
+      14.25,
+      5.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.7631251023083756
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 7.25,
+     "point": [
+      -0.66586456584996134,
+      1.0578867519472217,
+      19.193167618025143,
+      1
+     ],
+     "surface": 19.193167618025143,
+     "get_xy_f": [
+      2.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      7,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 4.6333979920563912
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 7.25,
+     "point": [
+      0.99582725266531935,
+      0.75553165575576131,
+      5.8413988402685222,
+      1
+     ],
+     "surface": 5.8413988402685222,
+     "get_xy_f": [
+      6.2499999999999991,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      7,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 4.4728990059534661
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 7.25,
+     "point": [
+      0.83944869355877316,
+      -0.92618890669369858,
+      -7.5103699374880977,
+      1
+     ],
+     "surface": -7.5103699374880977,
+     "get_xy_f": [
+      10.25,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      7,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 4.2964813225051817
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 7.25,
+     "point": [
+      -0.84950170389398683,
+      -0.91697701993082303,
+      -20.862138715244718,
+      1
+     ],
+     "surface": -20.862138715244718,
+     "get_xy_f": [
+      14.249999999999996,
+      7.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      7,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 4.1069170096266419
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 25.034566458293664,
+   "sublevels": []
+  },
+  {
+   "name": "Heisenberg Zero",
+   "hotkey": "z",
+   "flags": 0,
+   "stars_needed": 700,
+   "minx": -7.5,
+   "miny": 7.5,
+   "maxx": 7.5,
+   "maxy": -7.5,
+   "startx": 8,
+   "starty": 8,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 15,
+   "cols": 15,
+   "map_tiles": [
+    "ggggggg|ggggggg",
+    "grggggg|gggggrg",
+    "gg*gggg|gggg*gg",
+    "gggffgg|ggggggg",
+    "gggffgg|ggfrggg",
+    "ggggggg|gggggGg",
+    "ggggggg|ggggggg",
+    "-------+-------",
+    "ggggggg|ggggggg",
+    "gggGgog|ggggggg",
+    "ggggggg|ggrgrgg",
+    "gggGgGg|ggggggg",
+    "gg*gggg|gggg*gg",
+    "grggggg|gggggrg",
+    "ggggggg|ggggggg"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       -2
+      ],
+      [
+       0,
+       1,
+       0,
+       -2
+      ],
+      [
+       1,
+       -1,
+       1,
+       0.125
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      -2,
+      -2,
+      0.125,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 2,
+     "y": 2,
+     "which": "Heisenberg Zero",
+     "where": [
+      -5,
+      5,
+      13.60765625,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "which": "Heisenberg Zero",
+     "where": [
+      5,
+      5,
+      -11.39234375,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 2,
+     "y": 12,
+     "which": "Heisenberg Zero",
+     "where": [
+      -5,
+      -5,
+      -11.39234375,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 12,
+     "y": 12,
+     "which": "Heisenberg Zero",
+     "where": [
+      5,
+      -5,
+      13.60765625,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     1,
+     -1,
+     0.5,
+     1
+    ],
+    "heading_angle": -0.017453292519943295,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Heisenberg Zero",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 4259792,
+     "desc": "Collect all triangles in below 0:55",
+     "achievement_name": "HZERO",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 19006.25
+      },
+      {
+       "t": 10,
+       "sa": 12756.25
+      },
+      {
+       "t": 30,
+       "sa": 4006.25
+      },
+      {
+       "t": 38,
+       "sa": 1906.25
+      },
+      {
+       "t": 45,
+       "sa": 725
+      },
+      {
+       "t": 60,
+       "sa": 44.444444444444443
+      },
+      {
+       "t": 75,
+       "sa": 16.666666666666664
+      },
+      {
+       "t": 100,
+       "sa": 8.1632653061224474
+      },
+      {
+       "t": -8,
+       "sa": 24906.25
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 4243520,
+     "desc": "Collect all triangle without reversing time",
+     "achievement_name": "",
+     "leaderboard_name": "Heisenberg Zero",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 280.172064321427
+      },
+      {
+       "t": 10,
+       "sa": 262.60528805008778
+      },
+      {
+       "t": 30,
+       "sa": 230.17431647223097
+      },
+      {
+       "t": 38,
+       "sa": 218.21089140128822
+      },
+      {
+       "t": 45,
+       "sa": 208.21584613305708
+      },
+      {
+       "t": 60,
+       "sa": 188.28431151749919
+      },
+      {
+       "t": 75,
+       "sa": 170.37971262555743
+      },
+      {
+       "t": 100,
+       "sa": 145.04301608035675
+      },
+      {
+       "t": -8,
+       "sa": 294.8741047700554
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 2
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 2.125,
+     "mapy": 2.125,
+     "point": [
+      -5.375,
+      5.375,
+      14.4453125,
+      1
+     ],
+     "surface": 14.4453125,
+     "get_xy_f": [
+      2.125,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "*",
+     "safe_alt": 2.8125
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 2.125,
+     "point": [
+      -1.625,
+      5.375,
+      4.3671875,
+      1
+     ],
+     "surface": 4.3671875,
+     "get_xy_f": [
+      5.875,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 2.125,
+     "point": [
+      2.125,
+      5.375,
+      -5.7109375,
+      1
+     ],
+     "surface": -5.7109375,
+     "get_xy_f": [
+      9.625,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.1875
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 2.125,
+     "point": [
+      5.875,
+      5.375,
+      -15.7890625,
+      1
+     ],
+     "surface": -15.7890625,
+     "get_xy_f": [
+      13.375,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 3.0625
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 5.875,
+     "point": [
+      -5.375,
+      1.625,
+      4.3671875,
+      1
+     ],
+     "surface": 4.3671875,
+     "get_xy_f": [
+      2.125,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 2.8125
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 5.875,
+     "point": [
+      -1.625,
+      1.625,
+      1.3203125,
+      1
+     ],
+     "surface": 1.3203125,
+     "get_xy_f": [
+      5.875,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 5.875,
+     "point": [
+      2.125,
+      1.625,
+      -1.7265625,
+      1
+     ],
+     "surface": -1.7265625,
+     "get_xy_f": [
+      9.625,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.1875
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 5.875,
+     "point": [
+      5.875,
+      1.625,
+      -4.7734375,
+      1
+     ],
+     "surface": -4.7734375,
+     "get_xy_f": [
+      13.375,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      5,
+      0
+     ],
+     "mapchar": "G",
+     "safe_alt": 3.0625
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 9.625,
+     "point": [
+      -5.375,
+      -2.125,
+      -5.7109375,
+      1
+     ],
+     "surface": -5.7109375,
+     "get_xy_f": [
+      2.125,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 2.8125
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 9.625,
+     "point": [
+      -1.625,
+      -2.125,
+      -1.7265625,
+      1
+     ],
+     "surface": -1.7265625,
+     "get_xy_f": [
+      5.875,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      9,
+      0
+     ],
+     "mapchar": "o",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 9.625,
+     "point": [
+      2.125,
+      -2.125,
+      2.2578125,
+      1
+     ],
+     "surface": 2.2578125,
+     "get_xy_f": [
+      9.625,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.1875
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 9.625,
+     "point": [
+      5.875,
+      -2.125,
+      6.2421875,
+      1
+     ],
+     "surface": 6.2421875,
+     "get_xy_f": [
+      13.375,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 3.0625
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 13.375,
+     "point": [
+      -5.375,
+      -5.875,
+      -15.7890625,
+      1
+     ],
+     "surface": -15.7890625,
+     "get_xy_f": [
+      2.125,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 2.8125
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 13.375,
+     "point": [
+      -1.625,
+      -5.875,
+      -4.7734375,
+      1
+     ],
+     "surface": -4.7734375,
+     "get_xy_f": [
+      5.875,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 13.375,
+     "point": [
+      2.125,
+      -5.875,
+      6.2421875,
+      1
+     ],
+     "surface": 6.2421875,
+     "get_xy_f": [
+      9.625,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.1875
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 13.375,
+     "point": [
+      5.875,
+      -5.875,
+      17.2578125,
+      1
+     ],
+     "surface": 17.2578125,
+     "get_xy_f": [
+      13.375,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      13,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 3.0625
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 0.5,
+   "sublevels": []
+  },
+  {
+   "name": "Deep Well",
+   "hotkey": "d",
+   "flags": 4,
+   "stars_needed": 900,
+   "minx": -7.5,
+   "miny": 7.5,
+   "maxx": 7.5,
+   "maxy": -7.5,
+   "startx": 8,
+   "starty": 8,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 15,
+   "cols": 15,
+   "map_tiles": [
+    "ggggggggggggggg",
+    "gogggggggggggog",
+    "ggggg--*--ggggg",
+    "gggg*ggggg*gggg",
+    "ggg*ggGfGgg*ggg",
+    "gg|ggfgggfgg|gg",
+    "gg|gGgggggGg|gg",
+    "gg*gfggxggfg*gg",
+    "gg|gGgggggGg|gg",
+    "gg|ggfgggfgg|gg",
+    "ggg*ggGfGgg*ggg",
+    "gggg*ggggg*gggg",
+    "ggggg--*--ggggg",
+    "gogggggggggggog",
+    "ggggggggggggggg"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       -6
+      ],
+      [
+       0,
+       1,
+       0,
+       6
+      ],
+      [
+       -3,
+       -3,
+       1,
+       85.5
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      -6,
+      6,
+      85.5,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       1,
+       0,
+       6
+      ],
+      [
+       -3,
+       3,
+       1,
+       85.5
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      6,
+      6,
+      85.5,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shape": "shGeostatue",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       -6
+      ],
+      [
+       0,
+       1,
+       0,
+       -6
+      ],
+      [
+       3,
+       -3,
+       1,
+       85.5
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      -6,
+      -6,
+      85.5,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       1,
+       0,
+       -6
+      ],
+      [
+       3,
+       3,
+       1,
+       85.5
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      6,
+      -6,
+      85.5,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 10,
+     "y": 11,
+     "which": "Deep Well",
+     "where": [
+      3,
+      -4,
+      28.049374999999998,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 11,
+     "y": 10,
+     "which": "Deep Well",
+     "where": [
+      4,
+      -3,
+      28.261874999999996,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 12,
+     "y": 7,
+     "which": "Deep Well",
+     "where": [
+      5,
+      0,
+      27.836874999999999,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 11,
+     "y": 4,
+     "which": "Deep Well",
+     "where": [
+      4,
+      3,
+      28.049374999999998,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 10,
+     "y": 3,
+     "which": "Deep Well",
+     "where": [
+      3,
+      4,
+      28.261874999999996,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "which": "Deep Well",
+     "where": [
+      0,
+      5,
+      27.836874999999999,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "which": "Deep Well",
+     "where": [
+      -3,
+      4,
+      28.049374999999998,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "which": "Deep Well",
+     "where": [
+      -4,
+      3,
+      28.261874999999996,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 2,
+     "y": 7,
+     "which": "Deep Well",
+     "where": [
+      -5,
+      0,
+      27.836874999999999,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 3,
+     "y": 10,
+     "which": "Deep Well",
+     "where": [
+      -4,
+      -3,
+      28.049374999999998,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 4,
+     "y": 11,
+     "which": "Deep Well",
+     "where": [
+      -3,
+      -4,
+      28.261874999999996,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 7,
+     "y": 12,
+     "which": "Deep Well",
+     "where": [
+      0,
+      -5,
+      27.836874999999999,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     1,
+     -1,
+     2,
+     1
+    ],
+    "heading_angle": -5.742133239061304,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Deep Well",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16766208,
+     "desc": "Collect all triangles below 1:25",
+     "achievement_name": "ROTWELL",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 29000
+      },
+      {
+       "t": 10,
+       "sa": 22600
+      },
+      {
+       "t": 30,
+       "sa": 12200
+      },
+      {
+       "t": 38,
+       "sa": 8936.0000000000018
+      },
+      {
+       "t": 45,
+       "sa": 6500
+      },
+      {
+       "t": 60,
+       "sa": 2600
+      },
+      {
+       "t": 75,
+       "sa": 500
+      },
+      {
+       "t": 100,
+       "sa": 25
+      },
+      {
+       "t": -8,
+       "sa": 34696
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 4243520,
+     "desc": "Collect all triangle without reversing time",
+     "achievement_name": "",
+     "leaderboard_name": "Deep Well",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 316.26297577854677
+      },
+      {
+       "t": 10,
+       "sa": 299.30795847750869
+      },
+      {
+       "t": 30,
+       "sa": 267.47404844290656
+      },
+      {
+       "t": 38,
+       "sa": 255.51557093425606
+      },
+      {
+       "t": 45,
+       "sa": 245.4152249134948
+      },
+      {
+       "t": 60,
+       "sa": 224.91349480968861
+      },
+      {
+       "t": 75,
+       "sa": 205.96885813148785
+      },
+      {
+       "t": 100,
+       "sa": 177.85467128027682
+      },
+      {
+       "t": -8,
+       "sa": 330.32525951557091
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 2
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 2.125,
+     "mapy": 2.125,
+     "point": [
+      -5.375,
+      5.375,
+      57.78125,
+      1
+     ],
+     "surface": 57.78125,
+     "get_xy_f": [
+      2.125,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 11.25
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 2.125,
+     "point": [
+      -1.625,
+      5.375,
+      31.53125,
+      1
+     ],
+     "surface": 31.53125,
+     "get_xy_f": [
+      5.875,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 6.5625
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 2.125,
+     "point": [
+      2.125,
+      5.375,
+      33.40625,
+      1
+     ],
+     "surface": 33.40625,
+     "get_xy_f": [
+      9.625,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 8.8125
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 2.125,
+     "point": [
+      5.875,
+      5.375,
+      63.40625,
+      1
+     ],
+     "surface": 63.40625,
+     "get_xy_f": [
+      13.375,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 11.625
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 5.875,
+     "point": [
+      -5.375,
+      1.625,
+      31.53125,
+      1
+     ],
+     "surface": 31.53125,
+     "get_xy_f": [
+      2.125,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      5,
+      0
+     ],
+     "mapchar": "|",
+     "safe_alt": 8.4375
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 5.875,
+     "point": [
+      -1.625,
+      1.625,
+      5.28125,
+      1
+     ],
+     "surface": 5.28125,
+     "get_xy_f": [
+      5.875,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      5,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 3.75
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 5.875,
+     "point": [
+      2.125,
+      1.625,
+      7.15625,
+      1
+     ],
+     "surface": 7.15625,
+     "get_xy_f": [
+      9.625,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      5,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 4.125
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 5.875,
+     "point": [
+      5.875,
+      1.625,
+      37.15625,
+      1
+     ],
+     "surface": 37.15625,
+     "get_xy_f": [
+      13.375,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 6.9375
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 9.625,
+     "point": [
+      -5.375,
+      -2.125,
+      33.40625,
+      1
+     ],
+     "surface": 33.40625,
+     "get_xy_f": [
+      2.125,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      9,
+      0
+     ],
+     "mapchar": "|",
+     "safe_alt": 7.1875
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 9.625,
+     "point": [
+      -1.625,
+      -2.125,
+      7.15625,
+      1
+     ],
+     "surface": 7.15625,
+     "get_xy_f": [
+      5.875,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      9,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 4.375
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 9.625,
+     "point": [
+      2.125,
+      -2.125,
+      9.03125,
+      1
+     ],
+     "surface": 9.03125,
+     "get_xy_f": [
+      9.625,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      9,
+      0
+     ],
+     "mapchar": "f",
+     "safe_alt": 4.75
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 9.625,
+     "point": [
+      5.875,
+      -2.125,
+      39.03125,
+      1
+     ],
+     "surface": 39.03125,
+     "get_xy_f": [
+      13.375,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 9.4375
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 13.375,
+     "point": [
+      -5.375,
+      -5.875,
+      63.40625,
+      1
+     ],
+     "surface": 63.40625,
+     "get_xy_f": [
+      2.125,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 11.875
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 13.375,
+     "point": [
+      -1.625,
+      -5.875,
+      37.15625,
+      1
+     ],
+     "surface": 37.15625,
+     "get_xy_f": [
+      5.875,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 9.0625
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 13.375,
+     "point": [
+      2.125,
+      -5.875,
+      39.03125,
+      1
+     ],
+     "surface": 39.03125,
+     "get_xy_f": [
+      9.625,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 7.5625
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 13.375,
+     "point": [
+      5.875,
+      -5.875,
+      69.03125,
+      1
+     ],
+     "surface": 69.03125,
+     "get_xy_f": [
+      13.375,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      13,
+      0
+     ],
+     "mapchar": "o",
+     "safe_alt": 12.25
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 2,
+   "sublevels": []
+  },
+  {
+   "name": "Labyrinth",
+   "hotkey": "l",
+   "flags": 0,
+   "stars_needed": 1100,
+   "minx": -3.75,
+   "miny": 3.75,
+   "maxx": 3.75,
+   "maxy": -3.75,
+   "startx": 8,
+   "starty": 8,
+   "scale": 0.5,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 15,
+   "cols": 15,
+   "map_tiles": [
+    "ogggrfffffffffo",
+    "g*ggrgggggggggg",
+    "ggggrgggggggggg",
+    "ggggrgggggggggg",
+    "ggggrgggrrggggg",
+    "ggggrgGGGrrgggg",
+    "ggggrGgggGrgggg",
+    "ggggrGgxgGrgggg",
+    "ggggrGgggGrgggg",
+    "ggggrrGGGrrgggg",
+    "gggggrrrrrggggg",
+    "ggggggggggggggg",
+    "ggggggggggggggg",
+    "ggggggggggggggg",
+    "offfffffffffffo"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       -3.5
+      ],
+      [
+       0,
+       1,
+       0,
+       3.5
+      ],
+      [
+       -1.75,
+       -1.75,
+       1,
+       1.875
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      -3.5,
+      3.5,
+      1.875,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       3.5
+      ],
+      [
+       0,
+       1,
+       0,
+       3.5
+      ],
+      [
+       -1.75,
+       1.75,
+       1,
+       1.875
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      3.5,
+      3.5,
+      1.875,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shape": "shGeostatue",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       -3.5
+      ],
+      [
+       0,
+       1,
+       0,
+       -3.5
+      ],
+      [
+       1.75,
+       -1.75,
+       1,
+       1.875
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      -3.5,
+      -3.5,
+      1.875,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       3.5
+      ],
+      [
+       0,
+       1,
+       0,
+       -3.5
+      ],
+      [
+       1.75,
+       1.75,
+       1,
+       1.875
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      3.5,
+      -3.5,
+      1.875,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 1,
+     "y": 1,
+     "which": "Labyrinth",
+     "where": [
+      -3,
+      3,
+      0.31874999999999998,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     0.5,
+     -0.5,
+     0,
+     1
+    ],
+    "heading_angle": -0.80285145591739226,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Labyrinth",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16766208,
+     "desc": "Collect the triangle in below 1:15",
+     "achievement_name": "LABYRINTH",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 5725
+      },
+      {
+       "t": 10,
+       "sa": 4325
+      },
+      {
+       "t": 30,
+       "sa": 2125
+      },
+      {
+       "t": 38,
+       "sa": 1469.0000000000002
+      },
+      {
+       "t": 45,
+       "sa": 1000
+      },
+      {
+       "t": 60,
+       "sa": 325
+      },
+      {
+       "t": 75,
+       "sa": 100
+      },
+      {
+       "t": 100,
+       "sa": 28.571428571428569
+      },
+      {
+       "t": -8,
+       "sa": 6989.0000000000018
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 4243520,
+     "desc": "Collect all triangle without reversing time",
+     "achievement_name": "",
+     "leaderboard_name": "Labyrinth",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 304.08163265306121
+      },
+      {
+       "t": 10,
+       "sa": 288.08163265306126
+      },
+      {
+       "t": 30,
+       "sa": 258.0408163265306
+      },
+      {
+       "t": 38,
+       "sa": 246.75591836734699
+      },
+      {
+       "t": 45,
+       "sa": 237.22448979591837
+      },
+      {
+       "t": 60,
+       "sa": 217.87755102040816
+      },
+      {
+       "t": 75,
+       "sa": 200
+      },
+      {
+       "t": 100,
+       "sa": 173.46938775510205
+      },
+      {
+       "t": -8,
+       "sa": 317.35183673469385
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 2
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 2.125,
+     "mapy": 2.125,
+     "point": [
+      -2.6875,
+      2.6875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.671875
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 2.125,
+     "point": [
+      -0.8125,
+      2.6875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      5.875,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.4375
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 2.125,
+     "point": [
+      1.0625,
+      2.6875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      9.625,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.46875
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 2.125,
+     "point": [
+      2.9375,
+      2.6875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      13.375,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.703125
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 5.875,
+     "point": [
+      -2.6875,
+      0.8125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.4375
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 5.875,
+     "point": [
+      -0.8125,
+      0.8125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      5.875,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.203125
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 5.875,
+     "point": [
+      1.0625,
+      0.8125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      9.625,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      5,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 0.234375
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 5.875,
+     "point": [
+      2.9375,
+      0.8125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      13.375,
+      5.875,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      5,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.46875
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 9.625,
+     "point": [
+      -2.6875,
+      -1.0625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.46875
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 9.625,
+     "point": [
+      -0.8125,
+      -1.0625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      5.875,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      9,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 0.234375
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 9.625,
+     "point": [
+      1.0625,
+      -1.0625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      9.625,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      9,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 0.265625
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 9.625,
+     "point": [
+      2.9375,
+      -1.0625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      13.375,
+      9.625,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      9,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 13.375,
+     "point": [
+      -2.6875,
+      -2.9375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.703125
+    },
+    {
+     "mapx": 5.875,
+     "mapy": 13.375,
+     "point": [
+      -0.8125,
+      -2.9375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      5.875,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      5,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.46875
+    },
+    {
+     "mapx": 9.625,
+     "mapy": 13.375,
+     "point": [
+      1.0625,
+      -2.9375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      9.625,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      9,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 13.375,
+     "mapy": 13.375,
+     "point": [
+      2.9375,
+      -2.9375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      13.375,
+      13.375,
+      0
+     ],
+     "get_xy_i": [
+      13,
+      13,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.734375
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 0,
+   "sublevels": []
+  },
+  {
+   "name": "Obstacle Course",
+   "hotkey": "o",
+   "flags": 0,
+   "stars_needed": 1200,
+   "minx": 0,
+   "miny": 2.5,
+   "maxx": 64,
+   "maxy": -2.5,
+   "startx": 0,
+   "starty": 4,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 5,
+   "cols": 64,
+   "map_tiles": [
+    "ggggggGrggGrgggggggggggggggggggggGrxgggggggggGrggggggggGrggggggo",
+    "ggggggGrggGrgggGrgggggGrgggggggggGrgggggggggggggGrgggggGrggggggo",
+    "-----------r----r------r----r-----r--r---------r---------------*",
+    "ggggggGrgggggggGrgggggGrggggggggggggGrggggggGrgggggggggGrggggggo",
+    "ggggggGrgggggggGrgggggggggggggggggggGrgggggggggGrggggggGrggggggo"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       35.5
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       -1,
+       17.75,
+       1,
+       35.5
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      35.5,
+      2,
+      35.5,
+      1
+     ],
+     "shape": "shGeostatue",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63.5
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       -1,
+       31.75,
+       1,
+       65.625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63.5,
+      2,
+      65.625,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63.5
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       -0.5,
+       31.75,
+       1,
+       33.375
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63.5,
+      1,
+      33.375,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63.5
+      ],
+      [
+       0,
+       1,
+       0,
+       -1
+      ],
+      [
+       0.5,
+       31.75,
+       1,
+       -30.125
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63.5,
+      -1,
+      -30.125,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63.5
+      ],
+      [
+       0,
+       1,
+       0,
+       -2
+      ],
+      [
+       1,
+       31.75,
+       1,
+       -61.375
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63.5,
+      -2,
+      -61.375,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 63,
+     "y": 2,
+     "which": "Obstacle Course",
+     "where": [
+      63.5,
+      0,
+      0.045156249999999787,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     0.5,
+     -2,
+     -0.5,
+     1
+    ],
+    "heading_angle": -1.5882496193148417,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Obstacle Course",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16777152,
+     "desc": "Collect the triangle in below 1:25, reversing time at most 3 times",
+     "achievement_name": "OBSTACLE1",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 3311.1111111111113
+      },
+      {
+       "t": 10,
+       "sa": 2600
+      },
+      {
+       "t": 30,
+       "sa": 1444.4444444444443
+      },
+      {
+       "t": 38,
+       "sa": 1081.7777777777778
+      },
+      {
+       "t": 45,
+       "sa": 811.11111111111109
+      },
+      {
+       "t": 60,
+       "sa": 377.77777777777783
+      },
+      {
+       "t": 75,
+       "sa": 144.44444444444443
+      },
+      {
+       "t": 100,
+       "sa": 50
+      },
+      {
+       "t": -8,
+       "sa": 3944.0000000000005
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 16766208,
+     "desc": "Collect the triangle in below 1:10, reversing time at most 3 times",
+     "achievement_name": "OBSTACLE2",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 19700
+      },
+      {
+       "t": 10,
+       "sa": 14500
+      },
+      {
+       "t": 30,
+       "sa": 6500
+      },
+      {
+       "t": 38,
+       "sa": 4196.0000000000009
+      },
+      {
+       "t": 45,
+       "sa": 2600
+      },
+      {
+       "t": 60,
+       "sa": 500
+      },
+      {
+       "t": 75,
+       "sa": 50
+      },
+      {
+       "t": 100,
+       "sa": 14.285714285714279
+      },
+      {
+       "t": -8,
+       "sa": 24436
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 4243520,
+     "desc": "Collect the triangle without reversing time",
+     "achievement_name": "",
+     "leaderboard_name": "Obstacle Course",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 319.47873799725647
+      },
+      {
+       "t": 10,
+       "sa": 298.07956104252401
+      },
+      {
+       "t": 30,
+       "sa": 258.57338820301783
+      },
+      {
+       "t": 38,
+       "sa": 244
+      },
+      {
+       "t": 45,
+       "sa": 231.82441700960217
+      },
+      {
+       "t": 60,
+       "sa": 207.54458161865568
+      },
+      {
+       "t": 75,
+       "sa": 185.73388203017834
+      },
+      {
+       "t": 100,
+       "sa": 154.86968449931413
+      },
+      {
+       "t": -8,
+       "sa": 337.38820301783267
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 2
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 8.25,
+     "mapy": 0.875,
+     "point": [
+      8.25,
+      1.625,
+      6.703125,
+      1
+     ],
+     "surface": 6.703125,
+     "get_xy_f": [
+      8.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      0,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 0.875,
+     "point": [
+      24.25,
+      1.625,
+      19.703125,
+      1
+     ],
+     "surface": 19.703125,
+     "get_xy_f": [
+      24.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      0,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 0.875,
+     "point": [
+      40.25,
+      1.625,
+      32.703125,
+      1
+     ],
+     "surface": 32.703125,
+     "get_xy_f": [
+      40.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      0,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 0.875,
+     "point": [
+      56.25,
+      1.625,
+      45.703125,
+      1
+     ],
+     "surface": 45.703125,
+     "get_xy_f": [
+      56.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      0,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 2.125,
+     "point": [
+      8.25,
+      0.375,
+      1.546875,
+      1
+     ],
+     "surface": 1.546875,
+     "get_xy_f": [
+      8.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.3125
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 2.125,
+     "point": [
+      24.25,
+      0.375,
+      4.546875,
+      1
+     ],
+     "surface": 4.546875,
+     "get_xy_f": [
+      24.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.3125
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 2.125,
+     "point": [
+      40.25,
+      0.375,
+      7.546875,
+      1
+     ],
+     "surface": 7.546875,
+     "get_xy_f": [
+      40.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.3125
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 2.125,
+     "point": [
+      56.25,
+      0.375,
+      10.546875,
+      1
+     ],
+     "surface": 10.546875,
+     "get_xy_f": [
+      56.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.3125
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 3.375,
+     "point": [
+      8.25,
+      -0.875,
+      -3.609375,
+      1
+     ],
+     "surface": -3.609375,
+     "get_xy_f": [
+      8.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      3,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5625
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 3.375,
+     "point": [
+      24.25,
+      -0.875,
+      -10.609375,
+      1
+     ],
+     "surface": -10.609375,
+     "get_xy_f": [
+      24.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      3,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5625
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 3.375,
+     "point": [
+      40.25,
+      -0.875,
+      -17.609375,
+      1
+     ],
+     "surface": -17.609375,
+     "get_xy_f": [
+      40.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      3,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5625
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 3.375,
+     "point": [
+      56.25,
+      -0.875,
+      -24.609375,
+      1
+     ],
+     "surface": -24.609375,
+     "get_xy_f": [
+      56.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      3,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 0.5625
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 4.625,
+     "point": [
+      8.25,
+      -2.125,
+      -8.765625,
+      1
+     ],
+     "surface": -8.765625,
+     "get_xy_f": [
+      8.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      4,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.1875
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 4.625,
+     "point": [
+      24.25,
+      -2.125,
+      -25.765625,
+      1
+     ],
+     "surface": -25.765625,
+     "get_xy_f": [
+      24.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      4,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.1875
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 4.625,
+     "point": [
+      40.25,
+      -2.125,
+      -42.765625,
+      1
+     ],
+     "surface": -42.765625,
+     "get_xy_f": [
+      40.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      4,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.1875
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 4.625,
+     "point": [
+      56.25,
+      -2.125,
+      -59.765625,
+      1
+     ],
+     "surface": -59.765625,
+     "get_xy_f": [
+      56.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      4,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 1.1875
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": -0.5,
+   "sublevels": []
+  },
+  {
+   "name": "Square Spiral",
+   "hotkey": "s",
+   "flags": 0,
+   "stars_needed": 1300,
+   "minx": 0.5,
+   "miny": 16.5,
+   "maxx": 16.5,
+   "maxy": 0.5,
+   "startx": 1,
+   "starty": 15.4,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 16,
+   "cols": 16,
+   "map_tiles": [
+    "!!!!!!!!!!!!!!!!",
+    "rgggggggggggggr!",
+    "g+-----------+g!",
+    "g|gGgggggggGg|g!",
+    "g|G!!!!!!!!!G|g!",
+    "g|g!rgggggr!g|g!",
+    "g|g!g*---+g!g|g!",
+    "g|g!rgggg|g!g|g!",
+    "g|G!!!!!x|g!g|g!",
+    "g|gGgggGg|g!g|g!",
+    "g+-------+g!g|g!",
+    "rgggggggggr!g|g!",
+    "!!!!!!!!!!!!G|g!",
+    "fffggggggggGg|g!",
+    "-------------+g!",
+    "ggggggggggggggr!"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       9
+      ],
+      [
+       0,
+       1,
+       0,
+       8
+      ],
+      [
+       -4,
+       4.5,
+       1,
+       127.70796326794901
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      9,
+      8,
+      127.70796326794901,
+      1
+     ],
+     "shape": "shGeostatue",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 5,
+     "y": 6,
+     "which": "Square Spiral",
+     "where": [
+      6,
+      10,
+      152.8947121715388,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     2,
+     0.59999999999999964,
+     -7.4000000000000004,
+     1
+    ],
+    "heading_angle": -1.5882496193148417,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Square Spiral",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16766208,
+     "desc": "Collect the triangle in below 60 seconds",
+     "achievement_name": "SPIRAL2",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 22600
+      },
+      {
+       "t": 10,
+       "sa": 15725
+      },
+      {
+       "t": 30,
+       "sa": 5725
+      },
+      {
+       "t": 38,
+       "sa": 3125
+      },
+      {
+       "t": 45,
+       "sa": 1506.25
+      },
+      {
+       "t": 60,
+       "sa": 100
+      },
+      {
+       "t": 75,
+       "sa": 21.052631578947366
+      },
+      {
+       "t": 100,
+       "sa": 9.0909090909090935
+      },
+      {
+       "t": -8,
+       "sa": 29000
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 16728128,
+     "desc": "Collect the triangle in below 70 seconds",
+     "achievement_name": "SPIRAL1",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 22600
+      },
+      {
+       "t": 10,
+       "sa": 15725
+      },
+      {
+       "t": 30,
+       "sa": 5725
+      },
+      {
+       "t": 38,
+       "sa": 3125
+      },
+      {
+       "t": 45,
+       "sa": 1506.25
+      },
+      {
+       "t": 60,
+       "sa": 100
+      },
+      {
+       "t": 75,
+       "sa": 21.052631578947366
+      },
+      {
+       "t": 100,
+       "sa": 9.0909090909090935
+      },
+      {
+       "t": -8,
+       "sa": 29000
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 4243520,
+     "desc": "Collect the triangle without reversing time",
+     "achievement_name": "",
+     "leaderboard_name": "Square Spiral",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 304.08163265306121
+      },
+      {
+       "t": 10,
+       "sa": 284.18367346938783
+      },
+      {
+       "t": 30,
+       "sa": 247.44897959183669
+      },
+      {
+       "t": 38,
+       "sa": 233.89795918367349
+      },
+      {
+       "t": 45,
+       "sa": 222.57653061224491
+      },
+      {
+       "t": 60,
+       "sa": 200
+      },
+      {
+       "t": 75,
+       "sa": 179.71938775510205
+      },
+      {
+       "t": 100,
+       "sa": 151.0204081632653
+      },
+      {
+       "t": -8,
+       "sa": 320.73469387755102
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 2
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 2.25,
+     "mapy": 2.25,
+     "point": [
+      2.75,
+      14.25,
+      143.13025904623379,
+      1
+     ],
+     "surface": 143.13025904623379,
+     "get_xy_f": [
+      2.25,
+      2.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.37234421388663463
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 2.25,
+     "point": [
+      6.75,
+      14.25,
+      115.87693530717959,
+      1
+     ],
+     "surface": 115.87693530717959,
+     "get_xy_f": [
+      6.25,
+      2.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 2.25,
+     "point": [
+      10.75,
+      14.25,
+      88.376935307179593,
+      1
+     ],
+     "surface": 88.376935307179593,
+     "get_xy_f": [
+      10.25,
+      2.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 2.25,
+     "point": [
+      14.75,
+      14.25,
+      61.278815450326299,
+      1
+     ],
+     "surface": 61.278815450326299,
+     "get_xy_f": [
+      14.25,
+      2.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.50584160705203374
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 6.25,
+     "point": [
+      2.75,
+      10.25,
+      139.8310279607694,
+      1
+     ],
+     "surface": 139.8310279607694,
+     "get_xy_f": [
+      2.25,
+      6.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      6,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 6.25,
+     "point": [
+      6.75,
+      10.25,
+      149.94330592153881,
+      1
+     ],
+     "surface": 149.94330592153881,
+     "get_xy_f": [
+      6.25,
+      6.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      6,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 6.25,
+     "point": [
+      10.75,
+      10.25,
+      130.84518606468552,
+      1
+     ],
+     "surface": 130.84518606468552,
+     "get_xy_f": [
+      10.25,
+      6.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      6,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.50584160705203374
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 6.25,
+     "point": [
+      14.75,
+      10.25,
+      35.047842653589797,
+      1
+     ],
+     "surface": 35.047842653589797,
+     "get_xy_f": [
+      14.25,
+      6.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      6,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 10.25,
+     "point": [
+      2.75,
+      6.25,
+      136.88677850165996,
+      1
+     ],
+     "surface": 136.88677850165996,
+     "get_xy_f": [
+      2.25,
+      10.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      10,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.12045334326924717
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 10.25,
+     "point": [
+      6.75,
+      6.25,
+      125.16012061435922,
+      1
+     ],
+     "surface": 125.16012061435922,
+     "get_xy_f": [
+      6.25,
+      10.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      10,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 10.25,
+     "point": [
+      10.75,
+      6.25,
+      112.91568067956136,
+      1
+     ],
+     "surface": 112.91568067956136,
+     "get_xy_f": [
+      10.25,
+      10.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      10,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.37540656862455535
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 10.25,
+     "point": [
+      14.75,
+      6.25,
+      8.5478426535897931,
+      1
+     ],
+     "surface": 8.5478426535897931,
+     "get_xy_f": [
+      14.25,
+      10.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      10,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.49999999999999911
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 14.25,
+     "point": [
+      2.75,
+      2.25,
+      -6.40625,
+      1
+     ],
+     "surface": -6.40625,
+     "get_xy_f": [
+      2.25,
+      14.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      14,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 14.25,
+     "point": [
+      6.75,
+      2.25,
+      -9.90625,
+      1
+     ],
+     "surface": -9.90625,
+     "get_xy_f": [
+      6.25,
+      14.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      14,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 14.25,
+     "point": [
+      10.75,
+      2.25,
+      -13.40625,
+      1
+     ],
+     "surface": -13.40625,
+     "get_xy_f": [
+      10.25,
+      14.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      14,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 14.25,
+     "point": [
+      14.75,
+      2.25,
+      -17.650689934797853,
+      1
+     ],
+     "surface": -17.650689934797853,
+     "get_xy_f": [
+      14.25,
+      14.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      14,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.3754065686245518
+    }
+   ],
+   "surface_at_origin": -4,
+   "surface_at_start": -7.4000000000000004,
+   "sublevels": []
+  },
+  {
+   "name": "Hilbert's Curve",
+   "hotkey": "s",
+   "flags": 0,
+   "stars_needed": 1400,
+   "minx": 0.5,
+   "miny": 16.5,
+   "maxx": 16.5,
+   "maxy": 0.5,
+   "startx": 2.3999999999999999,
+   "starty": 15.4,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 16,
+   "cols": 16,
+   "map_tiles": [
+    "!!!!!!!!!!!!!!!!",
+    "ggg!rgggGGGgggr!",
+    "g*g!gf-------fg!",
+    "g|g!g|ggGGGgg|g!",
+    "g|g!g|g!!!!!g|g!",
+    "g|gxg|g!rgggg|g!",
+    "gf---fg!gf---fg!",
+    "rgggggr!g|ggggr!",
+    "!!!!!!!!g|o!!!!!",
+    "rgggggr!g|ggggr!",
+    "gf---fg!gf---fg!",
+    "g|ggg|g!rgggg|g!",
+    "g|g!x|g!!!!!g|g!",
+    "g|g!g|ggGGGgg|g!",
+    "g|g!gf-------fg!",
+    "g|g!rgggGGGgggr!"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       1,
+       0,
+       11
+      ],
+      [
+       -5.5,
+       2,
+       1,
+       97.141592653589797
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      4,
+      11,
+      97.141592653589797,
+      1
+     ],
+     "shape": "shGeostatue",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       11
+      ],
+      [
+       0,
+       1,
+       0,
+       8
+      ],
+      [
+       -4,
+       5.5,
+       1,
+       22.320796326794902
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      11,
+      8,
+      22.320796326794902,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       1,
+       0,
+       4
+      ],
+      [
+       -2,
+       2.5,
+       1,
+       -8.2831853071795862
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      5,
+      4,
+      -8.2831853071795862,
+      1
+     ],
+     "shape": "shGeostatue",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 1,
+     "y": 2,
+     "which": "Hilbert's Curve",
+     "where": [
+      2,
+      14,
+      110.04515625000001,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     3.3999999999999999,
+     0.59999999999999964,
+     0.17999999999999994,
+     1
+    ],
+    "heading_angle": -0.017453292519943295,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Hilbert's Curve",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16766208,
+     "desc": "Collect the triangle in below 55 seconds",
+     "achievement_name": "HILBERT",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 12200
+      },
+      {
+       "t": 10,
+       "sa": 8200
+      },
+      {
+       "t": 30,
+       "sa": 2600
+      },
+      {
+       "t": 38,
+       "sa": 1255.9999999999998
+      },
+      {
+       "t": 45,
+       "sa": 500
+      },
+      {
+       "t": 60,
+       "sa": 50
+      },
+      {
+       "t": 75,
+       "sa": 19.999999999999996
+      },
+      {
+       "t": 100,
+       "sa": 9.9999999999999982
+      },
+      {
+       "t": -8,
+       "sa": 15976
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 16728128,
+     "desc": "Collect the triangle in below 60 seconds",
+     "achievement_name": "",
+     "leaderboard_name": "Hilbert's Curve",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 3700
+      },
+      {
+       "t": 10,
+       "sa": 2600
+      },
+      {
+       "t": 30,
+       "sa": 1000
+      },
+      {
+       "t": 38,
+       "sa": 584.00000000000011
+      },
+      {
+       "t": 45,
+       "sa": 325
+      },
+      {
+       "t": 60,
+       "sa": 100
+      },
+      {
+       "t": 75,
+       "sa": 40
+      },
+      {
+       "t": 100,
+       "sa": 19.999999999999996
+      },
+      {
+       "t": -8,
+       "sa": 4723.9999999999991
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 2.25,
+     "mapy": 2.25,
+     "point": [
+      2.75,
+      14.25,
+      104.90625,
+      1
+     ],
+     "surface": 104.90625,
+     "get_xy_f": [
+      2.25,
+      2.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 2.25,
+     "point": [
+      6.75,
+      14.25,
+      92.488666392643978,
+      1
+     ],
+     "surface": 92.488666392643978,
+     "get_xy_f": [
+      6.25,
+      2.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.37234421388663463
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 2.25,
+     "point": [
+      10.75,
+      14.25,
+      65.235342653589782,
+      1
+     ],
+     "surface": 65.235342653589782,
+     "get_xy_f": [
+      10.25,
+      2.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 2.25,
+     "point": [
+      14.75,
+      14.25,
+      38.137222796736502,
+      1
+     ],
+     "surface": 38.137222796736502,
+     "get_xy_f": [
+      14.25,
+      2.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.50584160705203018
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 6.25,
+     "point": [
+      2.75,
+      10.25,
+      101.96200054089054,
+      1
+     ],
+     "surface": 101.96200054089054,
+     "get_xy_f": [
+      2.25,
+      6.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      6,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.12045334326924717
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 6.25,
+     "point": [
+      6.75,
+      10.25,
+      81.490902718791943,
+      1
+     ],
+     "surface": 81.490902718791943,
+     "get_xy_f": [
+      6.25,
+      6.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      6,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.37540656862455535
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 6.25,
+     "point": [
+      10.75,
+      10.25,
+      32.205481085464399,
+      1
+     ],
+     "surface": 32.205481085464399,
+     "get_xy_f": [
+      10.25,
+      6.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      6,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.37234421388663463
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 6.25,
+     "point": [
+      14.75,
+      10.25,
+      12.207717411612352,
+      1
+     ],
+     "surface": 12.207717411612352,
+     "get_xy_f": [
+      14.25,
+      6.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      6,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.37540656862455268
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 10.25,
+     "point": [
+      2.75,
+      6.25,
+      4.7054810854644034,
+      1
+     ],
+     "surface": 4.7054810854644034,
+     "get_xy_f": [
+      2.25,
+      10.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      10,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.37234421388663552
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 10.25,
+     "point": [
+      6.75,
+      6.25,
+      -6.1459625104430851,
+      1
+     ],
+     "surface": -6.1459625104430851,
+     "get_xy_f": [
+      6.25,
+      10.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      10,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.50584160705203018
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 10.25,
+     "point": [
+      10.75,
+      6.25,
+      12.462000540890543,
+      1
+     ],
+     "surface": 12.462000540890543,
+     "get_xy_f": [
+      10.25,
+      10.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      10,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.12045334326925428
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 10.25,
+     "point": [
+      14.75,
+      6.25,
+      1.1372227967365047,
+      1
+     ],
+     "surface": 1.1372227967365047,
+     "get_xy_f": [
+      14.25,
+      10.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      10,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.50584160705203018
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 14.25,
+     "point": [
+      2.75,
+      2.25,
+      1.40625,
+      1
+     ],
+     "surface": 1.40625,
+     "get_xy_f": [
+      2.25,
+      14.25,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      14,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 14.25,
+     "point": [
+      6.75,
+      2.25,
+      -16.821184766289047,
+      1
+     ],
+     "surface": -16.821184766289047,
+     "get_xy_f": [
+      6.25,
+      14.25,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      14,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.12045334326925428
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 14.25,
+     "point": [
+      10.75,
+      2.25,
+      -20.54784265358979,
+      1
+     ],
+     "surface": -20.54784265358979,
+     "get_xy_f": [
+      10.25,
+      14.25,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      14,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 14.25,
+     "point": [
+      14.75,
+      2.25,
+      -24.792282588387643,
+      1
+     ],
+     "surface": -24.792282588387643,
+     "get_xy_f": [
+      14.25,
+      14.25,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      14,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.3754065686245518
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 0.17999999999999994,
+   "sublevels": []
+  },
+  {
+   "name": "Cycloid slalom",
+   "hotkey": "c",
+   "flags": 8,
+   "stars_needed": 1500,
+   "minx": -0.5,
+   "miny": 2.5,
+   "maxx": 63.5,
+   "maxy": -2.5,
+   "startx": 0,
+   "starty": 2,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 5,
+   "cols": 64,
+   "map_tiles": [
+    "gggggggG*GggggrgggggG*GgggggrggggggG*GgggggrggggG*Rgggggrggggggo",
+    "gggggggGGGggggggggggGGGggggggggggggGGGggggggggggGGGggggggggggggo",
+    "---------------------------------------------------------------*",
+    "gggggggggggggGGGgggggggggggGGGggggggggggggGGGggggggggggGGGgggggo",
+    "ggggggggrggggG*GgggggrgggggG*GggggggrgggggG*GggggrgggggG*Ggggggo"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       -1,
+       31.5,
+       1,
+       68.567042347832313
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63,
+      2,
+      68.567042347832313,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       -0.5,
+       31.5,
+       1,
+       35.767042347832316
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63,
+      1,
+      35.767042347832316,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63
+      ],
+      [
+       0,
+       1,
+       0,
+       -1
+      ],
+      [
+       0.5,
+       31.5,
+       1,
+       -28.482957652167688
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63,
+      -1,
+      -28.482957652167688,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63
+      ],
+      [
+       0,
+       1,
+       0,
+       -2
+      ],
+      [
+       1,
+       31.5,
+       1,
+       -59.682957652167687
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63,
+      -2,
+      -59.682957652167687,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 8,
+     "y": 0,
+     "which": "Cycloid slalom",
+     "where": [
+      8,
+      2,
+      -2.7884973733966074,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 14,
+     "y": 4,
+     "which": "Cycloid slalom",
+     "where": [
+      14,
+      -2,
+      -28.383972540562059,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 21,
+     "y": 0,
+     "which": "Cycloid slalom",
+     "where": [
+      21,
+      2,
+      3.7551635623360942,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 28,
+     "y": 4,
+     "which": "Cycloid slalom",
+     "where": [
+      28,
+      -2,
+      -46.422405978963624,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 36,
+     "y": 0,
+     "which": "Cycloid slalom",
+     "where": [
+      36,
+      2,
+      17.683406809178052,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 43,
+     "y": 4,
+     "which": "Cycloid slalom",
+     "where": [
+      43,
+      -2,
+      -59.961736288583218,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 49,
+     "y": 0,
+     "which": "Cycloid slalom",
+     "where": [
+      49,
+      2,
+      34.615978522417841,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 56,
+     "y": 4,
+     "which": "Cycloid slalom",
+     "where": [
+      56,
+      -2,
+      -65.955059438940424,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 63,
+     "y": 2,
+     "which": "Cycloid slalom",
+     "where": [
+      63,
+      0,
+      1.0490449530258452,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "heading_angle": -1.5707963267948983,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Cycloid slalom",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16777152,
+     "desc": "Collect all triangles in below 1:25, reversing time at most 3 times",
+     "achievement_name": "CYCLOID1",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 1255.9999999999998
+      },
+      {
+       "t": 10,
+       "sa": 1000
+      },
+      {
+       "t": 30,
+       "sa": 584.00000000000011
+      },
+      {
+       "t": 38,
+       "sa": 453.44
+      },
+      {
+       "t": 45,
+       "sa": 356.00000000000006
+      },
+      {
+       "t": 60,
+       "sa": 200
+      },
+      {
+       "t": 75,
+       "sa": 116.00000000000001
+      },
+      {
+       "t": 100,
+       "sa": 62.5
+      },
+      {
+       "t": -8,
+       "sa": 1483.8400000000001
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 16766208,
+     "desc": "Collect all triangles in below 1:10, reversing time at most 3 times",
+     "achievement_name": "CYCLOID2",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 5000
+      },
+      {
+       "t": 10,
+       "sa": 3700
+      },
+      {
+       "t": 30,
+       "sa": 1700
+      },
+      {
+       "t": 38,
+       "sa": 1124.0000000000002
+      },
+      {
+       "t": 45,
+       "sa": 725
+      },
+      {
+       "t": 60,
+       "sa": 200
+      },
+      {
+       "t": 75,
+       "sa": 66.666666666666657
+      },
+      {
+       "t": 100,
+       "sa": 25
+      },
+      {
+       "t": -8,
+       "sa": 6184
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 4243520,
+     "desc": "Collect the triangle without reversing time",
+     "achievement_name": "",
+     "leaderboard_name": "Cycloid slalom",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 304.08163265306121
+      },
+      {
+       "t": 10,
+       "sa": 284.18367346938783
+      },
+      {
+       "t": 30,
+       "sa": 247.44897959183669
+      },
+      {
+       "t": 38,
+       "sa": 233.89795918367349
+      },
+      {
+       "t": 45,
+       "sa": 222.57653061224491
+      },
+      {
+       "t": 60,
+       "sa": 200
+      },
+      {
+       "t": 75,
+       "sa": 179.71938775510205
+      },
+      {
+       "t": 100,
+       "sa": 151.0204081632653
+      },
+      {
+       "t": -8,
+       "sa": 320.73469387755102
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 2
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 8.25,
+     "mapy": 0.875,
+     "point": [
+      7.75,
+      1.625,
+      -5.0466856526014459,
+      1
+     ],
+     "surface": -5.0466856526014459,
+     "get_xy_f": [
+      8.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      0,
+      0
+     ],
+     "mapchar": "*",
+     "safe_alt": 0.90606465489344146
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 0.875,
+     "point": [
+      23.75,
+      1.625,
+      0.52985206864724854,
+      1
+     ],
+     "surface": 0.52985206864724854,
+     "get_xy_f": [
+      24.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      0,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.2167234826931406
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 0.875,
+     "point": [
+      39.75,
+      1.625,
+      13.632332984127643,
+      1
+     ],
+     "surface": 13.632332984127643,
+     "get_xy_f": [
+      40.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      0,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.4218096631154467
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 0.875,
+     "point": [
+      55.75,
+      1.625,
+      34.377423551687102,
+      1
+     ],
+     "surface": 34.377423551687102,
+     "get_xy_f": [
+      56.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      0,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 1.7558421957961912
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 2.125,
+     "point": [
+      7.75,
+      0.375,
+      -10.390435652601447,
+      1
+     ],
+     "surface": -10.390435652601447,
+     "get_xy_f": [
+      8.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.33666867953296098
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 2.125,
+     "point": [
+      23.75,
+      0.375,
+      -14.813897931352752,
+      1
+     ],
+     "surface": -14.813897931352752,
+     "get_xy_f": [
+      24.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.34172348269314057
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 2.125,
+     "point": [
+      39.75,
+      0.375,
+      -11.711417015872357,
+      1
+     ],
+     "surface": -11.711417015872357,
+     "get_xy_f": [
+      40.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.54680966311544732
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 2.125,
+     "point": [
+      55.75,
+      0.375,
+      -0.96632644831290482,
+      1
+     ],
+     "surface": -0.96632644831290482,
+     "get_xy_f": [
+      56.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 0.88084219579619827
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 3.375,
+     "point": [
+      7.75,
+      -0.875,
+      -15.109185652601447,
+      1
+     ],
+     "surface": -15.109185652601447,
+     "get_xy_f": [
+      8.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      3,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.2116686795329592
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 3.375,
+     "point": [
+      23.75,
+      -0.875,
+      -29.532647931352752,
+      1
+     ],
+     "surface": -29.532647931352752,
+     "get_xy_f": [
+      24.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      3,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.89000527202980351
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 3.375,
+     "point": [
+      39.75,
+      -0.875,
+      -36.430167015872357,
+      1
+     ],
+     "surface": -36.430167015872357,
+     "get_xy_f": [
+      40.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      3,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.68499616303022748
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 3.375,
+     "point": [
+      55.75,
+      -0.875,
+      -35.685076448312898,
+      1
+     ],
+     "surface": -35.685076448312898,
+     "get_xy_f": [
+      56.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      3,
+      0
+     ],
+     "mapchar": "G",
+     "safe_alt": 0.36333174007938851
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 4.625,
+     "point": [
+      7.75,
+      -2.125,
+      -19.202935652601447,
+      1
+     ],
+     "surface": -19.202935652601447,
+     "get_xy_f": [
+      8.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      4,
+      0
+     ],
+     "mapchar": "r",
+     "safe_alt": 2.0866686795329592
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 4.625,
+     "point": [
+      23.75,
+      -2.125,
+      -43.626397931352749,
+      1
+     ],
+     "surface": -43.626397931352749,
+     "get_xy_f": [
+      24.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      4,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.7650052720297964
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 4.625,
+     "point": [
+      39.75,
+      -2.125,
+      -60.523917015872357,
+      1
+     ],
+     "surface": -60.523917015872357,
+     "get_xy_f": [
+      40.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      4,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 1.5599961630302346
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 4.625,
+     "point": [
+      55.75,
+      -2.125,
+      -69.778826448312898,
+      1
+     ],
+     "surface": -69.778826448312898,
+     "get_xy_f": [
+      56.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      4,
+      0
+     ],
+     "mapchar": "*",
+     "safe_alt": 1.2383317400793885
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 0,
+   "sublevels": []
+  },
+  {
+   "name": "Multi-floor",
+   "hotkey": "m",
+   "flags": 0,
+   "stars_needed": 1600,
+   "minx": -1.5,
+   "miny": 1.5,
+   "maxx": 1.5,
+   "maxy": -1.5,
+   "startx": 0,
+   "starty": 1,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 3,
+   "cols": 3,
+   "map_tiles": [
+    "ggg",
+    "ggg",
+    "ggg"
+   ],
+   "statues": [],
+   "triangles": [
+    {
+     "x": 1,
+     "y": 1,
+     "which": "Multi-floor#1",
+     "where": [
+      0,
+      0,
+      -3,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "which": "Multi-floor#2",
+     "where": [
+      0,
+      0,
+      -6,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "which": "Multi-floor#3",
+     "where": [
+      0,
+      0,
+      -9,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "which": "Multi-floor#4",
+     "where": [
+      0,
+      0,
+      -12,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     -1,
+     0,
+     0,
+     1
+    ],
+    "heading_angle": -3.1590459461097256,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Multi-floor",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 4259648,
+     "desc": "Collect all the triangles in below 300 seconds, reversing time at most 3 times",
+     "achievement_name": "MULTIFLOOR",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 325
+      },
+      {
+       "t": 10,
+       "sa": 310.25
+      },
+      {
+       "t": 30,
+       "sa": 282.25
+      },
+      {
+       "t": 38,
+       "sa": 271.61000000000001
+      },
+      {
+       "t": 45,
+       "sa": 262.5625
+      },
+      {
+       "t": 60,
+       "sa": 244
+      },
+      {
+       "t": 75,
+       "sa": 226.5625
+      },
+      {
+       "t": 100,
+       "sa": 200
+      },
+      {
+       "t": -8,
+       "sa": 337.15999999999997
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    },
+    {
+     "color": 16766208,
+     "desc": "Collect all the triangles in below 150 seconds, reversing time at most once",
+     "achievement_name": "MULTIFLOOR2",
+     "leaderboard_name": "",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 1000
+      },
+      {
+       "t": 10,
+       "sa": 884
+      },
+      {
+       "t": 30,
+       "sa": 676
+      },
+      {
+       "t": 38,
+       "sa": 601.7600000000001
+      },
+      {
+       "t": 45,
+       "sa": 541
+      },
+      {
+       "t": 60,
+       "sa": 424
+      },
+      {
+       "t": 75,
+       "sa": 325
+      },
+      {
+       "t": 100,
+       "sa": 200
+      },
+      {
+       "t": -8,
+       "sa": 1098.5600000000002
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 0.625,
+     "mapy": 0.625,
+     "point": [
+      -0.875,
+      0.875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      0.625,
+      0.625,
+      0
+     ],
+     "get_xy_i": [
+      0,
+      0,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.4375
+    },
+    {
+     "mapx": 1.375,
+     "mapy": 0.625,
+     "point": [
+      -0.125,
+      0.875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      1.375,
+      0.625,
+      0
+     ],
+     "get_xy_i": [
+      1,
+      0,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 0.625,
+     "point": [
+      0.625,
+      0.875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      0.625,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      0,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.375
+    },
+    {
+     "mapx": 2.875,
+     "mapy": 0.625,
+     "point": [
+      1.375,
+      0.875,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.875,
+      0.625,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      0,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5625
+    },
+    {
+     "mapx": 0.625,
+     "mapy": 1.375,
+     "point": [
+      -0.875,
+      0.125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      0.625,
+      1.375,
+      0
+     ],
+     "get_xy_i": [
+      0,
+      1,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.25
+    },
+    {
+     "mapx": 1.375,
+     "mapy": 1.375,
+     "point": [
+      -0.125,
+      0.125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      1.375,
+      1.375,
+      0
+     ],
+     "get_xy_i": [
+      1,
+      1,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.0625
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 1.375,
+     "point": [
+      0.625,
+      0.125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      1.375,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      1,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.1875
+    },
+    {
+     "mapx": 2.875,
+     "mapy": 1.375,
+     "point": [
+      1.375,
+      0.125,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.875,
+      1.375,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      1,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.375
+    },
+    {
+     "mapx": 0.625,
+     "mapy": 2.125,
+     "point": [
+      -0.875,
+      -0.625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      0.625,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      0,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.375
+    },
+    {
+     "mapx": 1.375,
+     "mapy": 2.125,
+     "point": [
+      -0.125,
+      -0.625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      1.375,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      1,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.1875
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 2.125,
+     "point": [
+      0.625,
+      -0.625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.3125
+    },
+    {
+     "mapx": 2.875,
+     "mapy": 2.125,
+     "point": [
+      1.375,
+      -0.625,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.875,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 0.625,
+     "mapy": 2.875,
+     "point": [
+      -0.875,
+      -1.375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      0.625,
+      2.875,
+      0
+     ],
+     "get_xy_i": [
+      0,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5625
+    },
+    {
+     "mapx": 1.375,
+     "mapy": 2.875,
+     "point": [
+      -0.125,
+      -1.375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      1.375,
+      2.875,
+      0
+     ],
+     "get_xy_i": [
+      1,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.375
+    },
+    {
+     "mapx": 2.125,
+     "mapy": 2.875,
+     "point": [
+      0.625,
+      -1.375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.125,
+      2.875,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.5
+    },
+    {
+     "mapx": 2.875,
+     "mapy": 2.875,
+     "point": [
+      1.375,
+      -1.375,
+      0,
+      1
+     ],
+     "surface": 0,
+     "get_xy_f": [
+      2.875,
+      2.875,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "g",
+     "safe_alt": 0.6875
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": 0,
+   "sublevels": [
+    {
+     "name": "Multi-floor#1",
+     "surface_at_origin": -3,
+     "start": {
+      "where": [
+       -1,
+       0,
+       -3,
+       1
+      ],
+      "heading_angle": -3.1590459461097256,
+      "vel": 0,
+      "t": 0,
+      "timer": 0,
+      "on_surface": "Multi-floor#1",
+      "sstime": -100,
+      "last_tramp": -100,
+      "collected_triangles": 0,
+      "goals": 0,
+      "failed": 0
+     },
+     "triangles_left": 0,
+     "map_tiles": [
+      "ggg",
+      "g*g",
+      "ggg"
+     ]
+    },
+    {
+     "name": "Multi-floor#2",
+     "surface_at_origin": -6,
+     "start": {
+      "where": [
+       -1,
+       0,
+       -6,
+       1
+      ],
+      "heading_angle": -3.1590459461097256,
+      "vel": 0,
+      "t": 0,
+      "timer": 0,
+      "on_surface": "Multi-floor#2",
+      "sstime": -100,
+      "last_tramp": -100,
+      "collected_triangles": 0,
+      "goals": 0,
+      "failed": 0
+     },
+     "triangles_left": 0,
+     "map_tiles": [
+      "ggg",
+      "g*g",
+      "ggg"
+     ]
+    },
+    {
+     "name": "Multi-floor#3",
+     "surface_at_origin": -9,
+     "start": {
+      "where": [
+       -1,
+       0,
+       -9,
+       1
+      ],
+      "heading_angle": -3.1590459461097256,
+      "vel": 0,
+      "t": 0,
+      "timer": 0,
+      "on_surface": "Multi-floor#3",
+      "sstime": -100,
+      "last_tramp": -100,
+      "collected_triangles": 0,
+      "goals": 0,
+      "failed": 0
+     },
+     "triangles_left": 0,
+     "map_tiles": [
+      "ggg",
+      "g*g",
+      "ggg"
+     ]
+    },
+    {
+     "name": "Multi-floor#4",
+     "surface_at_origin": -12,
+     "start": {
+      "where": [
+       -1,
+       0,
+       -12,
+       1
+      ],
+      "heading_angle": -3.1590459461097256,
+      "vel": 0,
+      "t": 0,
+      "timer": 0,
+      "on_surface": "Multi-floor#4",
+      "sstime": -100,
+      "last_tramp": -100,
+      "collected_triangles": 0,
+      "goals": 0,
+      "failed": 0
+     },
+     "triangles_left": 0,
+     "map_tiles": [
+      "ggg",
+      "g*g",
+      "ggg"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ski Jumping",
+   "hotkey": "r",
+   "flags": 32,
+   "stars_needed": 1700,
+   "minx": -0.5,
+   "miny": 2.5,
+   "maxx": 15.5,
+   "maxy": -2.5,
+   "startx": 0,
+   "starty": 2,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 5,
+   "cols": 16,
+   "map_tiles": [
+    "!!!!!!!!!~~~~~~~",
+    "!!!!!!!!!~~~~~~~",
+    "-----!!!!~~~~~*~",
+    "!!!!!!!!!~~~~~~~",
+    "!!!!!!!!!~~~~~~~"
+   ],
+   "statues": [],
+   "triangles": [
+    {
+     "x": 14,
+     "y": 2,
+     "which": "Ski Jumping",
+     "where": [
+      14,
+      0,
+      0.045156250000000231,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     0,
+     0,
+     18.199999999999999,
+     1
+    ],
+    "heading_angle": -1.5882496193148417,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Ski Jumping",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 4243520,
+     "desc": "Jump as far as you can",
+     "achievement_name": "",
+     "leaderboard_name": "Ski Jumping",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 0
+      },
+      {
+       "t": 10,
+       "sa": -125
+      },
+      {
+       "t": 30,
+       "sa": -375
+      },
+      {
+       "t": 38,
+       "sa": -475
+      },
+      {
+       "t": 45,
+       "sa": -562.5
+      },
+      {
+       "t": 60,
+       "sa": -750
+      },
+      {
+       "t": 75,
+       "sa": -937.5
+      },
+      {
+       "t": 100,
+       "sa": -1250
+      },
+      {
+       "t": -8,
+       "sa": 100
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 2.25,
+     "mapy": 0.875,
+     "point": [
+      1.75,
+      1.625,
+      12.729567307692308,
+      1
+     ],
+     "surface": 12.729567307692308,
+     "get_xy_f": [
+      2.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      0,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 1.2714743589743591
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 0.875,
+     "point": [
+      5.75,
+      1.625,
+      4.671875,
+      1
+     ],
+     "surface": 4.671875,
+     "get_xy_f": [
+      6.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      0,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 0.875,
+     "point": [
+      9.75,
+      1.625,
+      7.921875,
+      1
+     ],
+     "surface": 7.921875,
+     "get_xy_f": [
+      10.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      0,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 0.875,
+     "point": [
+      13.75,
+      1.625,
+      11.171875,
+      1
+     ],
+     "surface": 11.171875,
+     "get_xy_f": [
+      14.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      0,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.9375
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 2.125,
+     "point": [
+      1.75,
+      0.375,
+      11.635817307692308,
+      1
+     ],
+     "surface": 11.635817307692308,
+     "get_xy_f": [
+      2.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      2,
+      0
+     ],
+     "mapchar": "-",
+     "safe_alt": 1.8964743589743591
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 2.125,
+     "point": [
+      5.75,
+      0.375,
+      1.078125,
+      1
+     ],
+     "surface": 1.078125,
+     "get_xy_f": [
+      6.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      2,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 0.3125
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 2.125,
+     "point": [
+      9.75,
+      0.375,
+      1.828125,
+      1
+     ],
+     "surface": 1.828125,
+     "get_xy_f": [
+      10.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      2,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.3125
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 2.125,
+     "point": [
+      13.75,
+      0.375,
+      2.578125,
+      1
+     ],
+     "surface": 2.578125,
+     "get_xy_f": [
+      14.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      2,
+      0
+     ],
+     "mapchar": "*",
+     "safe_alt": 0.3125
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 3.375,
+     "point": [
+      1.75,
+      -0.875,
+      10.542067307692308,
+      1
+     ],
+     "surface": 10.542067307692308,
+     "get_xy_f": [
+      2.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      3,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 2.5214743589743591
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 3.375,
+     "point": [
+      5.75,
+      -0.875,
+      -2.515625,
+      1
+     ],
+     "surface": -2.515625,
+     "get_xy_f": [
+      6.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      3,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 0.5625
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 3.375,
+     "point": [
+      9.75,
+      -0.875,
+      -4.265625,
+      1
+     ],
+     "surface": -4.265625,
+     "get_xy_f": [
+      10.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      3,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.5625
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 3.375,
+     "point": [
+      13.75,
+      -0.875,
+      -6.015625,
+      1
+     ],
+     "surface": -6.015625,
+     "get_xy_f": [
+      14.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      3,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.5625
+    },
+    {
+     "mapx": 2.25,
+     "mapy": 4.625,
+     "point": [
+      1.75,
+      -2.125,
+      9.4483173076923084,
+      1
+     ],
+     "surface": 9.4483173076923084,
+     "get_xy_f": [
+      2.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      2,
+      4,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 3.1464743589743591
+    },
+    {
+     "mapx": 6.25,
+     "mapy": 4.625,
+     "point": [
+      5.75,
+      -2.125,
+      -6.109375,
+      1
+     ],
+     "surface": -6.109375,
+     "get_xy_f": [
+      6.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      6,
+      4,
+      0
+     ],
+     "mapchar": "!",
+     "safe_alt": 1.1875
+    },
+    {
+     "mapx": 10.25,
+     "mapy": 4.625,
+     "point": [
+      9.75,
+      -2.125,
+      -10.359375,
+      1
+     ],
+     "surface": -10.359375,
+     "get_xy_f": [
+      10.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      10,
+      4,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 1.1875
+    },
+    {
+     "mapx": 14.25,
+     "mapy": 4.625,
+     "point": [
+      13.75,
+      -2.125,
+      -14.609375,
+      1
+     ],
+     "surface": -14.609375,
+     "get_xy_f": [
+      14.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      14,
+      4,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 1.1875
+    }
+   ],
+   "surface_at_origin": 18.199999999999999,
+   "surface_at_start": 18.199999999999999,
+   "sublevels": []
+  },
+  {
+   "name": "Bumpy Ride",
+   "hotkey": "b",
+   "flags": 0,
+   "stars_needed": 1800,
+   "minx": 0,
+   "miny": 2.5,
+   "maxx": 64,
+   "maxy": -2.5,
+   "startx": 0,
+   "starty": 4,
+   "scale": 1,
+   "real_bounds": "skipped (--no-shapes)",
+   "rows": 5,
+   "cols": 64,
+   "map_tiles": [
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o"
+   ],
+   "statues": [
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63.5
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       -1,
+       31.75,
+       1,
+       65.484596596873089
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63.5,
+      2,
+      65.484596596873089,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63.5
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       -0.5,
+       31.75,
+       1,
+       33.310478803402283
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63.5,
+      1,
+      33.310478803402283,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63.5
+      ],
+      [
+       0,
+       1,
+       0,
+       -1
+      ],
+      [
+       0.5,
+       31.75,
+       1,
+       -30.280878152517261
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63.5,
+      -1,
+      -30.280878152517261,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    },
+    {
+     "T": [
+      [
+       1,
+       0,
+       0,
+       63.5
+      ],
+      [
+       0,
+       1,
+       0,
+       -2
+      ],
+      [
+       1,
+       31.75,
+       1,
+       -61.409414164707883
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "T_C0": [
+      63.5,
+      -2,
+      -61.409414164707883,
+      1
+     ],
+     "shape": "shBall",
+     "color": -1
+    }
+   ],
+   "triangles": [
+    {
+     "x": 63,
+     "y": 2,
+     "which": "Bumpy Ride",
+     "where": [
+      63.5,
+      0,
+      -0.040677496002800462,
+      1
+     ],
+     "colors": [
+      -2817793,
+      -541458177,
+      -1080033025,
+      -1618673409,
+      2137653503,
+      1615855871,
+      -2817793
+     ]
+    }
+   ],
+   "start": {
+    "where": [
+     0.5,
+     -2,
+     -0.35036109755098954,
+     1
+    ],
+    "heading_angle": -1.0646508437165421,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Bumpy Ride",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0
+   },
+   "goals": [
+    {
+     "color": 16777152,
+     "desc": "Collect the triangle in below 1:25, reversing time at most 3 times",
+     "achievement_name": "BUMPY",
+     "leaderboard_name": "Bumpy Ride",
+     "sa": [
+      {
+       "t": 0,
+       "sa": 1255.9999999999998
+      },
+      {
+       "t": 10,
+       "sa": 1000
+      },
+      {
+       "t": 30,
+       "sa": 584.00000000000011
+      },
+      {
+       "t": 38,
+       "sa": 453.44
+      },
+      {
+       "t": 45,
+       "sa": 356.00000000000006
+      },
+      {
+       "t": 60,
+       "sa": 200
+      },
+      {
+       "t": 75,
+       "sa": 116.00000000000001
+      },
+      {
+       "t": 100,
+       "sa": 62.5
+      },
+      {
+       "t": -8,
+       "sa": 1483.8400000000001
+      }
+     ],
+     "check_rev0": {
+      "rev": 0,
+      "result": 0
+     },
+     "check_rev1": {
+      "rev": 1,
+      "result": 0
+     }
+    }
+   ],
+   "grid": [
+    {
+     "mapx": 8.25,
+     "mapy": 0.875,
+     "point": [
+      8.25,
+      1.625,
+      6.4263655461471725,
+      1
+     ],
+     "surface": 6.4263655461471725,
+     "get_xy_f": [
+      8.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      0,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 1.3519823714718591
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 0.875,
+     "point": [
+      24.25,
+      1.625,
+      19.708979912699451,
+      1
+     ],
+     "surface": 19.708979912699451,
+     "get_xy_f": [
+      24.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      0,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 1.1153866910615235
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 0.875,
+     "point": [
+      40.25,
+      1.625,
+      32.52475650093681,
+      1
+     ],
+     "surface": 32.52475650093681,
+     "get_xy_f": [
+      40.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      0,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 1.172962642220412
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 0.875,
+     "point": [
+      56.25,
+      1.625,
+      45.976106747494271,
+      1
+     ],
+     "surface": 45.976106747494271,
+     "get_xy_f": [
+      56.25,
+      0.875,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      0,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.62243496406334486
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 2.125,
+     "point": [
+      8.25,
+      0.375,
+      1.6045538522439735,
+      1
+     ],
+     "surface": 1.6045538522439735,
+     "get_xy_f": [
+      8.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      2,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.446367105552814
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 2.125,
+     "point": [
+      24.25,
+      0.375,
+      4.3616550146508306,
+      1
+     ],
+     "surface": 4.3616550146508306,
+     "get_xy_f": [
+      24.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      2,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.4945861813637773
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 2.125,
+     "point": [
+      40.25,
+      0.375,
+      7.4139823232415019,
+      1
+     ],
+     "surface": 7.4139823232415019,
+     "get_xy_f": [
+      40.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      2,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.71235746582566861
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 2.125,
+     "point": [
+      56.25,
+      0.375,
+      10.655993167134582,
+      1
+     ],
+     "surface": 10.655993167134582,
+     "get_xy_f": [
+      56.25,
+      2.125,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      2,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.037861359198376743
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 3.375,
+     "point": [
+      8.25,
+      -0.875,
+      -3.3942886723661512,
+      1
+     ],
+     "surface": -3.3942886723661512,
+     "get_xy_f": [
+      8.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      3,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.3574980223144042
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 3.375,
+     "point": [
+      24.25,
+      -0.875,
+      -10.844076115502908,
+      1
+     ],
+     "surface": -10.844076115502908,
+     "get_xy_f": [
+      24.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      3,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.81816692583875561
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 3.375,
+     "point": [
+      40.25,
+      -0.875,
+      -17.612551876269265,
+      1
+     ],
+     "surface": -17.612551876269265,
+     "get_xy_f": [
+      40.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      3,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.78087012579543824
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 3.375,
+     "point": [
+      56.25,
+      -0.875,
+      -24.829475084904633,
+      1
+     ],
+     "surface": -24.829475084904633,
+     "get_xy_f": [
+      56.25,
+      3.375,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      3,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.85130829995978274
+    },
+    {
+     "mapx": 8.25,
+     "mapy": 4.625,
+     "point": [
+      8.25,
+      -2.125,
+      -8.7518545654524651,
+      1
+     ],
+     "surface": -8.7518545654524651,
+     "get_xy_f": [
+      8.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      8,
+      4,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 1.2832006162887204
+    },
+    {
+     "mapx": 24.25,
+     "mapy": 4.625,
+     "point": [
+      24.25,
+      -2.125,
+      -25.629583088502912,
+      1
+     ],
+     "surface": -25.629583088502912,
+     "get_xy_f": [
+      24.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      24,
+      4,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 0.90098585767218609
+    },
+    {
+     "mapx": 40.25,
+     "mapy": 4.625,
+     "point": [
+      40.25,
+      -2.125,
+      -42.992130760790211,
+      1
+     ],
+     "surface": -42.992130760790211,
+     "get_xy_f": [
+      40.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      40,
+      4,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 1.680238151332297
+    },
+    {
+     "mapx": 56.25,
+     "mapy": 4.625,
+     "point": [
+      56.25,
+      -2.125,
+      -59.859621804428983,
+      1
+     ],
+     "surface": -59.859621804428983,
+     "get_xy_f": [
+      56.25,
+      4.625,
+      0
+     ],
+     "get_xy_i": [
+      56,
+      4,
+      0
+     ],
+     "mapchar": "~",
+     "safe_alt": 1.2750636420554429
+    }
+   ],
+   "surface_at_origin": 0,
+   "surface_at_start": -0.35036109755098954,
+   "sublevels": []
+  }
+ ]
+}

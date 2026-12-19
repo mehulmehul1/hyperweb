@@ -1,0 +1,6749 @@
+{
+ "heading_conversions": [
+  {
+   "a": 0,
+   "heading_to_int": 0,
+   "int_to_heading": 0
+  },
+  {
+   "a": 0.5,
+   "heading_to_int": 103132,
+   "int_to_heading": 0.49999804560188665
+  },
+  {
+   "a": 1,
+   "heading_to_int": 206265,
+   "int_to_heading": 1.0000009393405844
+  },
+  {
+   "a": -1,
+   "heading_to_int": 1089735,
+   "int_to_heading": 5.2831843678390022
+  },
+  {
+   "a": 3.1415926535897931,
+   "heading_to_int": 648000,
+   "int_to_heading": 3.1415926535897931
+  },
+  {
+   "a": 6.2731853071795864,
+   "heading_to_int": 1293937,
+   "int_to_heading": 6.2731836009382969
+  },
+  {
+   "a": 3.5,
+   "heading_to_int": 721927,
+   "int_to_heading": 3.5000008636236397
+  }
+ ],
+ "init_plan": [
+  {
+   "at": [
+    -1,
+    1,
+    0,
+    1
+   ],
+   "vel": [
+    -1.4386796006772746,
+    -1.3893167409180232,
+    0,
+    1
+   ]
+  }
+ ],
+ "spline_plan": [
+  {
+   "at": [
+    -1,
+    1,
+    0,
+    1
+   ],
+   "vel": [
+    -1.4386796006772746,
+    -1.3893167409180232,
+    0,
+    1
+   ]
+  },
+  {
+   "at": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "vel": [
+    1,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "spline": [
+  {
+   "t": 0,
+   "h": [
+    -1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "t": 0.10000000000000001,
+   "h": [
+    -1.013533047654859,
+    0.91546534398564017,
+    0,
+    1.081
+   ]
+  },
+  {
+   "t": 0.20000000000000001,
+   "h": [
+    -0.80015098888669134,
+    0.92616745716249316,
+    0,
+    1.1280000000000003
+   ]
+  },
+  {
+   "t": 0.29999999999999999,
+   "h": [
+    -0.41048590129955925,
+    1.0117704390850506,
+    0,
+    1.1469999999999998
+   ]
+  },
+  {
+   "t": 0.40000000000000002,
+   "h": [
+    0.10483013750247268,
+    1.151938389307805,
+    0,
+    1.1439999999999999
+   ]
+  },
+  {
+   "t": 0.5,
+   "h": [
+    0.69516504991534067,
+    1.3263354073852471,
+    0,
+    1.125
+   ]
+  },
+  {
+   "t": 0.59999999999999998,
+   "h": [
+    1.3098867583349816,
+    1.5146255928718699,
+    0,
+    1.0960000000000001
+   ]
+  },
+  {
+   "t": 0.69999999999999996,
+   "h": [
+    1.8983631851573313,
+    1.6964730453221644,
+    0,
+    1.0629999999999999
+   ]
+  },
+  {
+   "t": 0.80000000000000004,
+   "h": [
+    2.4099622527783278,
+    1.8515418642906234,
+    0,
+    1.032
+   ]
+  },
+  {
+   "t": 0.90000000000000002,
+   "h": [
+    2.7940518835939043,
+    1.9594961493317378,
+    0,
+    1.0089999999999999
+   ]
+  },
+  {
+   "t": 1,
+   "h": [
+    3,
+    2,
+    0,
+    1
+   ]
+  }
+ ],
+ "simulate": {
+  "steps_run": 200,
+  "history": [
+   {
+    "where": [
+     -1,
+     1,
+     0,
+     1
+    ],
+    "heading_angle": -2.373647750870318,
+    "vel": 0,
+    "t": 0,
+    "timer": 0,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0,
+    "slope": 0,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000000010596338,
+     0.99999998976723536,
+     0,
+     1
+    ],
+    "heading_angle": -2.3736427303259147,
+    "vel": 3.6080727660226087e-05,
+    "t": 7.3653185100671809e-09,
+    "timer": 0.001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 3.6080727660226084e-07,
+    "slope": -0.61540790783348998,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.00036080727660226083,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000000423852027,
+     0.99999995906878769,
+     0,
+     1
+    ],
+    "heading_angle": -2.3736376864876791,
+    "vel": 7.2161457355920553e-05,
+    "t": 1.8354446731854106e-06,
+    "timer": 0.002,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 1.4432291267637275e-06,
+    "slope": -0.61540794771833696,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0010824218501614665,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000000953663957,
+     0.99999990790445159,
+     0,
+     1
+    ],
+    "heading_angle": -2.373632627759271,
+    "vel": 0.00010824218908652149,
+    "t": 3.6635573119557062e-06,
+    "timer": 0.0030000000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 3.2472655911881477e-06,
+    "slope": -0.61540798759217452,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0018040364644244203,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000001695397185,
+     0.99999983627402145,
+     0,
+     1
+    ],
+    "heading_angle": -2.3736275539544862,
+    "vel": 0.00014432292285146946,
+    "t": 5.4916699513344605e-06,
+    "timer": 0.0040000000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 5.7729167105680576e-06,
+    "slope": -0.61540802745505085,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0025256511193799095,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000002649049728,
+     0.99999974417729176,
+     0,
+     1
+    ],
+    "heading_angle": -2.3736224648846846,
+    "vel": 0.00018040365865020744,
+    "t": 7.3197825907132267e-06,
+    "timer": 0.0050000000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 9.0201825255848276e-06,
+    "slope": -0.61540806730701414,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.003247265815016769,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.00000038146196,
+     0.99999963161405714,
+     0,
+     1
+    ],
+    "heading_angle": -2.3736173603701594,
+    "vel": 0.00021648439648218093,
+    "t": 9.1478952300919911e-06,
+    "timer": 0.0060000000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 1.2989063076908711e-05,
+    "slope": -0.61540810714811234,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0039688805513238834,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000005192104817,
+     0.99999949858411208,
+     0,
+     1
+    ],
+    "heading_angle": -2.373612240200905,
+    "vel": 0.00025256513634683704,
+    "t": 1.0976007869470757e-05,
+    "timer": 0.0070000000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 1.7679558405198889e-05,
+    "slope": -0.61540814697837876,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0046904953282901792,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000006781503397,
+     0.99999934508725108,
+     0,
+     1
+    ],
+    "heading_angle": -2.3736071041882303,
+    "vel": 0.00028864587824362639,
+    "t": 1.2804120508849523e-05,
+    "timer": 0.0080000000000000002,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 2.3091668551103522e-05,
+    "slope": -0.61540818679788023,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0054121101459046334,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000008582813351,
+     0.99999917112326864,
+     0,
+     1
+    ],
+    "heading_angle": -2.3736019521275695,
+    "vel": 0.00032472662217200159,
+    "t": 1.463223314822829e-05,
+    "timer": 0.0090000000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 2.9225393555259801e-05,
+    "slope": -0.61540822660665717,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0061337250041562799,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000010596032698,
+     0.99999897669195925,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735967838126926,
+    "vel": 0.00036080736813141792,
+    "t": 1.6460345787607056e-05,
+    "timer": 0.010000000000000002,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 3.6080733458293998e-05,
+    "slope": -0.61540826640476165,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0068553399030341945,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000012821148976,
+     0.99999876179204428,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735916380660109,
+    "vel": 0.00039688811815126516,
+    "t": 1.8288458426985824e-05,
+    "timer": 0.011000000000000003,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 4.365768832112083e-05,
+    "slope": -0.61540834596861604,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0075769548628268303,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000001525816969,
+     0.9999985264242881,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735864728703859,
+    "vel": 0.00043296887020050545,
+    "t": 2.0116571066364588e-05,
+    "timer": 0.012000000000000004,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 5.195625820463854e-05,
+    "slope": -0.61540838573442891,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0082985698835177056,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000017907092857,
+     0.99999827058848523,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735812887150152,
+    "vel": 0.00046904962427860063,
+    "t": 2.1944683705743356e-05,
+    "timer": 0.013000000000000005,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 6.0976443149429601e-05,
+    "slope": -0.61540842548969876,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0090201849447910602,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000020767916491,
+     0.99999799428443026,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735760858627208,
+    "vel": 0.0005051303803850156,
+    "t": 2.3772796345122124e-05,
+    "timer": 0.014000000000000005,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 7.0718243196065767e-05,
+    "slope": -0.61540846523448489,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0097418000466361621,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000023840638608,
+     0.99999769751191769,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735708644514371,
+    "vel": 0.00054121113851921757,
+    "t": 2.5600908984500892e-05,
+    "timer": 0.015000000000000006,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 8.1181658385108091e-05,
+    "slope": -0.61540850496883159,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.010463415189042331,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000027125257223,
+     0.99999738027074203,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735656245321173,
+    "vel": 0.00057729189868067617,
+    "t": 2.7429021623879659e-05,
+    "timer": 0.016000000000000007,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 9.2366688757107029e-05,
+    "slope": -0.61540854469278694,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.011185030371998935,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000030621770353,
+     0.99999704256069788,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735603660780655,
+    "vel": 0.00061337266086886337,
+    "t": 2.9257134263258427e-05,
+    "timer": 0.017000000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00010427333435260243,
+    "slope": -0.61540858440639556,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.011906645595495396,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000034330176011,
+     0.99999668438157974,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735550890246859,
+    "vel": 0.00064945342508325368,
+    "t": 3.1085246902637195e-05,
+    "timer": 0.018000000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0001169015952121236,
+    "slope": -0.61540862410970909,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.01262826085952117,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000038250472214,
+     0.9999963057331821,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735497932600413,
+    "vel": 0.00068553419132332406,
+    "t": 3.2913359542015966e-05,
+    "timer": 0.01900000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00013025147137618939,
+    "slope": -0.6154086638027757,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.013349876164065778,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000042382656975,
+     0.99999590661529958,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735444786554449,
+    "vel": 0.00072161495958855454,
+    "t": 3.4741472181394731e-05,
+    "timer": 0.020000000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00014432296288530817,
+    "slope": -0.61540870348565468,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.014071491509118786,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000046726728313,
+     0.99999548702772667,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735391450359828,
+    "vel": 0.00075769572987842621,
+    "t": 3.6569584820773495e-05,
+    "timer": 0.021000000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00015911606977997796,
+    "slope": -0.61540874315836436,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.014793106894669806,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000051282684241,
+     0.99999504697025787,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735337922293827,
+    "vel": 0.0007937765021924229,
+    "t": 3.839769746015226e-05,
+    "timer": 0.022000000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00017463079210068645,
+    "slope": -0.61540878282096423,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.015514722320708489,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000056050500319,
+     0.99999458644038852,
+     0,
+     1
+    ],
+    "heading_angle": -2.373528462167275,
+    "vel": 0.00082985727855307832,
+    "t": 4.0225810099531024e-05,
+    "timer": 0.023000000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00019086712990814146,
+    "slope": -0.61540886211498258,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.016236337807455013,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000061030196032,
+     0.99999410544010914,
+     0,
+     1
+    ],
+    "heading_angle": -2.373523111167581,
+    "vel": 0.00086593805693626952,
+    "t": 4.2053922738909789e-05,
+    "timer": 0.024000000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00020782508326303495,
+    "slope": -0.61540890174644192,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.016957953354893477,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000066221769395,
+     0.99999360396921422,
+     0,
+     1
+    ],
+    "heading_angle": -2.373517739195683,
+    "vel": 0.0009020188373414878,
+    "t": 4.3882035378288553e-05,
+    "timer": 0.025000000000000015,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00022550465220581251,
+    "slope": -0.61540894136793556,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.017679568942777571,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000071625218423,
+     0.99999308202749826,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735123461861769,
+    "vel": 0.00093809961976822715,
+    "t": 4.5710148017667318e-05,
+    "timer": 0.026000000000000016,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00024390583677690966,
+    "slope": -0.61540898097951557,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.01840118457109715,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000077240541132,
+     0.99999253961475587,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735069320266784,
+    "vel": 0.00097418040421598409,
+    "t": 4.7538260657046082e-05,
+    "timer": 0.027000000000000017,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0002630286370167518,
+    "slope": -0.6154090205812297,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.01912280023984211,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000083067735537,
+     0.99999197673078155,
+     0,
+     1
+    ],
+    "heading_angle": -2.3735014965915058,
+    "vel": 0.0010102611906842572,
+    "t": 4.9366373296424847e-05,
+    "timer": 0.028000000000000018,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00028287305296575418,
+    "slope": -0.61540906017311903,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.019844415949002409,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000089106799652,
+     0.99999139337536991,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734960397208771,
+    "vel": 0.0010463419791725474,
+    "t": 5.1194485935803611e-05,
+    "timer": 0.029000000000000019,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00030343908466432223,
+    "slope": -0.61540909975523506,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.020566031698568046,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000095357731493,
+     0.99999078954831544,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734905612391906,
+    "vel": 0.0010824227696803587,
+    "t": 5.3022598575182375e-05,
+    "timer": 0.03000000000000002,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00032472673215285127,
+    "slope": -0.61540913932762986,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.021287647488529057,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000101820529075,
+     0.99999016524941275,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734850609536355,
+    "vel": 0.0011185035622071973,
+    "t": 5.485071121456114e-05,
+    "timer": 0.031000000000000021,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00034673599547172684,
+    "slope": -0.61540917889034774,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.022009263318875563,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000108495158972,
+     0.99998952047523781,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734795828067163,
+    "vel": 0.0011545843587705417,
+    "t": 5.6678823853939904e-05,
+    "timer": 0.032000000000000021,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00036946687468150424,
+    "slope": -0.61540925798544244,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.022730879209777389,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000115381649655,
+     0.9999888552287004,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734740815016142,
+    "vel": 0.0011906651573513672,
+    "t": 5.8506936493318669e-05,
+    "timer": 0.033000000000000022,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00039291936984272332,
+    "slope": -0.61540929751786744,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.023452495161219087,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000122479999138,
+     0.99998816950959513,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734685569012242,
+    "vel": 0.0012267459579491872,
+    "t": 6.0335049132697433e-05,
+    "timer": 0.034000000000000023,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00041709348099572887,
+    "slope": -0.61540933704075984,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.02417411115300554,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000129790205436,
+     0.99998746331771649,
+     0,
+     1
+    ],
+    "heading_angle": -2.373463008844376,
+    "vel": 0.0012628267605635174,
+    "t": 6.2163161772076198e-05,
+    "timer": 0.035000000000000024,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00044198920818085591,
+    "slope": -0.61540937655416417,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.024895727185127049,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000137312266566,
+     0.99998673665285909,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734574371487307,
+    "vel": 0.0012989075651938763,
+    "t": 6.3991274411454962e-05,
+    "timer": 0.036000000000000025,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00046760655143842983,
+    "slope": -0.61540941605812838,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.025617343257573935,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000014504618054,
+     0.99998598951481743,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734518416073742,
+    "vel": 0.0013349883718397841,
+    "t": 6.5819387050833727e-05,
+    "timer": 0.037000000000000026,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00049394551080876646,
+    "slope": -0.61540945555270066,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.026338959370336604,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000152991945375,
+     0.99998522190338612,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734462220050023,
+    "vel": 0.0013710691805007638,
+    "t": 6.7647499690212491e-05,
+    "timer": 0.038000000000000027,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00052100608633217195,
+    "slope": -0.61540949503792175,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.027060575523405479,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000161149520657,
+     0.99998443381442614,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734406238763692,
+    "vel": 0.0014071499931903738,
+    "t": 6.9475612329591256e-05,
+    "timer": 0.039000000000000028,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00054878827806908331,
+    "slope": -0.6154095739787151,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.027782191736911373,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000169518941842,
+     0.99998362525156237,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734350005027083,
+    "vel": 0.0014432308078935442,
+    "t": 7.130372496897002e-05,
+    "timer": 0.040000000000000029,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00057729208607992246,
+    "slope": -0.61540961343432077,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.028503808010839179,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000178100206947,
+     0.9999827962145893,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734293516841087,
+    "vel": 0.0014793116246098049,
+    "t": 7.3131837608348785e-05,
+    "timer": 0.041000000000000029,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00060651751040495592,
+    "slope": -0.61540965288072313,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.029225424325033493,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000186893313985,
+     0.99998194670330154,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734236772116781,
+    "vel": 0.0015153924433386891,
+    "t": 7.4959950247727549e-05,
+    "timer": 0.04200000000000003,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00063646455108444088,
+    "slope": -0.6154096923179706,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.029947040679484938,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000195898260973,
+     0.9999810767174937,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734179768495305,
+    "vel": 0.0015514732640797314,
+    "t": 7.6788062887106313e-05,
+    "timer": 0.043000000000000031,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00066713320815862509,
+    "slope": -0.61540973174610736,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.030668657074184202,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000205115045926,
+     0.99998018625696028,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734122503430499,
+    "vel": 0.0015875540868324702,
+    "t": 7.8616175526485078e-05,
+    "timer": 0.044000000000000032,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00069852348166774708,
+    "slope": -0.61540977116519269,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.031390273509122012,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000214543622437,
+     0.99997927531694952,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734065446457779,
+    "vel": 0.0016236349136071161,
+    "t": 8.0444288165863842e-05,
+    "timer": 0.045000000000000033,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00073063537167214292,
+    "slope": -0.6154098499742624,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.032111890004395863,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000224184031956,
+     0.99997834390169915,
+     0,
+     1
+    ],
+    "heading_angle": -2.3734008117056753,
+    "vel": 0.0016597157423919756,
+    "t": 8.2272400805242607e-05,
+    "timer": 0.046000000000000034,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00076346887823213383,
+    "slope": -0.61540988936429852,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.032833506559990913,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000234036272497,
+     0.99997739201100366,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733950512802893,
+    "vel": 0.0016957965731865931,
+    "t": 8.4100513444621371e-05,
+    "timer": 0.047000000000000035,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00079702400138791953,
+    "slope": -0.61540992874540912,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.033555123155785682,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000244100342075,
+     0.99997641964465755,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733892631122937,
+    "vel": 0.0017318774059905165,
+    "t": 8.5928626084000136e-05,
+    "timer": 0.048000000000000036,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00083130074117969063,
+    "slope": -0.61540996811765702,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.034276739791771094,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000254376238706,
+     0.99997542680245555,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733834469208848,
+    "vel": 0.0017679582408032951,
+    "t": 8.77567387233789e-05,
+    "timer": 0.049000000000000037,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00086629909764762876,
+    "slope": -0.61541000748107944,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.034998356467938113,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000026486391099,
+     0.99997441347913518,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733776508755282,
+    "vel": 0.0018040390796323241,
+    "t": 8.9584851362757665e-05,
+    "timer": 0.050000000000000037,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00090201907085198498,
+    "slope": -0.61541008617931525,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.035719973204356194,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000027556340537,
+     0.99997337967944466,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733718257530252,
+    "vel": 0.0018401199204687493,
+    "t": 9.1412964002136429e-05,
+    "timer": 0.051000000000000038,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00093846066085299571,
+    "slope": -0.61541012551415109,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.036441590001010729,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000286474719859,
+     0.99997232540317871,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733659712709416,
+    "vel": 0.0018762007633121285,
+    "t": 9.3241076641515194e-05,
+    "timer": 0.052000000000000039,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.00097562386769080452,
+    "slope": -0.61541016484032407,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.037163206837808778,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000297597852474,
+     0.99997125065013182,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733600871286322,
+    "vel": 0.0019122816081620214,
+    "t": 9.5069189280893972e-05,
+    "timer": 0.05300000000000004,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0010135086914055461,
+    "slope": -0.61541020415786762,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.0378848237147415,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000030893280123,
+     0.99997015542009859,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733541730149557,
+    "vel": 0.0019483624550179896,
+    "t": 9.6897301920272736e-05,
+    "timer": 0.054000000000000041,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0010521151320373463,
+    "slope": -0.61541024346682249,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.038606440631800111,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000320479509734,
+     0.999969039707306,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733482783663962,
+    "vel": 0.0019844433058846724,
+    "t": 9.8725414559651501e-05,
+    "timer": 0.055000000000000042,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0010914431896463729,
+    "slope": -0.61541032205659707,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.03932805760902662,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000332238029421,
+     0.99996790351701292,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733423526997934,
+    "vel": 0.0020205241587559959,
+    "t": 0.00010055352719903027,
+    "timer": 0.056000000000000043,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0011314928642927797,
+    "slope": -0.6154103613374502,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.040049674646406679,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000344208358305,
+     0.9999667468490141,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733363956880624,
+    "vel": 0.0020566050136315299,
+    "t": 0.00010238163983840903,
+    "timer": 0.057000000000000044,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.001172264156016655,
+    "slope": -0.6154104006098664,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.040771291723875253,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.00003563904944,
+     0.99996556970310402,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733304069916437,
+    "vel": 0.0020926858705108461,
+    "t": 0.00010420975247778779,
+    "timer": 0.058000000000000045,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0012137570648580787,
+    "slope": -0.61541043987389354,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.041492908841423752,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000368784435725,
+     0.99996437207907729,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733243862488704,
+    "vel": 0.0021287667293935185,
+    "t": 0.00010603786511716656,
+    "timer": 0.059000000000000045,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0012559715908571224,
+    "slope": -0.61541047912958002,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.042214525999043642,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000381390120892,
+     0.99996315397065028,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733183842189769,
+    "vel": 0.0021648475922814913,
+    "t": 0.00010786597775654532,
+    "timer": 0.060000000000000046,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0012989077340738724,
+    "slope": -0.61541055761327335,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.042936143216750093,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000394207606327,
+     0.99996191538359247,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733123490864325,
+    "vel": 0.0022009284571714101,
+    "t": 0.00010969409039592409,
+    "timer": 0.061000000000000047,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0013425654945684014,
+    "slope": -0.61541059684132815,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.043657760494529019,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000407236890048,
+     0.99996065631769859,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733062804715845,
+    "vel": 0.0022370093240628563,
+    "t": 0.00011152220303530285,
+    "timer": 0.062000000000000048,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.001386944872380744,
+    "slope": -0.61541063606117929,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.044379377812342656,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000420477970067,
+     0.99995937677276314,
+     0,
+     1
+    ],
+    "heading_angle": -2.3733001779812737,
+    "vel": 0.002273090192955414,
+    "t": 0.00011335031567468162,
+    "timer": 0.063000000000000042,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0014320458675509268,
+    "slope": -0.61541067527288207,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.045100995170182699,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000433930781005,
+     0.99995807674209414,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732940934850166,
+    "vel": 0.0023091710658488017,
+    "t": 0.00011517842831406038,
+    "timer": 0.064000000000000043,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.001477868480138969,
+    "slope": -0.61541075366899278,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.045822612588042155,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000447595383286,
+     0.99995675623186953,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732879740446404,
+    "vel": 0.0023452519407419106,
+    "t": 0.00011700654095343915,
+    "timer": 0.065000000000000044,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0015244127102048762,
+    "slope": -0.61541079285345268,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.046544230065907119,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000461471774922,
+     0.99995541524188392,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732818192452587,
+    "vel": 0.0023813328176343308,
+    "t": 0.00011883465359281791,
+    "timer": 0.066000000000000045,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0015716785577886386,
+    "slope": -0.61541083202988622,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.047265847583762406,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000047555995393,
+     0.99995405377193192,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732756286521739,
+    "vel": 0.0024174136965256568,
+    "t": 0.00012066276623219667,
+    "timer": 0.067000000000000046,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0016196660229302385,
+    "slope": -0.61541087119837523,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.047987465141599871,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000489859850934,
+     0.99995267181491299,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732694552861489,
+    "vel": 0.0024534945794134201,
+    "t": 0.00012249087887157545,
+    "timer": 0.068000000000000047,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0016683751056896293,
+    "slope": -0.61541094950842468,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.048709082759390773,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000050437153035,
+     0.99995126937741363,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732632450297366,
+    "vel": 0.0024895754642987183,
+    "t": 0.00012431899151095423,
+    "timer": 0.069000000000000047,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0017178058061267506,
+    "slope": -0.61541098865004817,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.049430700437121389,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000519094990195,
+     0.99994984645922846,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732569974251936,
+    "vel": 0.0025256563511811517,
+    "t": 0.00012614710415033301,
+    "timer": 0.070000000000000048,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0017679581242815493,
+    "slope": -0.61541102778384171,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.050152318154798696,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000534030158095,
+     0.99994840305295063,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732507663900764,
+    "vel": 0.0025617372420564965,
+    "t": 0.00012797521678971179,
+    "timer": 0.071000000000000049,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0018188320602139257,
+    "slope": -0.61541110602481497,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.050873935932376477,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000549177101465,
+     0.99994693916547295,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732444968941553,
+    "vel": 0.0025978181349276199,
+    "t": 0.00012980332942909056,
+    "timer": 0.07200000000000005,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0018704276139837669,
+    "slope": -0.61541114513203177,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.051595553769841158,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000564535818319,
+     0.99994545479659003,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732381884490961,
+    "vel": 0.0026338990297941297,
+    "t": 0.00013163144206846934,
+    "timer": 0.073000000000000051,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0019227447856309844,
+    "slope": -0.6154111842315666,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.052317171647217491,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000580106306673,
+     0.99994394994609659,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732318405438404,
+    "vel": 0.0026699799266556375,
+    "t": 0.00013345955470784812,
+    "timer": 0.074000000000000052,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.001975783575195482,
+    "slope": -0.61541122332348608,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.053038789564497667,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000059588849016,
+     0.99994242460617722,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732255083277458,
+    "vel": 0.0027060608275058006,
+    "t": 0.0001352876673472269,
+    "timer": 0.075000000000000053,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0020295439827370965,
+    "slope": -0.61541130148106304,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.053760407541614381,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000611882440187,
+     0.99994087878413329,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732191354905119,
+    "vel": 0.0027421417303496241,
+    "t": 0.00013711577998660568,
+    "timer": 0.076000000000000054,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0020840260083156508,
+    "slope": -0.61541134054677971,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.054482025578554243,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000628088154768,
+     0.99993931247975931,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732127214855394,
+    "vel": 0.0027782226351867252,
+    "t": 0.00013894389262598445,
+    "timer": 0.077000000000000055,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0021392296519710144,
+    "slope": -0.61541137960499948,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.055203643655363489,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000644505554543,
+     0.99993772568493378,
+     0,
+     1
+    ],
+    "heading_angle": -2.3732063224271096,
+    "vel": 0.0028143035440090576,
+    "t": 0.00014077200526536323,
+    "timer": 0.078000000000000055,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0021951549137629723,
+    "slope": -0.61541145769549888,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.055925261791957823,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000661134713915,
+     0.99993611840726426,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731998810024342,
+    "vel": 0.0028503844548233457,
+    "t": 0.00014260011790474201,
+    "timer": 0.079000000000000056,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0022518017937512964,
+    "slope": -0.61541149672781192,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.056646879988324038,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000677975630898,
+     0.99993449064654538,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731933966287548,
+    "vel": 0.0028864653676292143,
+    "t": 0.00014442823054412079,
+    "timer": 0.080000000000000057,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0023091702919758221,
+    "slope": -0.61541153575277974,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.057368498224525596,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000695028223134,
+     0.99993284239434932,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731869264166794,
+    "vel": 0.0029225462844169338,
+    "t": 0.00014625634318349957,
+    "timer": 0.081000000000000058,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0023672604084962836,
+    "slope": -0.61541161377704556,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.058090116520461477,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000712292568021,
+     0.99993117365858997,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731804120122844,
+    "vel": 0.0029586272031949263,
+    "t": 0.00014808445582287834,
+    "timer": 0.082000000000000059,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0024260721433724021,
+    "slope": -0.61541165277639165,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.058811734876118606,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000729768663577,
+     0.99992948443906182,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731738527914783,
+    "vel": 0.0029947081239628235,
+    "t": 0.00014991256846225712,
+    "timer": 0.08300000000000006,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0024856054966439795,
+    "slope": -0.6154116917685295,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.059533353271577494,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000747456424444,
+     0.99992777472703087,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731673068911285,
+    "vel": 0.0030307890487092357,
+    "t": 0.0001517406811016359,
+    "timer": 0.084000000000000061,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0025458604683706999,
+    "slope": -0.61541176972742784,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.060254971726720591,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000765355931018,
+     0.99992604453071732,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731607148781717,
+    "vel": 0.0030668699754442599,
+    "t": 0.00015356879374101468,
+    "timer": 0.085000000000000062,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0026068370586122347,
+    "slope": -0.6154118086942364,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.060976590241534949,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000783467181318,
+     0.99992429384991566,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731540760804837,
+    "vel": 0.0031029509041675353,
+    "t": 0.00015539690638039346,
+    "timer": 0.086000000000000063,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0026685352674083525,
+    "slope": -0.61541184765397727,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.061698208796117947,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000801790086986,
+     0.99992252267558557,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731474496996787,
+    "vel": 0.0031390318368660327,
+    "t": 0.00015722501901977223,
+    "timer": 0.087000000000000063,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0027309550948186882,
+    "slope": -0.6154119255483631,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.062419827410335679,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000820324731419,
+     0.99992073101625356,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731407751776361,
+    "vel": 0.0031751127715515023,
+    "t": 0.00015905313165915101,
+    "timer": 0.088000000000000064,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0027940965409028636,
+    "slope": -0.61541196448304492,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.063141446084175351,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000839071024266,
+     0.99991891886267492,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731341124540375,
+    "vel": 0.0032111937102096461,
+    "t": 0.00016088124429852979,
+    "timer": 0.089000000000000065,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0028579596057204748,
+    "slope": -0.6154120423275159,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.063863064817611476,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000858029050919,
+     0.99991708622358033,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731274002059037,
+    "vel": 0.0032472746508534936,
+    "t": 0.00016270935693790857,
+    "timer": 0.090000000000000066,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0029225442893311064,
+    "slope": -0.61541208123733837,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.064584683610631397,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000087719880939,
+     0.99991523309876451,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731206376771015,
+    "vel": 0.0032833555934826965,
+    "t": 0.00016453746957728735,
+    "timer": 0.091000000000000067,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0029878505917744682,
+    "slope": -0.6154121201403413,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.065306302443361899,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000896580206335,
+     0.99991335947867654,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731138859296341,
+    "vel": 0.0033194365400813532,
+    "t": 0.00016636558221666612,
+    "timer": 0.092000000000000068,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0030538785131101085,
+    "slope": -0.61541219792171742,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.066027921335640491,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000916173330141,
+     0.99991146537235343,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731070824416181,
+    "vel": 0.003355517488664111,
+    "t": 0.0001681936948560449,
+    "timer": 0.093000000000000069,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0031206280533975631,
+    "slope": -0.61541223680014612,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.06674954028745464,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000935978085461,
+     0.99990955077004007,
+     0,
+     1
+    ],
+    "heading_angle": -2.3731002890540047,
+    "vel": 0.0033915984412138233,
+    "t": 0.00017002180749542368,
+    "timer": 0.09400000000000007,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0031880992126963425,
+    "slope": -0.61541231453255496,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.067471159298779337,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000955994562684,
+     0.99990761568097764,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730934424199139,
+    "vel": 0.0034276793957463921,
+    "t": 0.00017184992013480246,
+    "timer": 0.09500000000000007,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0032562919910659447,
+    "slope": -0.61541235338659428,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.06819277836960215,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000976222759821,
+     0.99990566010496063,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730865416891032,
+    "vel": 0.003463760352261481,
+    "t": 0.00017367803277418124,
+    "timer": 0.096000000000000071,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0033252063885460233,
+    "slope": -0.61541239223404731,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.068914397480078729,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0000996662578532,
+     0.99990368403192798,
+     0,
+     1
+    ],
+    "heading_angle": -2.373079649895141,
+    "vel": 0.0034998413127403771,
+    "t": 0.00017550614541356001,
+    "timer": 0.097000000000000072,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.003394842405196042,
+    "slope": -0.6154124699047937,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.069636016650018576,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001017314112199,
+     0.99990168747142694,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730727024038258,
+    "vel": 0.0035359222752005637,
+    "t": 0.00017733425805293879,
+    "timer": 0.098000000000000073,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0034652000410754515,
+    "slope": -0.6154125087281499,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.070357635879409408,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001038177260482,
+     0.99989967041319217,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730657630788854,
+    "vel": 0.0035720032416221071,
+    "t": 0.00017916237069231757,
+    "timer": 0.099000000000000074,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0035362792962436783,
+    "slope": -0.61541258635089136,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.071079255168226704,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001059252118762,
+     0.99989763286697508,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730587664039446,
+    "vel": 0.0036080842100237203,
+    "t": 0.00018099048333169635,
+    "timer": 0.10000000000000007,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0036080801707601366,
+    "slope": -0.61541262515033213,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.071800874516458266,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001080538685057,
+     0.99989557483257041,
+     0,
+     1
+    ],
+    "heading_angle": -2.373051711413583,
+    "vel": 0.0036441651804050789,
+    "t": 0.0001828185959710751,
+    "timer": 0.10100000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0036806026646644245,
+    "slope": -0.61541266394342331,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.072522493904287985,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001102036856022,
+     0.9998934962994066,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730446632384821,
+    "vel": 0.0036802461547447208,
+    "t": 0.00018464670861045385,
+    "timer": 0.10200000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0037538467780159224,
+    "slope": -0.61541274150594572,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.073244113351497997,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001123746730041,
+     0.99989139727754128,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730375549780218,
+    "vel": 0.003716327131062902,
+    "t": 0.00018647482124983263,
+    "timer": 0.10300000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0038278125108739988,
+    "slope": -0.61541278027539914,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.073965732858076214,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001145668201774,
+     0.99988927775619874,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730304526475989,
+    "vel": 0.0037524081113369644,
+    "t": 0.00018830293388921141,
+    "timer": 0.10400000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0039024998632979976,
+    "slope": -0.61541285779086041,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.074687352423998654,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.00011678013716,
+     0.99988713774564075,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730232883963569,
+    "vel": 0.00378848909358837,
+    "t": 0.00019013104652859018,
+    "timer": 0.10500000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0039779088353472511,
+    "slope": -0.61541289653688325,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.075408972049253342,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001190146132184,
+     0.99988497723488767,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730161291419161,
+    "vel": 0.0038245700797932742,
+    "t": 0.00019195915916796896,
+    "timer": 0.10600000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0040540394270810673,
+    "slope": -0.61541297400565731,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.076130591733816436,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.00012127025859,
+     0.99988279623440535,
+     0,
+     1
+    ],
+    "heading_angle": -2.373008906057231,
+    "vel": 0.0038606510679743355,
+    "t": 0.00019378727180734774,
+    "timer": 0.10700000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0041308916385587435,
+    "slope": -0.61541301272844207,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.076852211477676097,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001235470623415,
+     0.99988059473300983,
+     0,
+     1
+    ],
+    "heading_angle": -2.3730016869852748,
+    "vel": 0.0038967320601065317,
+    "t": 0.00019561538444672652,
+    "timer": 0.10800000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0042084654698395525,
+    "slope": -0.61541309015091017,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.077573831280808664,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001258450349104,
+     0.99987837274137115,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729944020941405,
+    "vel": 0.0039328130542137085,
+    "t": 0.0001974434970861053,
+    "timer": 0.10900000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.004286760920982755,
+    "slope": -0.61541312885063804,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.07829545114320241,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001281641651634,
+     0.9998761302481014,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729871201748454,
+    "vel": 0.0039688940522696762,
+    "t": 0.00019927160972548407,
+    "timer": 0.11000000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0043657779920475885,
+    "slope": -0.61541320622718887,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.079017071064833855,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001305044637379,
+     0.99987386726407468,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729797703551769,
+    "vel": 0.0040049750522994573,
+    "t": 0.00020109972236486285,
+    "timer": 0.11100000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0044455166830932799,
+    "slope": -0.61541324490405613,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.079738691045691326,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001328659193005,
+     0.9998715837776988,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729724224081989,
+    "vel": 0.0040410560562757049,
+    "t": 0.0002029278350042416,
+    "timer": 0.11200000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0045259769941790318,
+    "slope": -0.61541332223505596,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.080460311085751607,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001352485426886,
+     0.99986927980005225,
+     0,
+     1
+    ],
+    "heading_angle": -2.372965004385212,
+    "vel": 0.0040771370622246081,
+    "t": 0.00020475594764362035,
+    "timer": 0.11300000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0046071589253640346,
+    "slope": -0.61541336088924781,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.081181931185003123,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001376523223691,
+     0.99986695531933867,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729575870636492,
+    "vel": 0.0041132180721176739,
+    "t": 0.00020658406028299913,
+    "timer": 0.11400000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0046890624767074573,
+    "slope": -0.61541343817510019,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.081903551343422809,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001400772693789,
+     0.99986461034684049,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729500973877031,
+    "vel": 0.0041492990839822478,
+    "t": 0.00020841217292237791,
+    "timer": 0.11500000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0047716876482684564,
+    "slope": -0.61541347680680525,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.082625171560999217,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001425233719852,
+     0.9998622448705573,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729426071681119,
+    "vel": 0.004185380099788698,
+    "t": 0.00021024028556175666,
+    "timer": 0.11600000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0048550344401061662,
+    "slope": -0.61541355404787657,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.083346791837709447,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001449906414248,
+     0.99985985890197571,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729350422036735,
+    "vel": 0.0042214611175655182,
+    "t": 0.00021206839820113541,
+    "timer": 0.11700000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0049391028522797085,
+    "slope": -0.61541359265728723,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.084068412173542162,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001474790657652,
+     0.99985745242889124,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729274753640932,
+    "vel": 0.0042575421392819493,
+    "t": 0.00021389651084051419,
+    "timer": 0.11800000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0050238928848481829,
+    "slope": -0.61541366985396251,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.084790032568474671,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001499886446088,
+     0.99985502545089344,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729199062127497,
+    "vel": 0.0042936231649362997,
+    "t": 0.00021572462347989297,
+    "timer": 0.11900000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0051094045378903656,
+    "slope": -0.61541374701750451,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.085511653042182487,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001525193894925,
+     0.99985257797977489,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729122587782805,
+    "vel": 0.0043297041925590488,
+    "t": 0.00021755273611927172,
+    "timer": 0.12000000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0051956378114653189,
+    "slope": -0.6154137855882913,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.086233273574953487,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001550712881833,
+     0.99985011000302504,
+     0,
+     1
+    ],
+    "heading_angle": -2.3729046075897111,
+    "vel": 0.0043657852241174803,
+    "t": 0.00021938084875865047,
+    "timer": 0.12100000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.005282592705632084,
+    "slope": -0.61541386270799614,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.086954894166765287,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001576443524181,
+     0.99984762153264073,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728968754373838,
+    "vel": 0.0044018662576431975,
+    "t": 0.00022120896139802925,
+    "timer": 0.12200000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0053702692204496911,
+    "slope": -0.61541390125697348,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.087676514817606771,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001602385697643,
+     0.99984511255590724,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728891379848016,
+    "vel": 0.0044379472951023794,
+    "t": 0.00022303707403740803,
+    "timer": 0.1230000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0054586673559771466,
+    "slope": -0.61541397833324463,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.088398135527455762,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001628539521585,
+     0.99984258308502549,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728813167326326,
+    "vel": 0.0044740283345277429,
+    "t": 0.0002248651866767868,
+    "timer": 0.1240000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0055477871122734477,
+    "slope": -0.61541401686058639,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.089119756296301214,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001654904869681,
+     0.99984003310707681,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728734885217757,
+    "vel": 0.0045101093778843731,
+    "t": 0.00022669329931616558,
+    "timer": 0.12500000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0056376284893975689,
+    "slope": -0.61541409389379387,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.089841377124121144,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001681481737958,
+     0.99983746262165063,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728656528069183,
+    "vel": 0.0045461904251706126,
+    "t": 0.00022852141195554436,
+    "timer": 0.12600000000000008,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0057281914874281184,
+    "slope": -0.61541417089451955,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.090562998030549846,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001708270248781,
+     0.99983487164125395,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728577290910038,
+    "vel": 0.0045822714744211132,
+    "t": 0.00023034952459492314,
+    "timer": 0.12700000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0058194761064240359,
+    "slope": -0.61541420938424052,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.091284618995917249,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001735270272825,
+     0.99983226015266191,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728497960534547,
+    "vel": 0.0046183525275990548,
+    "t": 0.00023217763723430192,
+    "timer": 0.12800000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0059114823464442379,
+    "slope": -0.6154142863424874,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.092006240020201677,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001762481806116,
+     0.99982962815546406,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728418530900983,
+    "vel": 0.0046544335847027943,
+    "t": 0.00023400574987368069,
+    "timer": 0.12900000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0060042102075672562,
+    "slope": -0.61541436326854493,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.092727861123018493,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001789904974017,
+     0.99982697566247347,
+     0,
+     1
+    ],
+    "heading_angle": -2.372833817604151,
+    "vel": 0.0046905146437688965,
+    "t": 0.00023583386251305947,
+    "timer": 0.13000000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0060976596898519734,
+    "slope": -0.61541440172107065,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.093449482284716917,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001817539644204,
+     0.99982430266015931,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728257701883702,
+    "vel": 0.0047265957067586569,
+    "t": 0.00023766197515243825,
+    "timer": 0.13100000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0061918307933572485,
+    "slope": -0.61541447860520826,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.094171103505275536,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001845385812704,
+     0.99982160914811113,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728177101856196,
+    "vel": 0.0047626767736704476,
+    "t": 0.00023949008779181703,
+    "timer": 0.13200000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0062867235181615399,
+    "slope": -0.61541455545744161,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.094892724804291034,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001873443607878,
+     0.99981889513944799,
+     0,
+     1
+    ],
+    "heading_angle": -2.372809552763421,
+    "vel": 0.0047987578425427238,
+    "t": 0.00024131820043119581,
+    "timer": 0.13300000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0063823378643236717,
+    "slope": -0.61541459387319764,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.095614346162131714,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001901712894405,
+     0.99981616062033307,
+     0,
+     1
+    ],
+    "heading_angle": -2.3728013805358827,
+    "vel": 0.00483483891533492,
+    "t": 0.00024314631307057456,
+    "timer": 0.13400000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0064786738319024479,
+    "slope": -0.61541467068409217,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.096335967578776438,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001930193668311,
+     0.99981340559035581,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727931927603798,
+    "vel": 0.004870919992045422,
+    "t": 0.00024497442570995331,
+    "timer": 0.13500000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0065757314209762517,
+    "slope": -0.61541474746336,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.097057589073803421,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001958886060955,
+     0.99981063006294146,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727849022583816,
+    "vel": 0.004907001070714556,
+    "t": 0.00024680253834933209,
+    "timer": 0.13600000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0066735106316038514,
+    "slope": -0.61541478584278686,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.097779210627599769,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0001987789934019,
+     0.99980783402394702,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727765937486041,
+    "vel": 0.004943082153299915,
+    "t": 0.00024863065098871086,
+    "timer": 0.13700000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0067720114638439959,
+    "slope": -0.61541486258128208,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.098500832240144706,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002016905283526,
+     0.99980501747296213,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727682663968896,
+    "vel": 0.0049791632397998995,
+    "t": 0.00025045876362808964,
+    "timer": 0.13800000000000009,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0068712339177749941,
+    "slope": -0.61541493928845425,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.099222453930998142,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002046232243837,
+     0.99980218042371805,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727598305296387,
+    "vel": 0.0050152443282566826,
+    "t": 0.00025228687626746842,
+    "timer": 0.1390000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0069711779934555603,
+    "slope": -0.61541497763195541,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.099944075680565805,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002075770673631,
+     0.99979932286176576,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727513730793288,
+    "vel": 0.0050513254206260389,
+    "t": 0.0002541149889068472,
+    "timer": 0.1400000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0070718436909443872,
+    "slope": -0.61541505429892129,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.1006656974888272,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002105520568934,
+     0.99979644478669483,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727428931046126,
+    "vel": 0.0050874065169063841,
+    "t": 0.00025594310154622598,
+    "timer": 0.1410000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0071732310103197116,
+    "slope": -0.61541513093483791,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10138731937532422,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002135481925769,
+     0.9997935461980948,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727343896386612,
+    "vel": 0.0051234876170961393,
+    "t": 0.00025777121418560475,
+    "timer": 0.1420000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0072753399516597367,
+    "slope": -0.61541520753981616,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10210894134002522,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002165654882498,
+     0.99979062711010502,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727257694515251,
+    "vel": 0.0051595687192400952,
+    "t": 0.00025959932682498353,
+    "timer": 0.1430000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0073781705150230987,
+    "slope": -0.61541524583242035,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10283056336336235,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.00021960392938,
+     0.99978768750786851,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727171226139534,
+    "vel": 0.0051956498252914473,
+    "t": 0.00026142743946436231,
+    "timer": 0.1440000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0074817227004684139,
+    "slope": -0.6154153223979475,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10355218544531541,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.00022266351557,
+     0.99978472739097479,
+     0,
+     1
+    ],
+    "heading_angle": -2.3727084480258016,
+    "vel": 0.0052317309352486298,
+    "t": 0.00026325555210374109,
+    "timer": 0.1450000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.007585996508073815,
+    "slope": -0.61541539893281039,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10427380760540077,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002257442464224,
+     0.99978174675901355,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726997445448643,
+    "vel": 0.0052678120491100842,
+    "t": 0.00026508366474311987,
+    "timer": 0.1460000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0076909919379174021,
+    "slope": -0.61541547543711261,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10499542984358713,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002288461215396,
+     0.99977874561157432,
+     0,
+     1
+    ],
+    "heading_angle": -2.372691011002666,
+    "vel": 0.0053038931668742545,
+    "t": 0.00026691177738249864,
+    "timer": 0.1470000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0077967089900772453,
+    "slope": -0.61541555191095398,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10571705215984338,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002319691552575,
+     0.99977572396330661,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726821492987491,
+    "vel": 0.0053399742865892904,
+    "t": 0.00026873989002187742,
+    "timer": 0.1480000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0079031476646118804,
+    "slope": -0.61541559013821912,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10643867453463546,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000235113332544,
+     0.99977268179884327,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726732537529496,
+    "vel": 0.0053760554102050776,
+    "t": 0.0002705680026612562,
+    "timer": 0.1490000000000001,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0080103079615798239,
+    "slope": -0.61541566657356062,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10716029696794367,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002382786530017,
+     0.99976961911777396,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726643230132338,
+    "vel": 0.0054121365377200756,
+    "t": 0.00027239611530063498,
+    "timer": 0.15000000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.008118189881059076,
+    "slope": -0.61541574297870782,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10788191947925153,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002414651162332,
+     0.99976653591968823,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726553556804473,
+    "vel": 0.0054482176691327483,
+    "t": 0.00027422422794001376,
+    "timer": 0.15100000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0082267934231276037,
+    "slope": -0.61541581935377188,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10860354206852824,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002446727218408,
+     0.99976343220417585,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726463503074542,
+    "vel": 0.0054842988044415657,
+    "t": 0.00027605234057939253,
+    "timer": 0.15200000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0083361185878633465,
+    "slope": -0.61541589569885269,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.10932516473574315,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002479014694272,
+     0.99976030797082638,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726373053914616,
+    "vel": 0.0055203799436450004,
+    "t": 0.00027788045321877131,
+    "timer": 0.15300000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0084461653753442126,
+    "slope": -0.61541597201401299,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11004678748086565,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002511513739278,
+     0.99975716323490116,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726281162517244,
+    "vel": 0.0055564610847952658,
+    "t": 0.00027970856585815009,
+    "timer": 0.15400000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0085569337856286152,
+    "slope": -0.61541601016224123,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11076841028440265,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000254422419711,
+     0.99975399798042119,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726188828323389,
+    "vel": 0.0055925422298382429,
+    "t": 0.00028153667849752887,
+    "timer": 0.15500000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0086684238187749504,
+    "slope": -0.61541608644006396,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11149003314633507,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002577146063791,
+     0.99975081220697626,
+     0,
+     1
+    ],
+    "heading_angle": -2.3726096033818158,
+    "vel": 0.0056286233787724207,
+    "t": 0.00028336479113690765,
+    "timer": 0.15600000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0087806354748610569,
+    "slope": -0.61541616268827715,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11221165608610663,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002610279335347,
+     0.9997476059141559,
+     0,
+     1
+    ],
+    "heading_angle": -2.37260027608674,
+    "vel": 0.0056647045315962909,
+    "t": 0.00028519290377628642,
+    "timer": 0.15700000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0088935687539647441,
+    "slope": -0.6154162389069624,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11293327910368711,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002643624007799,
+     0.9997443791015499,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725908990598348,
+    "vel": 0.0057007856883083529,
+    "t": 0.0002870210164156652,
+    "timer": 0.15800000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0090072236561637899,
+    "slope": -0.61541631509622696,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11365490219904643,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002677180077175,
+     0.9997411317687479,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725814703255592,
+    "vel": 0.0057368668489071097,
+    "t": 0.00028884912905504398,
+    "timer": 0.15900000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0091216001815359448,
+    "slope": -0.61541639125617087,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11437652537215462,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002710947539499,
+     0.99973786391533948,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725719878395641,
+    "vel": 0.0057729480133910686,
+    "t": 0.00029067724169442276,
+    "timer": 0.16000000000000011,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.009236698330158926,
+    "slope": -0.61541646738686806,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11509814862298177,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002744926390794,
+     0.99973457554091438,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725624494575532,
+    "vel": 0.0058090291817587437,
+    "t": 0.00029250535433380154,
+    "timer": 0.16100000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0093525181021104249,
+    "slope": -0.615416543488437,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11581977195149813,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002779116627085,
+     0.9997312666450624,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725528529513031,
+    "vel": 0.005845110354008652,
+    "t": 0.00029433346697318031,
+    "timer": 0.16200000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0094690594974680981,
+    "slope": -0.61541661956096649,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11654139535767397,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002813518244398,
+     0.99972793722737308,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725431959855943,
+    "vel": 0.0058811915301393153,
+    "t": 0.00029616157961255909,
+    "timer": 0.16300000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.009586322516309578,
+    "slope": -0.61541669560454182,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11726301884147967,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002848131238755,
+     0.99972458728743618,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725334761244028,
+    "vel": 0.0059172727101492626,
+    "t": 0.00029798969225193787,
+    "timer": 0.16400000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0097043071587124639,
+    "slope": -0.61541677161927755,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11798464240288578,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000288295560618,
+     0.99972121682484139,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725236908204619,
+    "vel": 0.0059533538940370247,
+    "t": 0.00029981780489131665,
+    "timer": 0.16500000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0098230134247543274,
+    "slope": -0.61541684760524396,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11870626604186287,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002917991342699,
+     0.99971782583917845,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725138374047918,
+    "vel": 0.0059894350818011392,
+    "t": 0.00030164591753069543,
+    "timer": 0.16600000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.0099424413145127091,
+    "slope": -0.61541692356255606,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.11942788975838163,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002953238444334,
+     0.99971441433003705,
+     0,
+     1
+    ],
+    "heading_angle": -2.3725039130839796,
+    "vel": 0.006025516273440148,
+    "t": 0.0003034740301700742,
+    "timer": 0.16700000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.010062590828065121,
+    "slope": -0.6154169994912988,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12014951355241286,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0002988696907109,
+     0.99971098229700694,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724939149283522,
+    "vel": 0.0060615974689525983,
+    "t": 0.00030530214280945298,
+    "timer": 0.16800000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.010183461965489049,
+    "slope": -0.61541707539157586,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12087113742392745,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003024366727049,
+     0.99970752973967791,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724838398664923,
+    "vel": 0.0060976786683370416,
+    "t": 0.00030713025544883176,
+    "timer": 0.16900000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.010305054726861947,
+    "slope": -0.6154171512634723,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12159276137289639,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003060247900177,
+     0.99970405665763962,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724736846741901,
+    "vel": 0.0061337598715920346,
+    "t": 0.00030895836808821054,
+    "timer": 0.17000000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.010427369112261237,
+    "slope": -0.6154172271070919,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12231438539929075,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003096340422519,
+     0.99970056305048183,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724634459626448,
+    "vel": 0.0061698410787161383,
+    "t": 0.00031078648072758932,
+    "timer": 0.17100000000000012,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.01055040512176432,
+    "slope": -0.61541730292251962,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12303600950308173,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003132644290096,
+     0.99969704891779421,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724531201694332,
+    "vel": 0.0062059222897079191,
+    "t": 0.00031261459336696809,
+    "timer": 0.17200000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.010674162755448561,
+    "slope": -0.61541737870985935,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12375763368424056,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003169159498932,
+     0.99969351425916664,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724427035496278,
+    "vel": 0.0062420035045659484,
+    "t": 0.00031444270600634687,
+    "timer": 0.17300000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.010798642013391299,
+    "slope": -0.61541745446921448,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12447925794273867,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003205885871715,
+     0.99968995905647784,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724323234126601,
+    "vel": 0.0062780847252203653,
+    "t": 0.00031627081864572565,
+    "timer": 0.17400000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.010923842895689163,
+    "slope": -0.61541756804975689,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12520088229786314,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003242823576817,
+     0.9996863833269255,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724218472086362,
+    "vel": 0.0063141659497370564,
+    "t": 0.00031809893128510443,
+    "timer": 0.17500000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.011049765402438736,
+    "slope": -0.61541764373123975,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12592250674957423,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003279972610259,
+     0.99968278707009939,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724112706867717,
+    "vel": 0.0063502471781146071,
+    "t": 0.00031992704392448321,
+    "timer": 0.17600000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.011176409533717253,
+    "slope": -0.61541771938501211,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12664413127851662,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003317332968067,
+     0.99967917028558928,
+     0,
+     1
+    ],
+    "heading_angle": -2.3724005893545361,
+    "vel": 0.0063863284103516087,
+    "t": 0.00032175515656386198,
+    "timer": 0.17700000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.011303775289601916,
+    "slope": -0.61541779501117744,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12736575588466215,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003354904646262,
+     0.99967553297298495,
+     0,
+     1
+    ],
+    "heading_angle": -2.372389798471255,
+    "vel": 0.0064224096464466553,
+    "t": 0.00032358326920324076,
+    "timer": 0.17800000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.011431862670169898,
+    "slope": -0.61541787060981357,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12808738056798263,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003392687640869,
+     0.99967187513187616,
+     0,
+     1
+    ],
+    "heading_angle": -2.3723788930212444,
+    "vel": 0.0064584908863983478,
+    "t": 0.00032541138184261954,
+    "timer": 0.17900000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.011560671675498348,
+    "slope": -0.61541794618102785,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12880900532845002,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003430681768568,
+     0.99966819674353025,
+     0,
+     1
+    ],
+    "heading_angle": -2.3723680106473179,
+    "vel": 0.0064945721321320688,
+    "t": 0.00032723949448199832,
+    "timer": 0.18000000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.011690202305683652,
+    "slope": -0.61541805948023987,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.12953063018530417,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003468887203737,
+     0.99966449782575639,
+     0,
+     1
+    ],
+    "heading_angle": -2.3723570062797101,
+    "vel": 0.0065306533817185205,
+    "t": 0.0003290676071213771,
+    "timer": 0.18100000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.011820454560822159,
+    "slope": -0.61541813497473674,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13025225513850588,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003507303942398,
+     0.99966077837814438,
+     0,
+     1
+    ],
+    "heading_angle": -2.3723458741308048,
+    "vel": 0.0065667346351563167,
+    "t": 0.00033089571976075587,
+    "timer": 0.18200000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.011951428440990907,
+    "slope": -0.61541821044208933,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13097388016874836,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000354593179823,
+     0.99965703838165587,
+     0,
+     1
+    ],
+    "heading_angle": -2.3723347576734093,
+    "vel": 0.006602815894368212,
+    "t": 0.00033272383240013465,
+    "timer": 0.18300000000000013,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.012083123946286153,
+    "slope": -0.61541832358594017,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13169550529524529,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003584770948613,
+     0.99965327785440594,
+     0,
+     1
+    ],
+    "heading_angle": -2.3723235046566362,
+    "vel": 0.0066388971574275644,
+    "t": 0.00033455194503951343,
+    "timer": 0.18400000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.012215541076804112,
+    "slope": -0.61541839897713435,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13241713051795775,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003623821389567,
+     0.99964949679598425,
+     0,
+     1
+    ],
+    "heading_angle": -2.3723121083428023,
+    "vel": 0.0066749784243330052,
+    "t": 0.00033638005767889221,
+    "timer": 0.18500000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.012348679832621718,
+    "slope": -0.61541847434149521,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13313875581760568,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003663082931769,
+     0.99964569518704682,
+     0,
+     1
+    ],
+    "heading_angle": -2.3723007184897851,
+    "vel": 0.0067110596970046807,
+    "t": 0.00033820817031827099,
+    "timer": 0.18600000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.012482540213835094,
+    "slope": -0.61541858733126187,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13386038121337684,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003702555755598,
+     0.99964187304601426,
+     0,
+     1
+    ],
+    "heading_angle": -2.3722891748617196,
+    "vel": 0.0067471409735185856,
+    "t": 0.00034003628295764976,
+    "timer": 0.18700000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.012617122220540327,
+    "slope": -0.61541866262002687,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13458200670523265,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003742239857079,
+     0.99963803037247656,
+     0,
+     1
+    ],
+    "heading_angle": -2.3722774695361446,
+    "vel": 0.0067832222538733644,
+    "t": 0.00034186439559702854,
+    "timer": 0.18800000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.012752425852814246,
+    "slope": -0.61541873788222889,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13530363227391948,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003782135043884,
+     0.99963416714678388,
+     0,
+     1
+    ],
+    "heading_angle": -2.3722657590453822,
+    "vel": 0.0068193035399865794,
+    "t": 0.00034369250823640732,
+    "timer": 0.18900000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.012888451110752845,
+    "slope": -0.61541885071921054,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13602525793859943,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003822241499398,
+     0.99963028338766258,
+     0,
+     1
+    ],
+    "heading_angle": -2.3722538742091528,
+    "vel": 0.0068553848299368388,
+    "t": 0.0003455206208757861,
+    "timer": 0.19000000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.013025197994452078,
+    "slope": -0.61541892590639424,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13674688369923418,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003862559029291,
+     0.9996263790752592,
+     0,
+     1
+    ],
+    "heading_angle": -2.3722419764665372,
+    "vel": 0.0068914661256398065,
+    "t": 0.00034734873351516488,
+    "timer": 0.19100000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.013162666504007844,
+    "slope": -0.61541903863114455,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13746850955576645,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003903087818946,
+     0.99962245422850404,
+     0,
+     1
+    ],
+    "heading_angle": -2.3722298901345407,
+    "vel": 0.0069275474251760108,
+    "t": 0.00034917684615454365,
+    "timer": 0.19200000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.013300856639516002,
+    "slope": -0.61541911374371705,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13819013550815817,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0003943827864386,
+     0.99961850884698689,
+     0,
+     1
+    ],
+    "heading_angle": -2.3722176046927199,
+    "vel": 0.0069636287285441195,
+    "t": 0.00035100495879392243,
+    "timer": 0.19300000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.013439768401053204,
+    "slope": -0.61541918883019264,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13891176153720131,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.000398477896828,
+     0.99961454291054863,
+     0,
+     1
+    ],
+    "heading_angle": -2.3722052892801653,
+    "vel": 0.0069997100376572464,
+    "t": 0.00035283307143330121,
+    "timer": 0.19400000000000014,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.013579401788715218,
+    "slope": -0.61541930140428658,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.13963338766201364,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0004025941124659,
+     0.99961055641857421,
+     0,
+     1
+    ],
+    "heading_angle": -2.3721929411145286,
+    "vel": 0.0070357913525117121,
+    "t": 0.00035466118407267999,
+    "timer": 0.19500000000000015,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.013719756802616907,
+    "slope": -0.61541941390629173,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.14035501390168958,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0004067314522911,
+     0.99960654939040139,
+     0,
+     1
+    ],
+    "heading_angle": -2.3721803697455934,
+    "vel": 0.0070718726711918546,
+    "t": 0.00035648929671205877,
+    "timer": 0.19600000000000015,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.013860833442853942,
+    "slope": -0.61541948887073383,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.14107664023703564,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.00041088989627,
+     0.99960252180556552,
+     0,
+     1
+    ],
+    "heading_angle": -2.3721677529910341,
+    "vel": 0.0071079539956076954,
+    "t": 0.00035831740935143754,
+    "timer": 0.19700000000000015,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.014002631709521937,
+    "slope": -0.61541960126222528,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.14179826666799547,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0004150694635419,
+     0.9995984736836081,
+     0,
+     1
+    ],
+    "heading_angle": -2.3721548919475901,
+    "vel": 0.0071440353238454617,
+    "t": 0.00036014552199081632,
+    "timer": 0.19800000000000015,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.014145151602716469,
+    "slope": -0.61541967615318893,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.14251989319453157,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0004192701338728,
+     0.99959440500386065,
+     0,
+     1
+    ],
+    "heading_angle": -2.3721419704980784,
+    "vel": 0.0071801166578133145,
+    "t": 0.0003619736346301951,
+    "timer": 0.19900000000000015,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.014288393122533057,
+    "slope": -0.61541978843473288,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.14324151981658775,
+    "last_draw": 0,
+    "tramp_head": 0
+   },
+   {
+    "where": [
+     -1.0004234919066657,
+     0.99959031576570834,
+     0,
+     1
+    ],
+    "heading_angle": 3.9110452950155485,
+    "vel": 0.0072161979975076109,
+    "t": 0.00036380174726957388,
+    "timer": 0.20000000000000015,
+    "on_surface": "Trying to be horizontal",
+    "sstime": -100,
+    "last_tramp": -100,
+    "collected_triangles": 0,
+    "goals": 0,
+    "failed": 0,
+    "circpos": 0.014432356269086266,
+    "slope": -0.6154199006449026,
+    "chg_slope": 0,
+    "gfx_slope": 0,
+    "flyvel": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "circvel": 0.14396314655320924,
+    "last_draw": 0,
+    "tramp_head": 0
+   }
+  ],
+  "plan_after": [
+   {
+    "at": [
+     -1,
+     1,
+     0,
+     1
+    ],
+    "vel": [
+     -1.4386796006772746,
+     -1.3893167409180232,
+     0,
+     1
+    ]
+   },
+   {
+    "at": [
+     3,
+     2,
+     0,
+     1
+    ],
+    "vel": [
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "save_text": "NilRider version 2.0\r\n*RECORD\r\nTrying to be horizontal\r\n0 0 12.345678\r\n*RECORD\r\nTrying to be horizontal\r\n1 0 -3.250000\r\n*COLORS\r\n\r\n*RLE\r\n\r\n*MANUAL\r\nTrying to be horizontal\r\ntest-manual\r\nffff40ff ff4040ff 303030ff 303030ff\r\n2\r\n5 123\r\n3 456\r\n\r\n*PLANNING\r\nTrying to be horizontal\r\ntest-plan\r\nffff40ff ff4040ff 303030ff 303030ff\r\n2\r\n1.000000 2.000000 0.500000 -0.250000\r\n3.000000 4.000000 -0.500000 0.250000\r\n\r\n",
+ "load_roundtrip": {
+  "records": {
+   "manual": [
+    12.345677999999999,
+    0
+   ],
+   "planning": [
+    -3.25,
+    0
+   ]
+  },
+  "manual_replays": [
+   {
+    "name": "test-manual",
+    "cs": [
+     -48897,
+     -12566273,
+     808464639,
+     808464639
+    ],
+    "headings": [
+     [
+      5,
+      123
+     ],
+     [
+      3,
+      456
+     ]
+    ]
+   }
+  ],
+  "plan_replays": [
+   {
+    "name": "test-plan",
+    "cs": [
+     -48897,
+     -12566273,
+     808464639,
+     808464639
+    ],
+    "plan": [
+     {
+      "at": [
+       1,
+       2,
+       0,
+       1
+      ],
+      "vel": [
+       0.5,
+       -0.25,
+       0,
+       1
+      ]
+     },
+     {
+      "at": [
+       3,
+       4,
+       0,
+       1
+      ],
+      "vel": [
+       -0.5,
+       0.25,
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "legacy_manual": {
+  "input_size": 5,
+  "manual_replays": [
+   {
+    "name": "legacy-replay",
+    "cs": [
+     5,
+     256,
+     256,
+     512
+    ],
+    "headings": [
+     [
+      1,
+      200
+     ],
+     [
+      199,
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ "sample_nrl": {
+  "path": "rogueviz/nilrider/sample.nrl",
+  "loaded": true,
+  "name": "Level edit demo",
+  "longdesc": "This is a copy of the 'Trying to be horizontal' level.",
+  "flags": 16,
+  "minx": -7.5,
+  "miny": 7.5,
+  "maxx": 7.5,
+  "maxy": -7.5,
+  "startx": 6,
+  "starty": 6,
+  "map_tiles": [
+   "ggggggggggggggg",
+   "ggggggfffgggggg",
+   "ggggggfffgggggg",
+   "gggg|ggggg|gggg",
+   "gg*-*-----*-*gg",
+   "gggg|ggggf|gggg",
+   "ggGg|g+ggg|grgG",
+   "gGgg|g|xgo|gggg",
+   "ggGg|g|gFg|grgg",
+   "gggg|g|ggg|gggg",
+   "gg*-*-+---*-*gg",
+   "gggg|ggggg|gggg",
+   "gggggggGGgggggg",
+   "ggggggggggggggg",
+   "ggggggggggggggg"
+  ],
+  "start": {
+   "where": [
+    -1,
+    1,
+    0,
+    1
+   ],
+   "heading_angle": -3.944444109507165,
+   "vel": 0,
+   "t": 0,
+   "timer": 0,
+   "on_surface": "Level edit demo",
+   "sstime": -100,
+   "last_tramp": -100,
+   "collected_triangles": 0,
+   "goals": 0,
+   "failed": 0
+  },
+  "triangles": [
+   {
+    "x": 2,
+    "y": 4,
+    "which": "Level edit demo",
+    "where": [
+     -5,
+     3,
+     0.84999999999999998,
+     1
+    ]
+   },
+   {
+    "x": 4,
+    "y": 4,
+    "which": "Level edit demo",
+    "where": [
+     -3,
+     3,
+     0.63749999999999996,
+     1
+    ]
+   },
+   {
+    "x": 10,
+    "y": 4,
+    "which": "Level edit demo",
+    "where": [
+     3,
+     3,
+     0.63749999999999996,
+     1
+    ]
+   },
+   {
+    "x": 12,
+    "y": 4,
+    "which": "Level edit demo",
+    "where": [
+     5,
+     3,
+     0.84999999999999998,
+     1
+    ]
+   },
+   {
+    "x": 2,
+    "y": 10,
+    "which": "Level edit demo",
+    "where": [
+     -5,
+     -3,
+     0.84999999999999998,
+     1
+    ]
+   },
+   {
+    "x": 4,
+    "y": 10,
+    "which": "Level edit demo",
+    "where": [
+     -3,
+     -3,
+     0.63749999999999996,
+     1
+    ]
+   },
+   {
+    "x": 10,
+    "y": 10,
+    "which": "Level edit demo",
+    "where": [
+     3,
+     -3,
+     0.63749999999999996,
+     1
+    ]
+   },
+   {
+    "x": 12,
+    "y": 10,
+    "which": "Level edit demo",
+    "where": [
+     5,
+     -3,
+     0.84999999999999998,
+     1
+    ]
+   }
+  ],
+  "statues": [
+   {
+    "T": [
+     [
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "color": -1
+   },
+   {
+    "T": [
+     [
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      1.5
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "color": -1
+   }
+  ]
+ }
+}
