@@ -38,7 +38,39 @@ export interface SimContext {
   plan: PlanPoint[];
   /** History of timestamps; starts with the level start. */
   history: PlayerState[];
+  /**
+   * Consecutive no-progress ticks, maintained by simulate() across calls.
+   * Not part of the C++ state: it is the bookkeeping for the stall exit below.
+   */
+  stallTicks?: number;
 }
+
+/**
+ * Stall detection (deviation from upstream, which has none).
+ *
+ * The landing search sizes its window as `at.t + (previous step) + 0.1`, so a
+ * step that advances the spline parameter by only a hair makes the NEXT window
+ * just as small: the parameter then creeps forward by ~1e-5 per tick while the
+ * bike stands still, history grows by one state per tick, and the
+ * `at.t >= plan.length - 1.001` guard at the top of simulate() is effectively
+ * unreachable (level 0 needed 45k states for a 16-point plan).
+ *
+ * A tick counts as progress when it moves the bike by at least
+ * STALL_DISPLACEMENT, advances the spline parameter by at least STALL_PARAM,
+ * collects a triangle, or lands. MAX_STALL_TICKS consecutive stalled ticks
+ * (2000 ticks = ~33 s of game time at TPS, far longer than any real plan
+ * segment takes) end the simulation.
+ */
+const STALL_DISPLACEMENT = 1e-3;
+const STALL_PARAM = 1e-3;
+export const MAX_STALL_TICKS = 2000;
+
+/**
+ * Hard cap on states produced for one ghost. Together with the stall exit this
+ * guarantees loadPlanAsGhost() returns: a pathological plan can never hang the
+ * main thread.
+ */
+export const MAX_GHOST_TICKS = 250_000;
 
 /** Player factory: fresh Player with a snapshot applied (no level setup needed). */
 function playerFrom(ts: PlayerState): Player {
@@ -74,8 +106,8 @@ export function getSpline(plan: PlanPoint[], t: number): hyperpoint {
 
 /**
  * One planning step for a level. Matches C++ level::simulate (planning.cpp:10-81).
- * Returns false when the plan ends, the bike cannot move, or no progress is made
- * (the caller breaks when history length does not grow).
+ * Returns false when the plan ends, the bike cannot move, or the simulation
+ * stalls (see MAX_STALL_TICKS). History grows by exactly one state per true.
  */
 export function simulate(ctx: SimContext, player?: Player): boolean {
   if (ctx.history.length === 0) return false;
@@ -151,24 +183,76 @@ export function simulate(ctx: SimContext, player?: Player): boolean {
       else minT = t1;
     }
     goalT = (minT + maxT) / 2;
+    // Monotonicity guard: the spline parameter may never run backwards, and a
+    // window that collapsed onto at.t must not produce a duplicate state.
+    if (goalT < at.t) goalT = at.t;
 
     const h = getSpline(ctx.plan, goalT);
     at.headingAngle = Math.atan2(h[1] - at.position[1], h[0] - at.position[0]);
     ctx.history[ctx.history.length - 1] = { ...at };
 
+    const prevPos: hyperpoint = [...at.position] as hyperpoint;
+    const prevT = at.t;
+    const prevCollected = at.collectedTriangles;
+    const prevOnSurface = at.onSurface;
+
     p.applyState(at);
     p.be_consistent();
     if (!p.tick(ctx.level, 1 / TPS)) return false;
     p.t = goalT;
+    if (stalled(ctx, p, prevPos, prevT, prevCollected, prevOnSurface)) return false;
     ctx.history.push(p.getState());
   } else {
     // Airborne: keep the current velocity; fail if we fall too far below surface.
     p.be_consistent();
     if (p.position[2] <= ctx.level.surface(p.position) - 100) return false;
+    const prevPos: hyperpoint = [...p.position] as hyperpoint;
+    const prevT = p.t;
+    const prevCollected = p.collectedTriangles;
+    const prevOnSurface = p.onSurface;
     if (!p.tick(ctx.level, 1 / TPS)) return false;
+    if (stalled(ctx, p, prevPos, prevT, prevCollected, prevOnSurface)) return false;
     ctx.history.push(p.getState());
   }
   return true;
+}
+
+/**
+ * Update the stall counter for one tick and report whether the simulation
+ * should stop. The hard-zero case (no velocity, no displacement, no parameter
+ * advance, no landing, no pickup) stops immediately; otherwise the tick is
+ * counted as stalled when it is below both progress thresholds and
+ * MAX_STALL_TICKS have accumulated.
+ */
+function stalled(
+  ctx: SimContext,
+  p: Player,
+  prevPos: hyperpoint,
+  prevT: number,
+  prevCollected: number,
+  prevOnSurface: boolean,
+): boolean {
+  const moved = sqhypot_d(4, [
+    p.position[0] - prevPos[0],
+    p.position[1] - prevPos[1],
+    p.position[2] - prevPos[2],
+    p.position[3] - prevPos[3],
+  ]);
+  const advanced = Math.abs(p.t - prevT);
+  const landed = p.onSurface && !prevOnSurface;
+  const picked = p.collectedTriangles !== prevCollected;
+
+  if (p.vel === 0 && moved < 1e-12 && advanced < 1e-9 && !landed && !picked) {
+    return true;
+  }
+
+  if (landed || picked || moved >= STALL_DISPLACEMENT || advanced >= STALL_PARAM) {
+    ctx.stallTicks = 0;
+    return false;
+  }
+
+  ctx.stallTicks = (ctx.stallTicks ?? 0) + 1;
+  return ctx.stallTicks >= MAX_STALL_TICKS;
 }
 
 /**
@@ -215,10 +299,19 @@ export function loadPlanAsGhost(r: PlanReplay, level: LevelData): Ghost {
   const player = new Player();
   player.loadLevel(level);
   ctx.history.push(player.getState());
+  let ticks = 0;
   while (true) {
     const s = ctx.history.length;
     if (!simulate(ctx, player)) break;
     if (ctx.history.length === s) break;
+    if (++ticks >= MAX_GHOST_TICKS) {
+      console.warn(
+        `[ghosts] plan simulation stopped at MAX_GHOST_TICKS (${MAX_GHOST_TICKS}); ` +
+          `ghost truncated to ${ctx.history.length} states (t=${ctx.history[ctx.history.length - 1].t.toFixed(3)} ` +
+          `of ${plan.length - 1})`,
+      );
+      break;
+    }
   }
   return { cs: r.cs, history: ctx.history };
 }

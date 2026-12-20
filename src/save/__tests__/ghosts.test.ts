@@ -17,7 +17,10 @@ import {
 import type { PlanPoint, SimContext } from '../index';
 
 import { allLevels } from '../../data/levels';
+import { LevelInstance } from '../../game/LevelInstance';
+import { solveLevel } from '../../game/solver';
 import { Player } from '../../game/Player';
+import { MAX_GHOST_TICKS, MAX_STALL_TICKS } from '../ghosts';
 
 import { describe, expect, it } from 'vitest';
 import type { hyperpoint, ld } from '../../math/index';
@@ -208,5 +211,25 @@ group('saveManualReplay', () => {
     const r = saveManualReplay([state(6, Math.PI, false)], 'air');
     expect(r).not.toBeNull();
     expect(r!.headings).toEqual([[1, 0]]);
+  });
+});
+
+// ─── Stall exit (deviation from upstream, which has no bound) ──────
+
+group('stall exit', () => {
+  it('a creeping plan stops after MAX_STALL_TICKS instead of growing forever', () => {
+    const level = allLevels[0]; // 'Trying to be horizontal'
+    const inst = new LevelInstance(level);
+    inst.init();
+    const plan = solveLevel(inst, { solverUnit: 1, goalId: 0 });
+    expect(plan, 'solver returned no plan').not.toBeNull();
+
+    // The bike starts at rest while the plan's first segment has zero
+    // velocity: the spline parameter then creeps forward by ~1e-5 per tick
+    // and upstream grinds ~45k states for this 16-point plan.
+    const g = loadPlanAsGhost({ name: 'creep', cs: myScheme, plan: plan! }, level);
+    expect(g.history.length).toBeGreaterThan(1);
+    expect(g.history.length).toBeLessThanOrEqual(MAX_STALL_TICKS);
+    expect(g.history.length).toBeLessThan(MAX_GHOST_TICKS);
   });
 });

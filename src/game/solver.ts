@@ -3,6 +3,14 @@
  *
  * Dijkstra-like path planner over discretized (x, y, collectedMask) positions
  * and integer energy layers z * eunit, returning PlanPoint[] for planning mode.
+ *
+ * Documented deviations from upstream:
+ *  - Upstream has no time limit: a unit that is too fine either runs for
+ *    minutes or exhausts memory (Deep Well at unit 0.5/0.25 dies out of
+ *    memory), and an unreachable goal ends in `exit(1)`. Both loops here are
+ *    bounded by a wall-clock budget and return null instead.
+ *  - solveLevelWithLadder retries a few units before giving up, so the caller
+ *    can show a clean "no plan" status instead of freezing the tab.
  */
 
 import type { hyperpoint } from '../math/hyperpoint';
@@ -16,6 +24,48 @@ export interface SolveOptions {
   nospeed?: boolean;
   goalId?: number;
   maxSteps?: number;
+  /** Wall-clock budget for one attempt, in milliseconds. */
+  timeBudgetMs?: number;
+}
+
+/** Upstream default solver_unit (solver.cpp:7). */
+export const DEFAULT_SOLVER_UNIT = 0.25;
+
+/** Total wall-clock budget of one Z press: the tab must never freeze. */
+export const DEFAULT_SOLVE_BUDGET_MS = 3000;
+
+/**
+ * Extra units probed when the requested unit fails, as multiples of it,
+ * in order. A finer unit keeps the energy quantization of the Dijkstra layers
+ * closer to the real surface, which is the usual reason a coarse grid reports
+ * "unreachable"; it is also much more expensive, hence the budget.
+ */
+export const SOLVER_UNIT_LADDER: readonly number[] = [0.25, 0.5];
+
+/**
+ * Share of the total budget given to each rung of the ladder, in the order the
+ * rungs are tried: the requested unit first (it is the only rung that reliably
+ * finds a plan, and level 0 succeeds in under a second), then the ladder.
+ */
+const BASE_UNIT_BUDGET_SHARE = 0.5;
+
+export type SolveOutcome = 'found' | 'budget' | 'steps' | 'exhausted' | 'no-goal';
+
+export interface SolveAttempt {
+  unit: number;
+  plan: PlanPoint[] | null;
+  outcome: SolveOutcome;
+  elapsedMs: number;
+}
+
+export interface SolveResult {
+  plan: PlanPoint[] | null;
+  /** Unit that produced the plan, or the requested unit when nothing was found. */
+  unit: number;
+  elapsedMs: number;
+  /** Human-readable status for the HUD/toast. */
+  message: string;
+  attempts: SolveAttempt[];
 }
 
 interface Edge {
@@ -37,9 +87,15 @@ interface Vertex {
   edges: Edge[];
 }
 
-export function solveLevel(inst: LevelInstance, opts: SolveOptions = {}): PlanPoint[] | null {
-  if (!inst.initialized) inst.init();
-  const solverUnit = opts.solverUnit ?? 0.25;
+/** One solver run at one unit, bounded by `deadline` (performance.now ms). */
+function solveAttempt(
+  inst: LevelInstance,
+  solverUnit: number,
+  opts: SolveOptions,
+  deadline: number,
+): SolveAttempt {
+  const started = performance.now();
+  const elapsed = (): number => performance.now() - started;
   const nospeed = opts.nospeed ?? false;
   const goalId = opts.goalId ?? 0;
   const maxSteps = opts.maxSteps ?? 250000;
@@ -49,7 +105,7 @@ export function solveLevel(inst: LevelInstance, opts: SolveOptions = {}): PlanPo
   const eunit = (xunit * yunit) / 2;
 
   const goal = inst.data.goals[goalId];
-  if (!goal) return null;
+  if (!goal) return { unit: solverUnit, plan: null, outcome: 'no-goal', elapsedMs: elapsed() };
 
   const xyToId = new Map<string, number>();
   const vertices: Vertex[] = [];
@@ -87,7 +143,12 @@ export function solveLevel(inst: LevelInstance, opts: SolveOptions = {}): PlanPo
   getId(0, 0, 0);
   const Rstart = gpushxto0(vertices[0].where);
 
+  // Graph construction. vertices grows while it is iterated, so this loop is
+  // where a too-fine unit exhausts memory; check the deadline as we go.
   for (let id = 0; id < vertices.length; id++) {
+    if ((id & 15) === 0 && performance.now() > deadline) {
+      return { unit: solverUnit, plan: null, outcome: 'budget', elapsedMs: elapsed() };
+    }
     const v = vertices[id];
     const x0 = v.x;
     const y0 = v.y;
@@ -208,6 +269,9 @@ export function solveLevel(inst: LevelInstance, opts: SolveOptions = {}): PlanPo
 
   let step = 0;
   while (heap.length > 0 && step < maxSteps) {
+    if ((step & 63) === 0 && performance.now() > deadline) {
+      return { unit: solverUnit, plan: null, outcome: 'budget', elapsedMs: elapsed() };
+    }
     const q = pop()!;
     const v = vertices[q.id];
     step++;
@@ -225,7 +289,12 @@ export function solveLevel(inst: LevelInstance, opts: SolveOptions = {}): PlanPo
       }
       positions.push([...vertices[0].where] as hyperpoint);
       positions.reverse();
-      return positions.map((at) => ({ at, vel: [0, 0, 0, 0] }));
+      return {
+        unit: solverUnit,
+        plan: positions.map((at) => ({ at, vel: [0, 0, 0, 0] })),
+        outcome: 'found',
+        elapsedMs: elapsed(),
+      };
     }
 
     for (const e of v.edges) {
@@ -241,5 +310,77 @@ export function solveLevel(inst: LevelInstance, opts: SolveOptions = {}): PlanPo
     }
   }
 
-  return null;
+  return {
+    unit: solverUnit,
+    plan: null,
+    outcome: heap.length === 0 ? 'exhausted' : 'steps',
+    elapsedMs: elapsed(),
+  };
+}
+
+/**
+ * Solve at one unit. Kept for callers that want a single attempt; the budget
+ * (opts.timeBudgetMs, default 3000 ms) still applies.
+ */
+export function solveLevel(inst: LevelInstance, opts: SolveOptions = {}): PlanPoint[] | null {
+  if (!inst.initialized) inst.init();
+  const unit = opts.solverUnit ?? DEFAULT_SOLVER_UNIT;
+  const budget = opts.timeBudgetMs ?? DEFAULT_SOLVE_BUDGET_MS;
+  return solveAttempt(inst, unit, opts, performance.now() + budget).plan;
+}
+
+/**
+ * Solve with a retry ladder and a shared wall-clock budget.
+ *
+ * The requested unit runs first: it is the rung that reliably produces a plan
+ * on the levels that are solvable at all (level 0: 16 points in under a second)
+ * and the finer rungs return nothing there. When it fails, the ladder
+ * SOLVER_UNIT_LADDER is tried in order with the remaining budget. Units finer
+ * than the requested one are only affordable because of the budget: without it
+ * Deep Well at unit 0.5 exhausts the JS heap.
+ */
+export function solveLevelWithLadder(
+  inst: LevelInstance,
+  opts: SolveOptions = {},
+): SolveResult {
+  if (!inst.initialized) inst.init();
+  const base = opts.solverUnit ?? DEFAULT_SOLVER_UNIT;
+  const total = opts.timeBudgetMs ?? DEFAULT_SOLVE_BUDGET_MS;
+  const start = performance.now();
+  const attempts: SolveAttempt[] = [];
+
+  const rungs: number[] = [base];
+  for (const m of SOLVER_UNIT_LADDER) {
+    const u = base * m;
+    if (!rungs.some((r) => Math.abs(r - u) < 1e-12)) rungs.push(u);
+  }
+
+  for (let i = 0; i < rungs.length; i++) {
+    const used = performance.now() - start;
+    const remaining = total - used;
+    if (remaining <= 0) break;
+    const share = i === 0 ? BASE_UNIT_BUDGET_SHARE : (1 - BASE_UNIT_BUDGET_SHARE) / (rungs.length - 1);
+    const budget = Math.min(remaining, total * share);
+    const attempt = solveAttempt(inst, rungs[i], opts, performance.now() + budget);
+    attempts.push(attempt);
+    if (attempt.plan) {
+      return {
+        plan: attempt.plan,
+        unit: attempt.unit,
+        elapsedMs: performance.now() - start,
+        message: `SOLVER: ${attempt.plan.length} pts at unit ${attempt.unit} in ${(performance.now() - start).toFixed(0)}ms`,
+        attempts,
+      };
+    }
+  }
+
+  const elapsedMs = performance.now() - start;
+  const units = attempts.map((a) => a.unit).join(', ');
+  return {
+    plan: null,
+    unit: base,
+    elapsedMs,
+    message: `SOLVER: no plan found at unit ${units} (${elapsedMs.toFixed(0)}ms); try finer unit or manual spline`,
+    attempts,
+  };
 }

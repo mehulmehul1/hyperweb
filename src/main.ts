@@ -3,8 +3,8 @@ import { allLevels } from './data/levels';
 import { GameStateManager } from './game/GameState';
 import { LevelInstance } from './game/LevelInstance';
 import { PlanningEngine } from './game/PlanningEngine';
-import type { PlanMode, PlanPoint } from './game/PlanningEngine';
-import { solveLevel } from './game/solver';
+import type { PlanMode } from './game/PlanningEngine';
+import { solveLevelWithLadder } from './game/solver';
 import { GamePhase } from './game/types';
 import { TerrainRenderer } from './renderer/TerrainRenderer';
 import { PlayerRenderer } from './renderer/PlayerRenderer';
@@ -17,6 +17,7 @@ import { LevelSelect } from './ui/LevelSelect';
 import { SaveManager } from './save/SaveManager';
 import { loadPlanAsGhost, saveManualReplay } from './save/ghosts';
 import { myScheme } from './save/replay';
+import type { Ghost } from './save/replay';
 
 async function init() {
   const container = document.getElementById('game-container')!;
@@ -229,7 +230,8 @@ async function init() {
    * Solve the current level for the selected goal and load the plan into the
    * planning engine. solveLevel is synchronous, so the run is deferred one
    * frame (status paints first) and the elapsed time is reported in the toast
-   * and the console.
+   * and the console. The solver enforces its own wall-clock budget and returns
+   * a status message when no unit produced a plan.
    */
   function runSolver(): void {
     if (solverBusy || !levelInstance) return;
@@ -241,9 +243,9 @@ async function init() {
     requestAnimationFrame(() => {
       setTimeout(() => {
         const t0 = performance.now();
-        let plan: PlanPoint[] | null = null;
+        let result: ReturnType<typeof solveLevelWithLadder>;
         try {
-          plan = solveLevel(inst, { goalId, solverUnit: SOLVER_UNIT, nospeed: false });
+          result = solveLevelWithLadder(inst, { goalId, solverUnit: SOLVER_UNIT, nospeed: false });
         } catch (err) {
           console.error('[solver] failed', err);
           setSolverStatus(`SOLVER: error (goal ${goalId})`);
@@ -252,10 +254,10 @@ async function init() {
         }
         const ms = performance.now() - t0;
         solverBusy = false;
+        const plan = result.plan;
 
-        const summary = `SOLVER goal ${goalId}: ${plan ? `${plan.length} pts` : 'no plan'} in ${ms.toFixed(0)}ms`;
-        console.log(`[solver] ${summary}`);
-        setSolverStatus(summary);
+        console.log(`[solver] ${result.message} (${ms.toFixed(0)}ms)`, result.attempts.map((a) => `${a.unit}:${a.outcome}@${a.elapsedMs.toFixed(0)}ms`).join(' '));
+        setSolverStatus(result.message);
 
         if (!plan || plan.length < 2) return;
 
@@ -293,14 +295,46 @@ async function init() {
    */
   const SOLVER_UNIT = 1;
 
+  /**
+   * Ghost rebuild cache. syncGhosts runs every frame, and rebuilding the
+   * ghosts means simulating every plan and manual replay of the level from
+   * its start (plus the active plan), which is far too expensive per frame.
+   * The key covers everything a rebuild depends on: the level, the whole
+   * active plan (points are mutated in place by landing corrections), and
+   * the number of saved replays (SaveManager appends, never edits, them).
+   */
+  let ghostCacheKey = '';
+  let ghostCache: Ghost[] = [];
+
+  function ghostsKey(levelData: (typeof allLevels)[number]): string {
+    // FNV-1a over the plan, quantized so float noise does not force rebuilds.
+    let hash = 0x811c9dc5;
+    const mix = (v: number): void => {
+      hash ^= Math.round(v * 1e6) | 0;
+      hash = Math.imul(hash, 0x01000193);
+    };
+    for (const pt of planning.plan) {
+      for (const v of pt.at) mix(v);
+      for (const v of pt.vel) mix(v);
+    }
+    const entry = saveMgr.getLevelSave(levelData);
+    const replays = `${entry?.planReplays.length ?? 0}/${entry?.manualReplays.length ?? 0}`;
+    return `${levelData.name}|${planning.plan.length}|${hash >>> 0}|${replays}`;
+  }
+
   function syncGhosts(inst: LevelInstance, levelData: (typeof allLevels)[number]): void {
-    const savedGhosts = saveMgr.loadGhostsForLevel(levelData, true, true);
-    const planGhosts =
-      planning.plan.length > 1
-        ? [loadPlanAsGhost({ name: 'active-plan', cs: myScheme, plan: planning.plan }, levelData)]
-        : [];
+    const key = ghostsKey(levelData);
+    if (key !== ghostCacheKey) {
+      ghostCacheKey = key;
+      const savedGhosts = saveMgr.loadGhostsForLevel(levelData, true, true);
+      const planGhosts =
+        planning.plan.length > 1
+          ? [loadPlanAsGhost({ name: 'active-plan', cs: myScheme, plan: planning.plan }, levelData)]
+          : [];
+      ghostCache = [...planGhosts, ...savedGhosts];
+    }
     const curState = game.getState().player;
-    playerRender.updateGhosts([...planGhosts, ...savedGhosts], curState.timer, curState.position, 5);
+    playerRender.updateGhosts(ghostCache, curState.timer, curState.position, 5);
   }
 
   function startLevel(idx: number) {
