@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { MeshBasicNodeMaterial } from 'three/webgpu';
-import { color, texture as textureTSL, uv } from 'three/tsl';
+import { texture as textureTSL, uv } from 'three/tsl';
 import type { LevelData } from '../data/levels';
 import { nrlPolar } from '../data/levels';
 import type { LevelInstance } from '../game/LevelInstance';
@@ -51,6 +51,7 @@ function closedGrid(x: number, y: number): boolean {
 
 function addStatueMesh(
   out: number[],
+  uvs: number[],
   grid: (x: number, y: number) => boolean,
   f: (lon: number, lat: number) => hyperpoint,
 ): void {
@@ -59,6 +60,9 @@ function addStatueMesh(
     const lat = (y * TAU) / 64;
     const h = f(lon, lat);
     out.push(h[0], h[1], h[2]);
+    // Parametrise the statue surface with the (lon, lat) grid it was built
+    // from, so the 'o' / 'x' tile artwork wraps around it.
+    uvs.push(x / 32 + 0.5, (y + 16) / 32);
   };
   for (let y = -16; y < 16; y++) {
     for (let x = -16; x < 16; x++) {
@@ -76,7 +80,8 @@ function addStatueMesh(
 function getBallGeometry(): THREE.BufferGeometry {
   if (cachedBallGeo) return cachedBallGeo;
   const verts: number[] = [];
-  addStatueMesh(verts, openGrid, (lon, lat) =>
+  const uvs: number[] = [];
+  addStatueMesh(verts, uvs, openGrid, (lon, lat) =>
     formula_exp(
       point3(
         Math.cos(lat) * Math.sin(lon) * 0.5,
@@ -87,6 +92,7 @@ function getBallGeometry(): THREE.BufferGeometry {
   );
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   cachedBallGeo = geo;
   return geo;
 }
@@ -94,10 +100,11 @@ function getBallGeometry(): THREE.BufferGeometry {
 function getGeostatueGeometry(): THREE.BufferGeometry {
   if (cachedGeoGeo) return cachedGeoGeo;
   const verts: number[] = [];
+  const uvs: number[] = [];
   const baseIh = inverse_exp(point31(0, 1e-6, 8));
   for (let i = 0; i < 8; i++) {
     const ih = mat_mul(cspin(0, 1, (i * TAU) / 8), baseIh);
-    addStatueMesh(verts, closedGrid, (lon, lat) => {
+    addStatueMesh(verts, uvs, closedGrid, (lon, lat) => {
       const scaledLat = lat * 0.75;
       const t = 0.5 + scaledLat / M_PI;
       const h = formula_exp([ih[0] * t, ih[1] * t, ih[2] * t, 0]);
@@ -109,12 +116,19 @@ function getGeostatueGeometry(): THREE.BufferGeometry {
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   cachedGeoGeo = geo;
   return geo;
 }
 
-function makeCastleTexture(): THREE.CanvasTexture {
-  const brick = submaps['b'];
+/**
+ * Build a 16x16 texture from one of the level's ASCII block submaps, mapping
+ * every character through `bcols` (0xRRGGBBAA). This is the same source art the
+ * terrain texture is generated from, so the structures drawn on top of a block
+ * stay visually consistent with the floor under them.
+ */
+function makeSubmapTexture(ch: string, tint: [number, number, number] = [1, 1, 1]): THREE.CanvasTexture {
+  const rows = submaps[ch] ?? [];
   const size = pixel_per_block;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -123,18 +137,14 @@ function makeCastleTexture(): THREE.CanvasTexture {
   const img = ctx.createImageData(size, size);
   const data = img.data;
 
-  const tintR = 0xc0 / 255;
-  const tintG = 0x20 / 255;
-  const tintB = 0x20 / 255;
-
   for (let y = 0; y < size; y++) {
-    const row = brick[y] ?? '';
+    const row = rows[y] ?? '';
     for (let x = 0; x < size; x++) {
-      const col = bcols[row[x]] ?? 0xff000000;
+      const col = bcols[row[x] ?? ' '] ?? 0xff000000;
       const idx = (y * size + x) * 4;
-      data[idx + 0] = Math.round(((col >>> 16) & 0xff) * tintR);
-      data[idx + 1] = Math.round(((col >>> 8) & 0xff) * tintG);
-      data[idx + 2] = Math.round((col & 0xff) * tintB);
+      data[idx + 0] = Math.round(((col >>> 16) & 0xff) * tint[0]);
+      data[idx + 1] = Math.round(((col >>> 8) & 0xff) * tint[1]);
+      data[idx + 2] = Math.round((col & 0xff) * tint[2]);
       data[idx + 3] = (col >>> 24) & 0xff;
     }
   }
@@ -149,12 +159,18 @@ function makeCastleTexture(): THREE.CanvasTexture {
   return tex;
 }
 
+/** The castle wall texture: the 'b' brick submap, tinted by the 0xC02020FF poly color. */
+function makeCastleTexture(): THREE.CanvasTexture {
+  return makeSubmapTexture('b', [0xc0 / 255, 0x20 / 255, 0x20 / 255]);
+}
+
 export class StatueRenderer {
   private scene: THREE.Scene;
   private group: THREE.Group | null = null;
   private castleTexture: THREE.CanvasTexture | null = null;
   private ownedGeos: THREE.BufferGeometry[] = [];
   private ownedMats: THREE.Material[] = [];
+  private ownedTextures: THREE.Texture[] = [];
 
   constructor(scene: THREE.Scene) {
     this.scene = scene;
@@ -169,16 +185,29 @@ export class StatueRenderer {
 
     const group = new THREE.Group();
 
-    const mkMat = (hex: number): MeshBasicNodeMaterial => {
+    const mkTexMat = (tex: THREE.Texture): MeshBasicNodeMaterial => {
       const m = new MeshBasicNodeMaterial({ side: THREE.DoubleSide });
-      m.colorNode = color(hex);
+      m.colorNode = textureTSL(tex, uv());
       m.vertexNode = makeNilVertexNode();
       this.ownedMats.push(m);
       return m;
     };
 
-    const statueMat = mkMat(0xffffff);
-    const fieldMat = mkMat(0xffff00);
+    // Statues are drawn white + textured upstream (level.cpp:550; the shape
+    // texture comes from cgi.add_texture in statues.cpp:131/147). Use the
+    // level's own statue tile artwork here.
+    const ballTexture = makeSubmapTexture('o');
+    const geoTexture = makeSubmapTexture('x');
+    this.ownedTextures.push(ballTexture, geoTexture);
+    const ballMat = mkTexMat(ballTexture);
+    const geoMat = mkTexMat(geoTexture);
+
+    // The field ('f') is upstream shField geometry (level.cpp:210-246), drawn
+    // flat yellow at level.cpp:552. Texturing it from the 'f' block art keeps
+    // the upstream geometry but stops it reading as a yellow wireframe.
+    const fieldTexture = makeSubmapTexture('f');
+    this.ownedTextures.push(fieldTexture);
+    const fieldMat = mkTexMat(fieldTexture);
 
     this.castleTexture = makeCastleTexture();
     const castleMat = new MeshBasicNodeMaterial({ side: THREE.DoubleSide });
@@ -192,6 +221,7 @@ export class StatueRenderer {
     const cPos: number[] = [];
     const cUv: number[] = [];
     const fPos: number[] = [];
+    const fUv: number[] = [];
 
     for (const { data: level, inst } of layers) {
       const { mapTiles } = level;
@@ -235,7 +265,7 @@ export class StatueRenderer {
 
       if (inst && inst.initialized) {
         for (const st of inst.statues) {
-          const mesh = new THREE.Mesh(st.shape === 1 ? ballGeo : geoGeo, statueMat);
+          const mesh = new THREE.Mesh(st.shape === 1 ? ballGeo : geoGeo, st.shape === 1 ? ballMat : geoMat);
           mesh.matrixAutoUpdate = false;
           mesh.frustumCulled = false;
           setMatrixFromTransmatrix(mesh.matrix, st.T);
@@ -249,7 +279,7 @@ export class StatueRenderer {
             if (ch === 'o' || ch === 'x') {
               const h = mappt(x + 0.5, y + 0.5, 1);
               if (ch === 'o') h[2] += safeAlt(h) + 1;
-              const mesh = new THREE.Mesh(ch === 'o' ? ballGeo : geoGeo, statueMat);
+              const mesh = new THREE.Mesh(ch === 'o' ? ballGeo : geoGeo, ch === 'o' ? ballMat : geoMat);
               mesh.matrixAutoUpdate = false;
               mesh.frustumCulled = false;
               setMatrixFromTransmatrix(mesh.matrix, rgpushxto0(h));
@@ -263,6 +293,8 @@ export class StatueRenderer {
       const pushFieldPt = (px: number, py: number, pz: number): void => {
         const h = mappt(px, py, 16);
         fPos.push(h[0], h[1], h[2] + pz);
+        // Sample the block art where the blade actually stands.
+        fUv.push((px % 16) / 16, (py % 16) / 16);
       };
 
       const spinPts: [number, number][] = [];
@@ -414,6 +446,7 @@ export class StatueRenderer {
     if (fPos.length > 0) {
       const fieldGeo = new THREE.BufferGeometry();
       fieldGeo.setAttribute('position', new THREE.Float32BufferAttribute(fPos, 3));
+      fieldGeo.setAttribute('uv', new THREE.Float32BufferAttribute(fUv, 2));
       this.ownedGeos.push(fieldGeo);
       const mesh = new THREE.Mesh(fieldGeo, fieldMat);
       mesh.frustumCulled = false;
@@ -443,6 +476,8 @@ export class StatueRenderer {
     this.ownedGeos = [];
     for (const m of this.ownedMats) m.dispose();
     this.ownedMats = [];
+    for (const t of this.ownedTextures) t.dispose();
+    this.ownedTextures = [];
     if (this.castleTexture) {
       this.castleTexture.dispose();
       this.castleTexture = null;
